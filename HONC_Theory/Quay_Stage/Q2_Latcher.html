@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Латчер Qf / Qν · HONC atlas A3</title>
+<style>
+  :root{
+    --ink:#1d2330; --muted:#5d6676; --line:#dfe3ea; --paper:#ffffff; --wash:#f6f7fa;
+    --K:#1f7a3a; --D:#1f5fae; --A:#7b3fb0; --G:#c56a00; --O:#7c8590; --M:#b0307a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:14px/1.38 "Segoe UI",Roboto,Arial,sans-serif}
+  body{display:grid;grid-template-columns:1fr 360px;grid-template-rows:auto 1fr}
+  header{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 16px 8px;border-bottom:1px solid var(--line)}
+  header h1{font-size:18px;margin:0;font-weight:650}
+  header .sub{color:var(--muted);font-size:12.5px}
+  .controls{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+  button.t{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 9px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink)}
+  button.t[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  #view{position:relative;min-height:0}
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .lb{position:absolute;transform:translate(-50%,-50%);font-size:12px;white-space:nowrap;background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+  .lb.edge{border-style:dashed;color:var(--muted)}
+  aside{border-left:1px solid var(--line);background:var(--wash);padding:12px 14px;overflow:auto;font-size:13px}
+  aside h2{font-size:13px;margin:12px 0 5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  aside h2:first-child{margin-top:0}
+  aside p{margin:0 0 5px}
+  .modes{display:flex;gap:6px;margin:4px 0 8px}
+  .modes button{flex:1}
+  .chip{display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:10px;border:1px solid var(--line);background:#fff;white-space:nowrap;font-size:11.5px;margin:0 3px 3px 0}
+  .chip.el{border-radius:3px}.chip.as{border-style:double;border-width:3px;padding:0 6px}.chip.tr{border-style:dashed}
+  .st{font-weight:700;font-size:11px}
+  .st.K{color:var(--K)}.st.D{color:var(--D)}.st.A{color:var(--A)}.st.G{color:var(--G)}.st.O{color:var(--O)}.st.M{color:var(--M)}
+  body.lens [data-st]:not([data-st="К"]):not([data-st="Д"]){display:none !important}
+  .Lbig{font-size:22px;font-weight:700}
+  .note{color:var(--muted);font-size:12px}
+  .drawer{position:fixed;left:12px;top:58px;width:min(620px,94vw);max-height:80vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:12px 14px;display:none;z-index:5;font-size:12.5px}
+  .drawer.on{display:block}
+  .drawer table{border-collapse:collapse;width:100%}
+  .drawer td,.drawer th{border-bottom:1px solid var(--line);padding:3px 5px;text-align:left;vertical-align:top}
+  .ok{color:var(--K);font-weight:650}.bad{color:#c0262d;font-weight:700}
+  .x{float:right;cursor:pointer;border:none;background:none;font-size:16px}
+  @media (max-width:900px){html,body{overflow:auto}body{display:block}#view{height:70vh}aside{border-left:none}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1 data-i18n="title">Латчер (Q2): режимы Qf и Qν</h1>
+  <div class="sub" data-i18n="subtitle">Атлас HONC · сцена A3 · λ = 1, R = λ/2 · мышь — вращать, колесо — приблизить</div></div>
+  <div class="controls">
+    <button class="t" id="bLang">EN</button>
+    <button class="t" id="bLens" aria-pressed="false" data-i18n="lens">Линза: только [К]/[Д]</button>
+    <button class="t" id="bCells" aria-pressed="true" data-i18n="cells">Ячейки</button>
+    <button class="t" id="bSpin" aria-pressed="true" data-i18n="spin">T1 вращение</button>
+    <button class="t" id="bLab" aria-pressed="false" data-i18n="lab">Сторож</button>
+    <button class="t" id="bSrc" aria-pressed="false" data-i18n="src">Источники</button>
+  </div>
+</header>
+<div id="view"><canvas id="gl"></canvas><div id="labels"></div></div>
+<aside id="side"></aside>
+<div class="drawer" id="dLab"><button class="x" data-close="dLab">×</button><div id="labBody"></div></div>
+<div class="drawer" id="dSrc"><button class="x" data-close="dSrc">×</button><div id="srcBody"></div></div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.157.0/examples/jsm/" } }
+</script>
+<script>
+// ===== HONC atlas — geometry guard core (pure functions, no graphics) =====
+// Contract v1 §6: every static configuration is checked for non-penetration of carriers.
+// Units: λ = 1 (cell size), R = λ/2 = 0.5. Horn torus a = b = R/2. Ring radius R.
+const G = (() => {
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm = (a) => Math.sqrt(dot(a, a));
+  const unit = (a) => mul(a, 1 / norm(a));
+  function basis(n) {               // two unit vectors spanning the plane ⟂ n
+    const t = Math.abs(n[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0];
+    const e1 = unit(cross(n, t));
+    return [e1, cross(n, e1)];
+  }
+  // ring: {c, n, r}  →  point at parameter t
+  function ringPoint(ring, t) {
+    const [e1, e2] = ring.e || basis(ring.n);
+    return add(ring.c, add(mul(e1, ring.r * Math.cos(t)), mul(e2, ring.r * Math.sin(t))));
+  }
+  // horn torus {c, axis, a, b}: signed margin = distance to tube-centre circle − b  (≥ 0 outside the body)
+  function torusMargin(p, tor) {
+    const w = sub(p, tor.c), ax = unit(tor.axis);
+    const h = dot(w, ax);
+    const q = norm(sub(w, mul(ax, h)));
+    return Math.hypot(h, q - tor.a) - tor.b;
+  }
+  // thin spherical shell {c, R}: signed distance to the shell surface (0 = on the shell)
+  function sphereMargin(p, sph) { return norm(sub(p, sph.c)) - sph.R; }
+
+  // Check one ring against one carrier. Returns min margin, contact set, verdict.
+  // Shell: the ring must not cross the shell (no sign change of the signed distance).
+  // Torus: margin must stay ≥ −tol everywhere.
+  function ringVsCarrier(ring, carrier, N = 20000, tol = 1e-9) {
+    let mn = Infinity, mx = -Infinity, contacts = [], prev = null, signChange = false;
+    for (let i = 0; i < N; i++) {
+      const t = 2 * Math.PI * i / N, p = ringPoint(ring, t);
+      const m = carrier.kind === 'torus' ? torusMargin(p, carrier) : sphereMargin(p, carrier);
+      mn = Math.min(mn, m); mx = Math.max(mx, m);
+      if (Math.abs(m) <= tol) contacts.push(t);
+      if (prev !== null && carrier.kind === 'shell' && Math.sign(prev) * Math.sign(m) < 0 && Math.abs(prev) > tol && Math.abs(m) > tol) signChange = true;
+      prev = m;
+    }
+    // group contact parameters into separate contact pieces
+    const pieces = [];
+    for (const t of contacts) {
+      const last = pieces[pieces.length - 1];
+      if (last && t - last[1] <= 2.5 * 2 * Math.PI / N) last[1] = t; else pieces.push([t, t]);
+    }
+    if (pieces.length > 1 && pieces[0][0] === 0 && pieces[pieces.length - 1][1] >= 2 * Math.PI * (N - 2) / N) {
+      pieces[0][0] = pieces.pop()[0] - 2 * Math.PI;
+    }
+    const whole = contacts.length === N;
+    let penetration = carrier.kind === 'torus' ? mn < -tol : signChange;
+    return {
+      min_margin: mn, max_margin: mx,
+      contact: whole ? 'whole ring (ring lies on the carrier surface)' :
+        pieces.length === 0 ? 'none' :
+        pieces.map(([a, b]) => `t≈${((a + b) / 2 * 180 / Math.PI).toFixed(2)}°`).join(', '),
+      contact_points: whole ? Infinity : pieces.length,
+      // smallest margin away from the contact set (window ±5° around each contact excluded)
+      off_contact_min: (() => {
+        if (whole) return null;
+        let m2 = Infinity;
+        for (let i = 0; i < N; i++) {
+          const t = 2 * Math.PI * i / N;
+          if (pieces.some(([a, b]) => Math.abs(Math.atan2(Math.sin(t - (a + b) / 2), Math.cos(t - (a + b) / 2))) < 5 * Math.PI / 180)) continue;
+          const p = ringPoint(ring, t);
+          m2 = Math.min(m2, carrier.kind === 'torus' ? torusMargin(p, carrier) : Math.abs(sphereMargin(p, carrier)));
+        }
+        return m2;
+      })(),
+      verdict: penetration ? 'PENETRATION — BLOCK' : 'no penetration'
+    };
+  }
+  // Linking number of a ring with the mid-circle of a torus: count signed piercings of the
+  // disk spanned by the mid-circle (right-hand rule with the given orientations).
+  function linking(ring, tor, N = 20000) {
+    const ax = unit(tor.axis); let L = 0;
+    for (let i = 0; i < N; i++) {
+      const t0 = 2 * Math.PI * i / N, t1 = 2 * Math.PI * (i + 1) / N;
+      const p0 = sub(ringPoint(ring, t0), tor.c), p1 = sub(ringPoint(ring, t1), tor.c);
+      const h0 = dot(p0, ax), h1 = dot(p1, ax);
+      if (h0 === 0 && h1 === 0) continue;
+      if ((h0 <= 0 && h1 > 0) || (h0 >= 0 && h1 < 0)) {
+        const s = h0 / (h0 - h1), x = add(p0, mul(sub(p1, p0), s));
+        const rho = norm(sub(x, mul(ax, dot(x, ax))));
+        if (rho < tor.a) L += h1 > h0 ? 1 : -1;
+      }
+    }
+    return L;
+  }
+  return { add, sub, mul, dot, cross, norm, unit, basis, ringPoint, torusMargin, sphereMargin, ringVsCarrier, linking };
+})();
+if (typeof module !== 'undefined') module.exports = G;
+
+// ===== Scene data A3 · latcher (λ = 1, R = λ/2) =====
+// Source: draft/part_2.md §2.3 (torus shifted along the ring by R; ring passes the cusp, tangent to the axis;
+// super-Z from torus centre to ring centre), §2.4 (Qν = same carrier spun about the flight axis; ring and torus
+// turn about it together), §2.5 (L = ±1; curvature condition at the cusp: radius ≥ R/2).
+const Q2_DATA = (() => {
+  const R = 0.5, A = R / 2;
+  return {
+    R, A,
+    torus: { kind: 'torus', c: [0, 0, 0], axis: [0, 1, 0], a: A, b: A },   // horn torus, axis = vertical
+    ring:  { c: [R, 0, 0], n: [0, 0, 1], r: R, e: [[-1, 0, 0], [0, -1, 0]] }, // plane ⊃ torus axis; t = 0 at the cusp
+    superZ: [1, 0, 0],                                                     // torus centre → ring centre
+    extent: [-R, 2 * R]                                                    // along super-Z: 3R = 1.5 λ
+  };
+})();
+if (typeof module !== 'undefined') module.exports = Q2_DATA;
+
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const T = {
+  ru: {
+    title: 'Латчер (Q2): режимы Qf и Qν', subtitle: 'Атлас HONC · сцена A3 · λ = 1, R = λ/2 · мышь — вращать, колесо — приблизить',
+    lens: 'Линза: только [К]/[Д]', cells: 'Ячейки', spin: 'T1 вращение', lab: 'Сторож', src: 'Источники',
+    mode: 'Режим', qf: 'Qf', qnu: 'Qν', flipL: 'Обратить обход кольца',
+    hWhat: 'Что это', hL: 'Число зацепления', hLayers: 'Слои статусов', hMotion: 'Движение',
+    lines: [
+      ['Латчер — смещённая организация: тор сдвинут вдоль кольца на R, кольцо проходит касп тора.', 'Д'],
+      ['Тот же набор частей, что у торового квантрона: рогатый тор a = b = R/2 и кольцо радиуса R.', 'К'],
+      ['Латчер обязан бежать вдоль супер-Z — от центра тора к центру кольца.', 'К'],
+      ['Движение — перепроявление: впереди Q3 → Q2, позади Q2 → Q3. Узор идёт по ячейкам, ячейки остаются на месте.', 'А'],
+      ['Закон перепроявления', 'О'],
+    ],
+    qnuLines: [
+      ['Qν — тот же носитель с вращением вокруг оси полёта; кольцо и тор поворачиваются вокруг неё только вместе.', 'А'],
+      ['У фотонной нити этого вращения нет (D8).', 'Д'],
+    ],
+    qfLines: [['Qf — основной латчер: оси кольца и тора перпендикулярны, центры смещены. Вращения вокруг оси полёта нет.', 'К']],
+    Lline: 'Кольцо один раз прокалывает диск, натянутый на среднюю окружность тора, — в каспе. Знак — по правилу правой руки; он зависит от выбранных обходов.',
+    Lst: 'Д',
+    ext: 'Протяжённость вдоль супер-Z: 3R = 1,5λ — геометрия носителей', extSt: 'Д',
+    ext2: '«Полтора кванта» → в движении две ячейки', ext2St: 'Г',
+    elT: 'рогатый тор a = b = R/2', elR: 'кольцо R, через касп, касательно оси', asL: 'латчер Q2', asMode: m => m === 'qnu' ? 'режим Qν' : 'режим Qf',
+    trSpin: 'T1 · кольцо вокруг нормали, тор вокруг оси', trNu: 'T1 · Qν: общее вращение вокруг оси полёта', trRun: 'бег вдоль супер-Z — схема краёв, без анимации закона',
+    layEl: 'элементы', layAs: 'организация', layTr: 'переходы',
+    motion: 'Плавность вращений изобразительная, скорости условны: основные скорости кольца и тора и различия Qf/Qν открыты [О]. Бег латчера здесь не анимирован: закон перепроявления не установлен.',
+    lbCusp: 'касп', lbSZ: 'супер-Z', lbShift: 'сдвиг R', lbExt: '3R = 1,5λ', lbFront: 'впереди: Q3 → Q2', lbBack: 'позади: Q2 → Q3', lbAxisT: 'ось тора', lbPierce: 'прокол диска',
+    labT: 'Отчёт сторожа геометрии', labNote: 'Сторож проверяет геометрию, а не закон. Зазор — расстояние от точки кольца до трубки тора (≥ 0 — вне тела). Касание в каспе разрешено: кольцо скользит через касп по касательной к оси. Вращение Qν вокруг оси полёта — вращение структуры как целого: зазоры не меняются.',
+    labRows: ['минимальный зазор кольцо–тор', 'множество касания', 'зазор вне касания (±5°)', 'радиус кривизны кольца в каспе / порог R/2', 'L (счёт проколов, текущие обходы)', 'вердикт'],
+    srcT: 'Источники сцены',
+  },
+  en: {
+    title: 'Latcher (Q2): Qf and Qν modes', subtitle: 'HONC atlas · scene A3 · λ = 1, R = λ/2 · drag to rotate, wheel to zoom',
+    lens: 'Lens: [K]/[D] only', cells: 'Cells', spin: 'T1 rotation', lab: 'Guard', src: 'Sources',
+    mode: 'Mode', qf: 'Qf', qnu: 'Qν', flipL: 'Reverse ring orientation',
+    hWhat: 'What it is', hL: 'Linking number', hLayers: 'Status layers', hMotion: 'Motion',
+    lines: [
+      ['A latcher is a displaced organization: the torus is shifted along the ring by R, and the ring passes the torus cusp.', 'Д'],
+      ['Same parts as a torus quantron: horn torus a = b = R/2 and a ring of radius R.', 'К'],
+      ['A latcher must run along super-Z — from the torus centre to the ring centre.', 'К'],
+      ['Motion is re-manifestation: ahead Q3 → Q2, behind Q2 → Q3. The pattern runs through the cells; the cells stay in place.', 'А'],
+      ['Law of re-manifestation', 'О'],
+    ],
+    qnuLines: [
+      ['Qν is the same carrier with rotation about the flight axis; ring and torus turn about it only together.', 'А'],
+      ['A photon thread has no such rotation (D8).', 'Д'],
+    ],
+    qfLines: [['Qf is the basic latcher: ring and torus axes perpendicular, centres displaced. No rotation about the flight axis.', 'К']],
+    Lline: 'The ring pierces the disk spanned by the torus mid-circle once — at the cusp. The sign follows the right-hand rule and depends on the chosen orientations.',
+    Lst: 'Д',
+    ext: 'Extent along super-Z: 3R = 1.5λ — carrier geometry', extSt: 'Д',
+    ext2: '“One and a half quanta” → two cells in motion', ext2St: 'Г',
+    elT: 'horn torus a = b = R/2', elR: 'ring R through the cusp, tangent to the axis', asL: 'latcher Q2', asMode: m => m === 'qnu' ? 'Qν mode' : 'Qf mode',
+    trSpin: 'T1 · ring about its normal, torus about its axis', trNu: 'T1 · Qν: common rotation about the flight axis', trRun: 'run along super-Z — edge scheme, no animation of the law',
+    layEl: 'elements', layAs: 'organization', layTr: 'transitions',
+    motion: 'Smoothness of rotations is pictorial; speeds are arbitrary: the main speeds of ring and torus and the Qf/Qν differences are open [O]. The run of the latcher is not animated here: the law of re-manifestation is not established.',
+    lbCusp: 'cusp', lbSZ: 'super-Z', lbShift: 'shift R', lbExt: '3R = 1.5λ', lbFront: 'ahead: Q3 → Q2', lbBack: 'behind: Q2 → Q3', lbAxisT: 'torus axis', lbPierce: 'disk piercing',
+    labT: 'Geometry guard report', labNote: 'The guard checks geometry, not a law. Gap = distance from a ring point to the torus tube (≥ 0 — outside the body). Contact at the cusp is allowed: the ring slides through the cusp tangent to the axis. The Qν rotation about the flight axis is a rotation of the structure as a whole: gaps do not change.',
+    labRows: ['minimum gap ring–torus', 'contact set', 'gap off contact (±5°)', 'ring curvature radius at the cusp / threshold R/2', 'L (piercing count, current orientations)', 'verdict'],
+    srcT: 'Scene sources',
+  }
+};
+const STL = { ru: { 'К': 'К', 'Д': 'Д', 'А': 'А', 'Г': 'Г', 'О': 'О' }, en: { 'К': 'K', 'Д': 'D', 'А': 'A', 'Г': 'H', 'О': 'O' } };
+const SCLS = { 'К': 'K', 'Д': 'D', 'А': 'A', 'Г': 'G', 'О': 'O' };
+let lang = 'ru';
+const st = s => `<span class="st ${SCLS[s]}">[${STL[lang][s]}]</span>`;
+const state = { mode: 'qf', ringSign: 1, spin: true, cells: true, lens: false };
+const { R, A } = Q2_DATA;
+
+// ---------- guard ----------
+function ringWithSign() { const r = Q2_DATA.ring; return { ...r, e: [r.e[0], r.e[1].map(v => v * state.ringSign)] }; }
+function guard() {
+  const res = G.ringVsCarrier(Q2_DATA.ring, Q2_DATA.torus);
+  return { res, L: G.linking(ringWithSign(), Q2_DATA.torus), curv: Q2_DATA.ring.r };
+}
+let GUARD = guard();
+
+// ---------- side panel ----------
+function renderSide() {
+  const L = T[lang], m = state.mode;
+  const p = arr => arr.map(([t, s]) => `<p data-st="${s}">${t} ${st(s)}</p>`).join('');
+  document.getElementById('side').innerHTML = `
+    <h2>${L.mode}</h2>
+    <div class="modes"><button class="t" id="mQf" aria-pressed="${m === 'qf'}">${L.qf}</button><button class="t" id="mQnu" aria-pressed="${m === 'qnu'}">${L.qnu}</button></div>
+    ${p(m === 'qnu' ? L.qnuLines : L.qfLines)}
+    <h2>${L.hWhat}</h2>${p(L.lines)}
+    <p data-st="${L.extSt}">${L.ext} ${st(L.extSt)}</p><p data-st="${L.ext2St}">${L.ext2} ${st(L.ext2St)}</p>
+    <h2>${L.hL}</h2>
+    <p data-st="${L.Lst}"><span class="Lbig">L = ${GUARD.L > 0 ? '+1' : '−1'}</span> &nbsp;${st(L.Lst)} <span class="note">(L = ±1)</span></p>
+    <p class="note">${L.Lline}</p>
+    <button class="t" id="bFlipL">${L.flipL}</button>
+    <h2>${L.hLayers}</h2>
+    <div><span class="note">${L.layEl}:</span> <span class="chip el" data-st="К">${L.elT} ${st('К')}</span><span class="chip el" data-st="Д">${L.elR} ${st('Д')}</span></div>
+    <div><span class="note">${L.layAs}:</span> <span class="chip as" data-st="К">${L.asL} ${st('К')}</span><span class="chip as" data-st="${m === 'qnu' ? 'А' : 'К'}">${L.asMode(m)} ${st(m === 'qnu' ? 'А' : 'К')}</span></div>
+    <div><span class="note">${L.layTr}:</span> <span class="chip tr" data-st="К">${L.trSpin} ${st('К')}</span>${m === 'qnu' ? `<span class="chip tr" data-st="А">${L.trNu} ${st('А')}</span>` : ''}<span class="chip tr" data-st="А">${L.trRun} ${st('А')}</span></div>
+    <h2>${L.hMotion}</h2><p class="note">${L.motion}</p>`;
+  document.getElementById('mQf').onclick = () => { state.mode = 'qf'; renderSide(); };
+  document.getElementById('mQnu').onclick = () => { state.mode = 'qnu'; renderSide(); };
+  document.getElementById('bFlipL').onclick = () => { state.ringSign *= -1; GUARD = guard(); ringMarkerFlip(); renderSide(); renderLab(); };
+  document.querySelectorAll('[data-i18n]').forEach(e => { const k = e.dataset.i18n; if (typeof L[k] === 'string') e.textContent = L[k]; });
+  document.getElementById('bLang').textContent = lang === 'ru' ? 'EN' : 'RU';
+  document.title = L.title + ' · HONC atlas A3'; document.documentElement.lang = lang;
+  for (const lb of labels) lb.el.textContent = L[lb.key];
+}
+function renderLab() {
+  const L = T[lang], r = GUARD.res, f = x => Math.abs(x) < 1e-12 ? '0' : x.toExponential(2);
+  const rows = [f(r.min_margin), r.contact, f(r.off_contact_min), `${GUARD.curv} / ${R / 2}`, (GUARD.L > 0 ? '+1' : '−1'), `<span class="${r.verdict.startsWith('PEN') ? 'bad' : 'ok'}">${r.verdict}</span>`];
+  document.getElementById('labBody').innerHTML = `<h3>${L.labT}</h3><p>${L.labNote}</p><table>${L.labRows.map((h, i) => `<tr><th>${h}</th><td>${rows[i]}</td></tr>`).join('')}</table>`;
+  const ru = lang === 'ru';
+  document.getElementById('srcBody').innerHTML = `<h3>${L.srcT}</h3><ul>
+    <li><code>HONC/draft/part_2.md</code> §2.3 (${ru ? 'геометрия, супер-Z, перепроявление, «полтора кванта»' : 'geometry, super-Z, re-manifestation, “one and a half quanta”'}), §2.4 (Qf, Qν), §2.5 (L, ${ru ? 'касп, порог кривизны' : 'cusp, curvature threshold'}), §1.5 (${ru ? 'тор квантрона = тор латчера' : 'quantron torus = latcher torus'}).</li>
+    <li><code>Laboratory/HONC_Theory/HONC_ATLAS_CONTRACT_v1_2026-11-17.md</code>.</li>
+    <li><code>CLAUDE_B_ATLAS_SCENES_TASK_2026-11-27.md</code> §2 A3, §3 A3.</li>
+    <li>${ru ? 'Исходный файл' : 'Original file'} <code>illustrations/draft/Q2_Latcher.html</code> — ${ru ? 'масштаб был удвоен (тор 0,5 + 0,5, кольцо 1,0); приведён к R = λ/2 при λ = 1' : 'scale was doubled (torus 0.5 + 0.5, ring 1.0); brought to R = λ/2 at λ = 1'}.</li></ul>`;
+}
+
+// ---------- three.js ----------
+const view = document.getElementById('view'), canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd9dde6, 0.95));
+const dl = new THREE.DirectionalLight(0xffffff, 0.9); dl.position.set(2, 3, 4); scene.add(dl);
+const camera = new THREE.PerspectiveCamera(34, 1, 0.05, 60);
+camera.position.set(0.95, 1.05, 4.6);
+const controls = new OrbitControls(camera, canvas); controls.target.set(0.28, -0.05, 0); controls.enableDamping = true; controls.minDistance = 1.4; controls.maxDistance = 7;
+
+const latcher = new THREE.Group(); scene.add(latcher);           // whole carrier (Qν rotates this about the flight axis)
+// torus (axis = local Z of TorusGeometry → world Y)
+const tG = new THREE.TorusGeometry(A, A, 48, 96);
+{ const p = tG.attributes.position, col = [], c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) { const u = Math.atan2(p.getY(i), p.getX(i)); c.set(Math.floor(((u + Math.PI) / (2 * Math.PI)) * 12) % 2 ? 0xcfdcff : 0xa9c1f5); col.push(c.r, c.g, c.b); }
+  tG.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); }
+const torusSpin = new THREE.Group(); const torusOrient = new THREE.Group();
+torusOrient.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0));
+torusOrient.add(torusSpin); latcher.add(torusOrient);
+torusSpin.add(new THREE.Mesh(tG, new THREE.MeshPhysicalMaterial({ vertexColors: true, transparent: true, opacity: 0.5, roughness: 0.15, clearcoat: 0.6, depthWrite: false, side: THREE.DoubleSide })));
+// ring: centre (R,0,0), plane XY (normal Z)
+const ringPos = new THREE.Group(); ringPos.position.set(R, 0, 0); latcher.add(ringPos);
+const ringSpin = new THREE.Group(); ringPos.add(ringSpin);
+const rG = new THREE.TorusGeometry(R, 0.0085, 10, 300);
+{ const p = rG.attributes.position, col = [], c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) { const u = Math.atan2(p.getY(i), p.getX(i)); c.setHSL((u + Math.PI) / (2 * Math.PI), 0.95, 0.5); col.push(c.r, c.g, c.b); }
+  rG.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); }
+ringSpin.add(new THREE.Mesh(rG, new THREE.MeshBasicMaterial({ vertexColors: true })));
+// orientation marker of the ring (fixed, not spinning): arrow at the cusp along the ring direction used for L
+const ringDir = new THREE.Group(); ringPos.add(ringDir);
+const rdCone = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.085, 16), new THREE.MeshBasicMaterial({ color: 0x1d2330 }));
+rdCone.position.set(0, R, 0); rdCone.rotation.z = Math.PI / 2;  // at top of ring, tangent −X for sign +1 … set in ringMarkerFlip
+ringDir.add(rdCone);
+function ringMarkerFlip() { rdCone.rotation.z = state.ringSign > 0 ? Math.PI / 2 : -Math.PI / 2; }
+// mid-circle disk (radius a, plane y = 0) and its orientation
+const disk = new THREE.Mesh(new THREE.CircleGeometry(A, 64), new THREE.MeshBasicMaterial({ color: 0x7b3fb0, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false }));
+disk.rotation.x = -Math.PI / 2; latcher.add(disk);
+const midC = new THREE.Mesh(new THREE.TorusGeometry(A, 0.004, 6, 128), new THREE.MeshBasicMaterial({ color: 0x7b3fb0 }));
+midC.rotation.x = -Math.PI / 2; latcher.add(midC);
+const cusp = new THREE.Mesh(new THREE.SphereGeometry(0.02, 16, 12), new THREE.MeshBasicMaterial({ color: 0xc0262d })); latcher.add(cusp);
+// torus axis (dashed)
+function line(a, b, color, dashed) {
+  const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]);
+  const l = new THREE.Line(g, dashed ? new THREE.LineDashedMaterial({ color, dashSize: 0.05, gapSize: 0.035 }) : new THREE.LineBasicMaterial({ color }));
+  if (dashed) l.computeLineDistances(); return l;
+}
+latcher.add(line([0, -0.75, 0], [0, 0.75, 0], 0x3a6fd8, true));
+// super-Z arrow (world, not rotating with Qν: flight axis is invariant)
+const sz = new THREE.Group(); scene.add(sz);
+sz.add(line([0, 0, 0], [1.55, 0, 0], 0xc0262d));
+{ const c = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.13, 18), new THREE.MeshBasicMaterial({ color: 0xc0262d })); c.position.set(1.6, 0, 0); c.rotation.z = -Math.PI / 2; sz.add(c); }
+// shift dimension R (below)
+const dim = new THREE.Group(); scene.add(dim);
+dim.add(line([0, -0.62, 0], [R, -0.62, 0], 0x1d2330)); dim.add(line([0, -0.58, 0], [0, -0.66, 0], 0x1d2330)); dim.add(line([R, -0.58, 0], [R, -0.66, 0], 0x1d2330));
+const extDim = new THREE.Group(); scene.add(extDim); extDim.userData.st = 'Д';
+extDim.add(line([-R, -0.8, 0], [2 * R, -0.8, 0], 0x5d6676)); extDim.add(line([-R, -0.76, 0], [-R, -0.84, 0], 0x5d6676)); extDim.add(line([2 * R, -0.76, 0], [2 * R, -0.84, 0], 0x5d6676));
+// cells: three cubes along super-Z (resolution of the level, not boxes)
+const cells = new THREE.Group(); scene.add(cells);
+for (const cx of [-1, 0, 1]) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), new THREE.LineBasicMaterial({ color: 0xc7ccd6 })); e.position.set(cx, 0, 0); cells.add(e); }
+// front/back faint shading (edge scheme, static)
+const front = new THREE.Mesh(new THREE.BoxGeometry(0.999, 0.999, 0.999), new THREE.MeshBasicMaterial({ color: 0x7b3fb0, transparent: true, opacity: 0.05, depthWrite: false })); front.position.set(1, 0, 0); cells.add(front);
+const back = new THREE.Mesh(new THREE.BoxGeometry(0.999, 0.999, 0.999), new THREE.MeshBasicMaterial({ color: 0x5d6676, transparent: true, opacity: 0.05, depthWrite: false })); back.position.set(-1, 0, 0); cells.add(back);
+
+// ---------- labels ----------
+const labelsEl = document.getElementById('labels'); const labels = [];
+function addLabel(key, pos, cls = '', st = null, attachTo = null) {
+  const el = document.createElement('div'); el.className = 'lb ' + cls; if (st) el.dataset.st = st; labelsEl.appendChild(el);
+  labels.push({ key, pos: new THREE.Vector3(...pos), el, attachTo });
+}
+addLabel('lbCusp', [-0.12, 0.1, 0], '', null, latcher);
+addLabel('lbSZ', [1.62, 0.12, 0], '');
+addLabel('lbShift', [R / 2, -0.55, 0], '', 'Д');
+addLabel('lbExt', [R / 2, -0.92, 0], '', 'Д');
+addLabel('lbFront', [1, 0.6, 0], 'edge', 'А');
+addLabel('lbBack', [-1, 0.6, 0], 'edge', 'А');
+addLabel('lbAxisT', [0, 0.82, 0], '', null, latcher);
+addLabel('lbPierce', [0.1, -0.24, 0.3], '', 'Д', latcher);
+const tmp = new THREE.Vector3();
+function placeLabels() {
+  const w = view.clientWidth, h = view.clientHeight;
+  for (const lb of labels) {
+    tmp.copy(lb.pos); if (lb.attachTo) tmp.applyMatrix4(lb.attachTo.matrixWorld);
+    tmp.project(camera);
+    const vis = tmp.z < 1 && !(state.lens && lb.el.dataset.st && !['К', 'Д'].includes(lb.el.dataset.st)) && (state.cells || !['lbFront', 'lbBack'].includes(lb.key));
+    lb.el.style.display = vis ? '' : 'none';
+    lb.el.style.left = ((tmp.x + 1) / 2 * w) + 'px'; lb.el.style.top = ((1 - tmp.y) / 2 * h) + 'px';
+  }
+}
+
+// ---------- controls ----------
+const tog = (id, key, fn) => { const b = document.getElementById(id); b.addEventListener('click', () => { state[key] = !state[key]; b.setAttribute('aria-pressed', state[key]); fn && fn(); }); };
+tog('bSpin', 'spin'); tog('bCells', 'cells');
+tog('bLens', 'lens', () => document.body.classList.toggle('lens', state.lens));
+document.getElementById('bLang').addEventListener('click', () => { lang = lang === 'ru' ? 'en' : 'ru'; renderSide(); renderLab(); });
+const drawer = (bid, did) => { const b = document.getElementById(bid), d = document.getElementById(did); b.addEventListener('click', () => { d.classList.toggle('on'); b.setAttribute('aria-pressed', d.classList.contains('on')); }); };
+drawer('bLab', 'dLab'); drawer('bSrc', 'dSrc');
+document.querySelectorAll('[data-close]').forEach(x => x.addEventListener('click', () => { document.getElementById(x.dataset.close).classList.remove('on'); }));
+
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+window.addEventListener('resize', resize);
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (state.spin) {
+    torusSpin.rotation.z += 0.55 * dt;            // torus about its own axis
+    ringSpin.rotation.z += 0.9 * dt;              // ring about its normal
+    if (state.mode === 'qnu') latcher.rotateOnWorldAxis(new THREE.Vector3(1, 0, 0), 0.6 * dt);   // common rotation about the flight axis
+  }
+  if (state.mode === 'qf') latcher.quaternion.slerp(new THREE.Quaternion(), 1);                  // Qf: no rotation about the flight axis
+  cells.visible = state.cells && !state.lens;     // cells as resolution scale: [А] (26.11)
+  extDim.visible = true;
+  controls.update(); renderer.render(scene, camera); latcher.updateMatrixWorld(); placeLabels();
+  requestAnimationFrame(loop);
+}
+resize(); ringMarkerFlip(); renderSide(); renderLab(); requestAnimationFrame(loop);
+window.__HONC_GUARD = { min: GUARD.res.min_margin, contact: GUARD.res.contact, off: GUARD.res.off_contact_min, L: GUARD.L, verdict: GUARD.res.verdict };
+</script>
+</body>
+</html>
