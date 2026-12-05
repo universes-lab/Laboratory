@@ -1,0 +1,7 @@
+case,Lk,Gamma_B,Gamma_B_source_reversed,second_order_integral
+"Lk 0, far (centre (3,0,0))",0,-0.00001,0.00001,0.00257
+"Lk 0, near (gap 0.2)",0,-0.00043,0.00043,0.13836
+"Lk +1 (centre (1,0,0), XZ plane)",-1,-0.99986,0.99986,0.33244
+"Lk -1 (same circle, reversed)",1,0.99986,-0.99986,0.33244
+"Lk +1, deformed (ellipse + wobble)",-1,-0.99975,0.99975,0.77934
+"permanent intersection (concentric, XZ plane)",undef,0.00000,-0.00000,8.07269

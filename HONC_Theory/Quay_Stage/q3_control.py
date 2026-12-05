@@ -64,7 +64,8 @@ for lab, c, n in (('shift +0.05 along Z (vertex axis)', 0.05*Zv, Yv), ('shift -0
                   ('shift 0.05 along X', 0.05*Xv, Yv), ('shift 0.05 along Y (own normal)', 0.05*Yv, Yv),
                   ('tilt 3 deg about Z (towards X)', np.zeros(3), np.array([np.sin(np.radians(3)), np.cos(np.radians(3)), 0]))):
     print(f'    {lab:36s}: Lk(X, Y) = {lk_xy(c, n):+d}')
-print('    a translated Y ring stays in a plane with normal Y; where it meets the X ring (on the Z axis, X tangent = +-Y) the tangent product is exactly 0.')
+print('    a translated Y ring does not meet the X ring at all (no common point, so no tangent product is defined there);')
+print('    it only changes the linking class: -1 / +1 along the vertex axis, 0 otherwise.')
 print('    a centred tilt keeps both rings great circles of one sphere: they keep two common points permanently (no crossing event, Lk undefined),')
 print('    but the tangent product there becomes sin(tilt):')
 for dg in (1, 3, 10):
