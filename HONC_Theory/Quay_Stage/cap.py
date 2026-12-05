@@ -24,8 +24,9 @@ def touching(H, Gm, M, s, near=0.01):
         S = tor_surface(c, ax)
         for c2, ax2 in H['tori']: out.append((tor_dist(S, c2, ax2).min(), f'cap torus / torus y={c2[1]:+.0f}'))
     out.sort(); m = out[0][0]; return [o for o in out if o[0] < m + near]
-H = hqs(kmax=3, own_ring=True)
-for N, beta in ((8, 63.49), (8, 65.0), (4, 65.0)):
+if __name__ == "__main__":
+  H = hqs(kmax=3, own_ring=True)
+  for N, beta in ((8, 63.49), (8, 65.0), (4, 65.0)):
     Gm = molecule(N, beta); P = Pair(H, Gm); rows = []
     for phi in np.arange(0, 90 if N == 8 else 180, 7.5):
         lo, hi = 0.0, 4.0
