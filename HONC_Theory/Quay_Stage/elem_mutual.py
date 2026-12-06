@@ -2,9 +2,14 @@
 Source A: ring R = 1 in the XY plane, centre 0, circulation Gamma = 1 (right-handed about +Z).
 Premises (stated in the note):
  P1 [TD 4.3, Ampere form; 4 Dec]: the source's circulation induces a rotational (antisymmetric) addition s in the
-    surrounding cells with curl s = Gamma * (line delta on A) and div s = 0 (TD: no monopoles). This fixes s uniquely:
-    the Biot-Savart form s(x) = Gamma/(4 pi) * loop integral of dl' x r / |r|^3. A finite core a_c is modelled by the
-    regularised kernel |r|^2 -> |r|^2 + a_c^2 (smooth saturation near the line).
+    surrounding cells with curl s = Gamma * (line delta on A), div s = 0 (TD: no monopoles) and s -> 0 at infinity
+    (the third condition, named by the Topologist: without it s + const is also a solution). Together they fix
+    the Biot-Savart form s(x) = Gamma/(4 pi) * loop integral of dl' x r / |r|^3.
+ CORE PROFILE (named explicitly): Plummer softening of Biot-Savart, |r|^2 -> |r|^2 + a_c^2 in the kernel.
+    div s = 0 holds exactly for any a_c (s is the curl of a softened potential); the curl is spread over a tube
+    around the line with an algebraic tail ~ a_c^2/rho^5. Near a straight piece |s|(rho) = (Gamma/2 pi) rho/(rho^2 + a_c^2):
+    peak Gamma/(4 pi a_c) at rho = a_c. Second-order integral for one transversal pass through the core: Gamma^2/(8 pi a_c).
+    K, the step width (~2.7 a_c) and the peak/asymptote factor 1/2 are properties of THIS profile, not of HONC.
  P2 [readout, G]: a receiver's traversal times sum the local dt/dx along its locus; its asymmetry
     Gamma_B = (t+ - t-)/2 = loop integral of s . dl; its symmetric time gets a second-order part ~ loop integral |s|^2 dl.
 Receiver B: closed curves; Lk counted independently by signed piercings of A's disk."""
@@ -72,12 +77,16 @@ with open('/home/claude/results/stage7_cases.csv', 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['case', 'Lk', 'Gamma_B', 'Gamma_B_source_reversed', 'second_order_integral'])
     [w.writerow([r[0], r[1], f'{r[2]:.5f}', f'{r[3]:.5f}', f'{r[4]:.5f}']) for r in rows]
 
-print('\n(4) vacuum control: the induced addition outside the source is curl-free and divergence-free')
-x0 = np.array([0.4, 0.3, 0.5]); h = 1e-4; J = np.zeros((3, 3))
-for k in range(3):
-    dx = np.zeros(3); dx[k] = h; J[:, k] = (field(x0 + dx)[0] - field(x0 - dx)[0])/(2*h)
-curl = np.array([J[2, 1] - J[1, 2], J[0, 2] - J[2, 0], J[1, 0] - J[0, 1]])
-print(f'   at {x0}: |s| = {np.linalg.norm(field(x0)[0]):.4f}, |curl s| = {np.linalg.norm(curl):.2e}, div s = {np.trace(J):+.2e}')
+print('\n(4) vacuum control: curl and divergence of the induced addition, thin source (a_c = 0) and Plummer cores')
+h = 1e-4
+for x0 in (np.array([0.4, 0.3, 0.5]), np.array([1.0, 0.0, 0.1])):
+    rho0 = np.hypot(np.hypot(x0[0], x0[1]) - 1, x0[2])
+    for ac in (0.0, 0.03, 0.1):
+        J = np.zeros((3, 3))
+        for k in range(3):
+            dx = np.zeros(3); dx[k] = h; J[:, k] = (field(x0 + dx, 1.0, ac)[0] - field(x0 - dx, 1.0, ac)[0])/(2*h)
+        curl = np.array([J[2, 1] - J[1, 2], J[0, 2] - J[2, 0], J[1, 0] - J[0, 1]])
+        print(f'   at {x0} (distance from the ring {rho0:.3f}), a_c = {ac:4.2f}: |s| = {np.linalg.norm(field(x0, 1.0, ac)[0]):.4f}, |curl s| = {np.linalg.norm(curl):.2e}, div s = {np.trace(J):+.1e}')
 for name, c in (('small loop not linked (r 0.2 at (0.4,0.3,0.5))', np.array([0.4, 0.3, 0.5])), ('small loop around the line (r 0.2 at (1,0,0))', np.array([1., 0, 0]))):
     e1, e2 = (X, Y) if 'not' in name else (X, Z)
     P, D = ring(c, 0.2*e1, 0.2*e2, 2000); print(f'   {name:48s}: circulation {readings(P, D, 1.0, 0.0)[0]:+.4f}')
