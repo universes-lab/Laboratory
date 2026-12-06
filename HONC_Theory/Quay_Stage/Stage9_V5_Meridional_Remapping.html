@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V5 · Меридиональное переотображение · HONC этап 9</title><style>
+:root{--ink:#1d2330;--muted:#5d6676;--line:#dfe3ea;--wash:#f6f7fa;--K:#1f7a3a;--D:#1f5fae;--G:#b45f06;--O:#6d7480;--M:#a3307a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;color:var(--ink);font:13.5px/1.4 "Segoe UI",Roboto,Arial,sans-serif}
+body{display:grid;grid-template-columns:1fr 390px;grid-template-rows:auto 1fr}
+header{grid-column:1/3;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:9px 14px 7px;border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0;font-weight:650}
+header .sub{color:var(--muted);font-size:12.5px}
+#view{position:relative;min-height:0;overflow:hidden}
+#view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lb{position:absolute;transform:translate(-50%,-120%);font-size:11.5px;white-space:nowrap;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:4px;padding:0 5px;pointer-events:none}
+.lb.g{color:var(--G);border-color:#f0c79a}.lb.k{color:#7b3fb0}
+aside{border-left:1px solid var(--line);background:var(--wash);padding:10px 13px;overflow:auto}
+aside h2{font-size:12px;margin:12px 0 5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+aside h2:first-child{margin-top:0}
+aside p{margin:0 0 6px}
+.st{font-weight:700;font-size:11.5px;border:1px solid currentColor;border-radius:4px;padding:0 4px;white-space:nowrap}
+.st.K{color:var(--K)}.st.D{color:var(--D)}.st.G{color:var(--G)}.st.O{color:var(--O)}.st.M{color:var(--M)}
+.plaque{background:#fff;border:1px solid var(--line);border-left:4px solid var(--D);border-radius:4px;padding:6px 8px;margin-bottom:8px;font-size:12.5px}
+.plaque.g{border-left-color:var(--G)}.plaque.m{border-left-color:var(--M)}.plaque.k{border-left-color:var(--K)}
+.lay{display:block;margin:2px 0}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0}
+button.t{border:1px solid var(--line);background:#fff;border-radius:5px;padding:3px 9px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink)}
+button.t[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=range]{width:100%}
+.num{font-variant-numeric:tabular-nums;font-family:Consolas,monospace;font-size:12.5px}
+table.d{border-collapse:collapse;width:100%;font-size:12px}
+table.d td,table.d th{border-bottom:1px solid var(--line);padding:2px 4px;text-align:left}
+.ok{color:var(--K);font-weight:650}.bad{color:#c0262d;font-weight:700}.warn{color:var(--G);font-weight:650}
+.note{color:var(--muted);font-size:12px}
+.big{font-size:20px;font-weight:700}
+svg.plot{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:4px}
+@media (max-width:900px){html,body{overflow:auto}body{display:block}#view{height:70vh}}
+</style></head>
+<body>
+<header><h1>V5 · Меридиональное переотображение: по кадрам, без вращения</h1><span class="sub">три панели · кадр — шаг τ₀ · R = 1 · мышь — вращать (общий ракурс)</span></header>
+<div id="view"><div id="cells" style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.5fr 1fr;pointer-events:none"><div class="cell" id="c1" style="position:relative"></div><div class="cell" id="c2" style="position:relative;border-left:1px solid #dfe3ea;border-right:1px solid #dfe3ea"></div><div class="cell" id="c3" style="position:relative"></div></div></div>
+<aside id="side"></aside>
+<script id="data" type="application/json">{"meridional_remapping":{"status":"[К] part 2, 1.5 step 3: meridional \"rotation\" is a frame-to-frame remapping, not motion; carries orientation sign and count, no mass","rule":"each step tau0 the ring (and torus) is turned by 180 deg about a diameter; it maps onto itself, only the direction of traversal reverses","show":"discrete frames only: no continuous rotation between frames (a continuous turn would need rim speed pi C / 2 > C)","which_elements":"[К] part 2 table: ring remaps in Qu and Qc, torus in Qt, both in Qb; Qd and Qs have no meridional remapping"}}</script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.157.0/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+// ===== HONC stage-9 scenes · shared core (three.js r157, jsDelivr) =====
+// Geometry is taken from stage9_vis_data_v2.json without change. Units R = λ/2 = 1.
+
+
+
+const TUBE_R = 0.015;   // graphic radius of ring tubes (diameter 0.03) — NOT a physical thickness
+const TOR_A = 0.5;      // horn torus: axial radius = tube radius = 0.5
+
+function makeView(el, opts = {}) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  el.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd6dae3, 0.95));
+  const dl = new THREE.DirectionalLight(0xffffff, 0.85); dl.position.set(3, 5, 4); scene.add(dl);
+  const camera = new THREE.PerspectiveCamera(opts.fov || 38, 1, 0.05, 200);
+  camera.position.set(...(opts.cam || [6, 4, 7]));
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.target.set(...(opts.target || [0, 0, 0]));
+  const cbs = [];
+  function resize() { const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  window.addEventListener('resize', resize); resize();
+  (function loop() { controls.update(); cbs.forEach(f => f()); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+  return { renderer, scene, camera, controls, onFrame: f => cbs.push(f), resize };
+}
+const V = a => new THREE.Vector3(a[0], a[1], a[2]);
+const vec = V;
+function qFromZ(ax) { return new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), V(ax).normalize()); }
+
+function torusMesh(c, ax, color = 0x9db8ee, opacity = 0.35) {
+  const g = new THREE.TorusGeometry(TOR_A, TOR_A, 40, 80);
+  const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color, transparent: true, opacity, roughness: 0.25, clearcoat: 0.4, depthWrite: false, side: THREE.DoubleSide }));
+  m.position.copy(V(c)); m.quaternion.copy(qFromZ(ax)); return m;
+}
+function axialCircle(c, ax, color = 0x7b3fb0, r = TOR_A) {
+  const g = new THREE.TorusGeometry(r, 0.009, 8, 120);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color }));
+  m.position.copy(V(c)); m.quaternion.copy(qFromZ(ax)); return m;
+}
+function sphereMesh(c, r, color = 0xc9d6f2, opacity = 0.3) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 64, 48), new THREE.MeshPhysicalMaterial({ color, transparent: true, opacity, roughness: 0.3, depthWrite: false, side: THREE.DoubleSide }));
+  m.position.copy(V(c)); return m;
+}
+// closed polyline → tube + direction arrows (polyline order = direction of traversal)
+function ringFromPolyline(P, color, opts = {}) {
+  const pts = P.map(V); if (pts[0].distanceTo(pts[pts.length - 1]) < 1e-6) pts.pop();
+  const curve = new THREE.CatmullRomCurve3(pts, true, 'centripetal');
+  const grp = new THREE.Group();
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(200, pts.length * 2), opts.r || TUBE_R, 8, true),
+    new THREE.MeshStandardMaterial({ color, roughness: 0.4, transparent: true, opacity: opts.opacity ?? 1 }));
+  grp.add(tube); grp.userData.tube = tube;
+  const arrows = new THREE.Group(); grp.add(arrows); grp.userData.arrows = arrows;
+  const na = opts.arrows ?? 3;
+  for (let i = 0; i < na; i++) {
+    const u = (i + 0.15) / na, p = curve.getPointAt(u), t = curve.getTangentAt(u);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.13, 14), new THREE.MeshStandardMaterial({ color: opts.arrowColor || 0x1d2330 }));
+    cone.position.copy(p); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), t); arrows.add(cone);
+  }
+  return grp;
+}
+function setOpacity(obj, op) { obj.traverse(o => { if (o.material) { o.material.transparent = true; o.material.opacity = op; o.material.needsUpdate = true; } }); }
+function dot3(c, r, color) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({ color })); m.position.copy(V(c)); return m; }
+function arrow(from, dir, len, color, head = 0.12) {
+  const d = V(dir).normalize(); const a = new THREE.ArrowHelper(d, V(from), len, color, head, head * 0.6); return a;
+}
+function line(a, b, color, dashed = false) {
+  const g = new THREE.BufferGeometry().setFromPoints([V(a), V(b)]);
+  const l = new THREE.Line(g, dashed ? new THREE.LineDashedMaterial({ color, dashSize: 0.08, gapSize: 0.05 }) : new THREE.LineBasicMaterial({ color }));
+  if (dashed) l.computeLineDistances(); return l;
+}
+
+// ----- labels in screen space -----
+function labeller(view, host) {
+  const items = []; const tmp = new THREE.Vector3();
+  view.onFrame(() => {
+    const w = host.clientWidth, h = host.clientHeight;
+    for (const it of items) {
+      tmp.copy(it.pos); if (it.obj) tmp.applyMatrix4(it.obj.matrixWorld); tmp.project(view.camera);
+      const vis = it.visible() && tmp.z < 1;
+      it.el.style.display = vis ? '' : 'none'; it.el.style.left = ((tmp.x + 1) / 2 * w) + 'px'; it.el.style.top = ((1 - tmp.y) / 2 * h) + 'px';
+    }
+  });
+  return (text, pos, opts = {}) => { const el = document.createElement('div'); el.className = 'lb ' + (opts.cls || ''); el.innerHTML = text; host.appendChild(el); const it = { el, pos: V(pos), obj: opts.obj || null, visible: opts.visible || (() => true) }; items.push(it); return it; };
+}
+
+// ----- geometry checks (pure) -----
+const G = {
+  sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  norm: a => Math.hypot(a[0], a[1], a[2]),
+  torMargin(p, c, ax) { const w = G.sub(p, c), n = G.norm(ax), u = [ax[0] / n, ax[1] / n, ax[2] / n], h = G.dot(w, u); const q = G.norm([w[0] - h * u[0], w[1] - h * u[1], w[2] - h * u[2]]); return Math.hypot(h, q - TOR_A) - TOR_A; },
+  circle(c, ax, r = TOR_A, n = 240) { const nn = G.norm(ax), u = ax.map(v => v / nn); const t = Math.abs(u[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]; let e1 = G.cross(u, t); const l = G.norm(e1); e1 = e1.map(v => v / l); const e2 = G.cross(u, e1); const P = []; for (let i = 0; i < n; i++) { const s = 2 * Math.PI * i / n; P.push([c[0] + r * (Math.cos(s) * e1[0] + Math.sin(s) * e2[0]), c[1] + r * (Math.cos(s) * e1[1] + Math.sin(s) * e2[1]), c[2] + r * (Math.cos(s) * e1[2] + Math.sin(s) * e2[2])]); } return P; },
+  minDist(P, Q) { let m = Infinity; for (const p of P) for (const q of Q) { const d = (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2; if (d < m) m = d; } return Math.sqrt(m); },
+  // Gauss linking integral of two closed polylines (midpoint rule)
+  lk(P, Q) {
+    const cl = A => (G.norm(G.sub(A[0], A[A.length - 1])) < 1e-9 ? A : A.concat([A[0]]));
+    const A = cl(P), B = cl(Q); let s = 0;
+    for (let i = 0; i < A.length - 1; i++) {
+      const a = [(A[i][0] + A[i + 1][0]) / 2, (A[i][1] + A[i + 1][1]) / 2, (A[i][2] + A[i + 1][2]) / 2], da = G.sub(A[i + 1], A[i]);
+      for (let j = 0; j < B.length - 1; j++) {
+        const b = [(B[j][0] + B[j + 1][0]) / 2, (B[j][1] + B[j + 1][1]) / 2, (B[j][2] + B[j + 1][2]) / 2], db = G.sub(B[j + 1], B[j]);
+        const r = G.sub(a, b), d = G.norm(r); s += G.dot(G.cross(da, db), r) / (d * d * d);
+      }
+    }
+    return s / (4 * Math.PI);
+  },
+  // distance from a point to a circle (centre c, unit axis u, radius r) — analytic
+  pcDist(p, c, u, r = TOR_A) { const w = G.sub(p, c), h = G.dot(w, u); const q = G.norm([w[0] - h * u[0], w[1] - h * u[1], w[2] - h * u[2]]); return Math.hypot(h, q - r); },
+  // minimum distance between two circles: 1-D scan over circle 1 + golden refinement (accurate to ~1e-9)
+  circDist(c1, a1, c2, a2, r = TOR_A) {
+    const n1 = G.norm(a1), u1 = a1.map(v => v / n1), n2 = G.norm(a2), u2 = a2.map(v => v / n2);
+    const t = Math.abs(u1[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]; let e1 = G.cross(u1, t); const l = G.norm(e1); e1 = e1.map(v => v / l); const e2 = G.cross(u1, e1);
+    const P = s => [c1[0] + r * (Math.cos(s) * e1[0] + Math.sin(s) * e2[0]), c1[1] + r * (Math.cos(s) * e1[1] + Math.sin(s) * e2[1]), c1[2] + r * (Math.cos(s) * e1[2] + Math.sin(s) * e2[2])];
+    const f = s => G.pcDist(P(s), c2, u2, r); const N = 360; let best = Infinity, bs = 0;
+    for (let i = 0; i < N; i++) { const v = f(2 * Math.PI * i / N); if (v < best) { best = v; bs = 2 * Math.PI * i / N; } }
+    let lo = bs - 2 * Math.PI / N, hi = bs + 2 * Math.PI / N; const g = (Math.sqrt(5) - 1) / 2;
+    for (let k = 0; k < 60; k++) { const x1 = hi - g * (hi - lo), x2 = lo + g * (hi - lo); if (f(x1) < f(x2)) hi = x2; else lo = x1; }
+    return Math.min(best, f((lo + hi) / 2));
+  },
+  apply(M, t, p) { return [M[0][0] * p[0] + M[0][1] * p[1] + M[0][2] * p[2] + t[0], M[1][0] * p[0] + M[1][1] * p[1] + M[1][2] * p[2] + t[1], M[2][0] * p[0] + M[2][1] * p[1] + M[2][2] * p[2] + t[2]]; },
+  rotX(deg) { const p = deg * Math.PI / 180, c = Math.cos(p), s = Math.sin(p); return [[1, 0, 0], [0, c, -s], [0, s, c]]; },
+  mul(A, B) { return A.map(r => [0, 1, 2].map(j => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j])); },
+};
+const fmt = (x, d = 4) => (Math.abs(x) < 0.5 * 10 ** -d ? '0' : x.toFixed(d)).replace('.', ',');
+const fmtS = (x, d = 3) => (Math.abs(x) < 0.5 * 10 ** -d ? '0,' + '0'.repeat(d) : (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(d).replace('.', ','));
+
+// ----- side panel helpers -----
+const ST = { 'К': 'st K', 'Д': 'st D', 'Г': 'st G', 'О': 'st O', 'М': 'st M' };
+function layerToggles(host, layers, onChange) {
+  host.innerHTML = layers.map(l => `<label class="lay"><input type="checkbox" data-k="${l.k}" ${l.on ? 'checked' : ''}> <span class="${l.cls}">${l.name}</span></label>`).join('');
+  host.querySelectorAll('input').forEach(i => i.onchange = () => onChange(i.dataset.k, i.checked));
+}
+
+const DATA = JSON.parse(document.getElementById('data').textContent);
+// TITLE: V5 · Меридиональное переотображение · HONC этап 9
+/*HTML
+<header><h1>V5 · Меридиональное переотображение: по кадрам, без вращения</h1><span class="sub">три панели · кадр — шаг τ₀ · R = 1 · мышь — вращать (общий ракурс)</span></header>
+<div id="view"><div id="cells" style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1.5fr 1fr;pointer-events:none"><div class="cell" id="c1" style="position:relative"></div><div class="cell" id="c2" style="position:relative;border-left:1px solid #dfe3ea;border-right:1px solid #dfe3ea"></div><div class="cell" id="c3" style="position:relative"></div></div></div>
+<aside id="side"></aside>
+HTML*/
+const MR = DATA.meridional_remapping;
+const host = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setScissorTest(true); host.prepend(renderer.domElement);
+const master = new THREE.PerspectiveCamera(36, 1, 0.05, 200); master.position.set(3.2, 2.6, 6.2);
+const controls = new OrbitControls(master, renderer.domElement); controls.enableDamping = true;
+const st = { frame: 0, auto: false, hist: [], bridge: false };
+const FLIP = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);
+const flippers = [];
+function mkScene() { const s = new THREE.Scene(); s.add(new THREE.HemisphereLight(0xffffff, 0xd6dae3, 0.95)); const d = new THREE.DirectionalLight(0xffffff, 0.8); d.position.set(3, 5, 4); s.add(d); return s; }
+const ringPts = (n, R = 1) => { const P = []; for (let k = 0; k < n; k++) { const t = 2 * Math.PI * k / n; P.push([R * Math.cos(t), R * Math.sin(t), 0]); } return P; };
+function orientedTorus(color, pale = false) {   // torus axis X; orientation arrow +X = own-rotation axis
+  const g = new THREE.Group(); const m = torusMesh([0, 0, 0], [1, 0, 0], color, pale ? 0.12 : 0.35); g.add(m);
+  const a = arrow([-0.95, 0, 0], [1, 0, 0], 1.9, pale ? 0xa9b6cf : 0x1f4fa8, 0.16); g.add(a);
+  const arc = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.012, 6, 40, Math.PI * 1.5), new THREE.MeshBasicMaterial({ color: pale ? 0xa9b6cf : 0x1f4fa8 })); arc.rotation.y = Math.PI / 2; arc.position.x = 0.75; g.add(arc);
+  const head = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.12, 12), new THREE.MeshBasicMaterial({ color: pale ? 0xa9b6cf : 0x1f4fa8 })); head.position.set(0.75, -0.28, 0); head.rotation.x = Math.PI; g.add(head);
+  return g;
+}
+function orientedRing(color, pale = false) {   // ring in XY plane, rotation axis = diameter X (Qb), traversal arrows
+  const g = new THREE.Group(); const r = ringFromPolyline(ringPts(240), pale ? 0xc9b6d8 : color, { arrows: 4, arrowColor: pale ? 0xb7aac4 : 0x1d2330 }); g.add(r);
+  g.add(arrow([-1.3, 0, 0], [1, 0, 0], 2.6, pale ? 0xd8c2a0 : 0xb45f06, 0.16)); return g;
+}
+function flipper(obj, pos, axisSignBase = 1) { const outer = new THREE.Group(); outer.position.set(...pos); outer.add(obj); flippers.push(outer); return outer; }
+// panel 1: Qb (torus + ring, both remap)
+const S1 = mkScene(); const qbT = flipper(orientedTorus(0x9db8ee), [0, 0, 0]); const qbR = flipper(orientedRing(0xc0262d), [0, 0, 0]); S1.add(qbT, qbR);
+// panel 2: original halves (top) and control pair of different origin (bottom)
+const S2 = mkScene();
+const oT = flipper(orientedTorus(0x9db8ee), [-3, 1.3, 0]), oR = flipper(orientedRing(0xc0262d), [3, 1.3, 0]);
+const kT = flipper(orientedTorus(0xb9c7a8), [-3, -1.6, 0]), kR = flipper(orientedRing(0x7a8f3a), [3, -1.6, 0]);
+S2.add(oT, oR, kT, kR);
+S2.add(line([-2.3, 1.3, 0], [1.7, 1.3, 0], 0xc0262d, true)); S2.add(line([-2.3, -1.6, 0], [1.7, -1.6, 0], 0x7a8f3a, true));
+// panel 3: fixed reader Qs (torus axis X + equatorial ring, no remapping) and one remapping element
+const S3 = mkScene();
+const qs = new THREE.Group(); qs.position.set(-1.6, 0, 0); qs.add(torusMesh([0, 0, 0], [1, 0, 0], 0xf2b36b, 0.35));
+qs.add(ringFromPolyline(ringPts(240).map(p => [0, p[0], p[1]]), 0xb07a1e, { arrows: 3 })); qs.add(arrow([-1, 0, 0], [1, 0, 0], 2.0, 0xb07a1e, 0.15)); S3.add(qs);
+const el3 = flipper(orientedRing(0xc0262d), [1.9, 0, 0]); S3.add(el3);
+const scenes = [{ s: S1, cell: 'c1', zoom: 1.0 }, { s: S2, cell: 'c2', zoom: 1.0 }, { s: S3, cell: 'c3', zoom: 1.0 }];
+const FIT = { c1: 1.7, c2: 4.6, c3: 3.0 };   // half-width of content to keep in view (R units)
+// labels per cell (HTML)
+const cellLab = (id, html, x, y) => { const d = document.createElement('div'); d.className = 'lb'; d.style.transform = 'none'; d.style.left = x; d.style.top = y; d.style.whiteSpace = 'normal'; d.style.maxWidth = '92%'; d.innerHTML = html; document.getElementById(id).appendChild(d); return d; };
+cellLab('c1', '<b>1 · Qb</b>: тор и кольцо переотображаются', '8px', '8px');
+cellLab('c2', '<b>2 · половинки Qb, разнесены на 6R</b>', '8px', '8px');
+cellLab('c2', 'исходная пара: тор ↔ кольцо одного Qb', '8px', '27%');
+cellLab('c2', 'контроль: тор и кольцо <b>разного происхождения</b>, тот же знак и счёт', '8px', '70%');
+cellLab('c3', '<b>3 · читатель Qs</b> (без переотображения) и переотображаемое кольцо', '8px', '8px');
+const sig1 = cellLab('c2', '', '8px', '31%'), sig2 = cellLab('c2', '', '8px', '77%'), sig3 = cellLab('c3', '', '8px', '72%'), fr1 = cellLab('c1', '', '8px', '88%');
+// orientation sign helpers (a = oriented own-rotation axis in world)
+const ax = obj => new THREE.Vector3(1, 0, 0).applyQuaternion(obj.quaternion);
+function step() {
+  st.frame++; const odd = st.frame % 2 === 1;
+  flippers.forEach(f => f.quaternion.copy(odd ? FLIP : new THREE.Quaternion()));
+  render();
+}
+function signTxt(v) { return v > 0 ? '+1' : '−1'; }
+function render() {
+  const sOrig = Math.sign(ax(oT).dot(ax(oR))), sCtrl = Math.sign(ax(kT).dot(ax(kR))), sRead = Math.sign(ax(el3).dot(new THREE.Vector3(1, 0, 0)));
+  st.hist.push(sRead); if (st.hist.length > 12) st.hist.shift();
+  sig1.innerHTML = `взаимный знак: <b>${signTxt(sOrig)}</b>`; sig2.innerHTML = `взаимный знак: <b>${signTxt(sCtrl)}</b>`;
+  const avg = st.hist.length >= 2 ? (st.hist[st.hist.length - 1] + st.hist[st.hist.length - 2]) / 2 : sRead;
+  sig3.innerHTML = `условный отклик для Qs: <b>${signTxt(sRead)}</b> · среднее за 2 кадра: <b>${avg === 0 ? '0' : signTxt(avg)}</b>`;
+  fr1.innerHTML = `кадр ${st.frame} · ${st.frame % 2 ? 'нечётный' : 'чётный'}`;
+  document.getElementById('hist').textContent = st.hist.map(signTxt).join(' ');
+  document.getElementById('frameN').textContent = st.frame;
+  document.getElementById('bridge').style.display = st.bridge ? '' : 'none';
+  window.__V5 = { frame: st.frame, sOrig, sCtrl, sRead };
+}
+const side = document.getElementById('side');
+side.innerHTML = `
+  <div class="plaque k">Правило <span class="st K">[К]</span> (часть 2, §1.5, шаг 3): каждый шаг τ₀ элемент поворачивается на 180° вокруг диаметра, ложится сам на себя; меняется только направление обхода. Это переотображение от кадра к кадру, не движение.</div>
+  <p class="note">Переотображаются: кольцо у Qu и Qc, тор у Qt, оба у Qb; у Qd и Qs переотображения нет <span class="st K">[К]</span>. Правило здесь не распространяется на все ароматы.</p>
+  <h2>Кадры</h2>
+  <div class="row"><button class="t" id="bF">кадр +1</button><button class="t" id="bA" aria-pressed="false">авто (1 кадр / 1,5 с)</button><span class="num">кадр <span id="frameN">0</span></span></div>
+  <p class="note">Между кадрами ничего не вращается: непрерывный поворот потребовал бы скорости обода πC/2 &gt; C.</p>
+  <h2>Что показывают знаки</h2>
+  <p><b>Панель 2.</b> Взаимный знак = sign(a_тор · a_кольцо), a — ориентированная ось собственного вращения. Обе пары — исходная и контрольная — разворачиваются в одном кадре, взаимный знак постоянен.</p>
+  <div class="plaque g">Контроль показывает: элементы <b>разного происхождения</b> с тем же знаком и счётом дают тот же устойчивый взаимный знак. Синхронность — не доказательство памяти о первоначальном партнёре. Связанность половинок через знак переотображения — <span class="st G">[Г]</span> этапа 9.</div>
+  <p><b>Панель 3.</b> Для неподвижного читателя Qs условный знакопеременный отклик sign(a_эл · a_Qs) меняется каждый кадр; среднее за два кадра — 0. Это <b>условный знак</b>, а не измеренный сигнал Qs и не активность Q3 <span class="st G">[Г]</span>.</p>
+  <p class="num">история отклика: <span id="hist"></span></p>
+  <label class="lay"><input type="checkbox" id="cBr"> <span class="st M">[Мост]</span> подпись-гипотеза</label>
+  <div class="plaque m" id="bridge" style="display:none"><span class="st M">[Мост]</span> Сохранение взаимного знака у разнесённых элементов — кандидат на носитель темпорального согласования; мостовое соответствие слабому взаимодействию и «связанности» из «Кода Вселенной». Не доказанный результат.</div>`;
+document.getElementById('bF').onclick = step;
+let timer = null;
+document.getElementById('bA').onclick = e => { st.auto = !st.auto; e.target.setAttribute('aria-pressed', st.auto); if (st.auto) timer = setInterval(step, 1500); else clearInterval(timer); };
+document.getElementById('cBr').onchange = e => { st.bridge = e.target.checked; render(); };
+function resize() { renderer.setSize(host.clientWidth, host.clientHeight, false); }
+window.addEventListener('resize', resize); resize();
+const cam = master.clone();
+(function loop() {
+  controls.update(); const cr = renderer.domElement.getBoundingClientRect();
+  for (const sc of scenes) {
+    const r = document.getElementById(sc.cell).getBoundingClientRect(); const x = r.left - cr.left, y = cr.bottom - r.bottom, w = r.width, h = r.height;
+    cam.copy(master); cam.aspect = w / h; const vf = 2 * Math.atan(Math.tan(cam.fov * Math.PI / 360) * cam.aspect); const need = FIT[sc.cell] / Math.tan(vf / 2) * 1.15;
+    cam.position.copy(master.position.clone().normalize().multiplyScalar(Math.max(need, FIT[sc.cell] * 2.2))); cam.updateProjectionMatrix(); cam.lookAt(0, 0, 0);
+    renderer.setViewport(x, y, w, h); renderer.setScissor(x, y, w, h); renderer.render(sc.s, cam);
+  }
+  requestAnimationFrame(loop);
+})();
+render();
+
+</script>
+</body></html>

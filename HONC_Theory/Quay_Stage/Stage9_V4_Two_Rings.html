@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V4 · Два кольца: ориентация и зацепление · HONC этап 9</title><style>
+:root{--ink:#1d2330;--muted:#5d6676;--line:#dfe3ea;--wash:#f6f7fa;--K:#1f7a3a;--D:#1f5fae;--G:#b45f06;--O:#6d7480;--M:#a3307a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;color:var(--ink);font:13.5px/1.4 "Segoe UI",Roboto,Arial,sans-serif}
+body{display:grid;grid-template-columns:1fr 390px;grid-template-rows:auto 1fr}
+header{grid-column:1/3;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:9px 14px 7px;border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0;font-weight:650}
+header .sub{color:var(--muted);font-size:12.5px}
+#view{position:relative;min-height:0;overflow:hidden}
+#view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lb{position:absolute;transform:translate(-50%,-120%);font-size:11.5px;white-space:nowrap;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:4px;padding:0 5px;pointer-events:none}
+.lb.g{color:var(--G);border-color:#f0c79a}.lb.k{color:#7b3fb0}
+aside{border-left:1px solid var(--line);background:var(--wash);padding:10px 13px;overflow:auto}
+aside h2{font-size:12px;margin:12px 0 5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+aside h2:first-child{margin-top:0}
+aside p{margin:0 0 6px}
+.st{font-weight:700;font-size:11.5px;border:1px solid currentColor;border-radius:4px;padding:0 4px;white-space:nowrap}
+.st.K{color:var(--K)}.st.D{color:var(--D)}.st.G{color:var(--G)}.st.O{color:var(--O)}.st.M{color:var(--M)}
+.plaque{background:#fff;border:1px solid var(--line);border-left:4px solid var(--D);border-radius:4px;padding:6px 8px;margin-bottom:8px;font-size:12.5px}
+.plaque.g{border-left-color:var(--G)}.plaque.m{border-left-color:var(--M)}.plaque.k{border-left-color:var(--K)}
+.lay{display:block;margin:2px 0}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0}
+button.t{border:1px solid var(--line);background:#fff;border-radius:5px;padding:3px 9px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink)}
+button.t[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=range]{width:100%}
+.num{font-variant-numeric:tabular-nums;font-family:Consolas,monospace;font-size:12.5px}
+table.d{border-collapse:collapse;width:100%;font-size:12px}
+table.d td,table.d th{border-bottom:1px solid var(--line);padding:2px 4px;text-align:left}
+.ok{color:var(--K);font-weight:650}.bad{color:#c0262d;font-weight:700}.warn{color:var(--G);font-weight:650}
+.note{color:var(--muted);font-size:12px}
+.big{font-size:20px;font-weight:700}
+svg.plot{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:4px}
+@media (max-width:900px){html,body{overflow:auto}body{display:block}#view{height:70vh}}
+</style></head>
+<body>
+<header><h1>V4 · Два кольца: коэффициент M_AB видит ориентацию, а не зацепление</h1><span class="sub">источник R = 1 в плоскости XY · приёмник R = 1 · два независимых режима · только рассчитанные узлы</span></header>
+<div id="view"></div>
+<aside id="side"></aside>
+<script id="data" type="application/json">{"two_rings":{"status":"[Д | N1-N2]: M_AB is the geometric (Neumann) coefficient; reading = M_AB * I_A. The link of I_A to the motion of the source (N3) is [Г] and is not needed for the table","source":"ring R = 1 in the XY plane, centre 0, traversed counter-clockwise seen from +Z","receiver_tilt":"ring R = 1, centre (0, 0, 0.5), plane spanned by X and (0, cos chi, sin chi)","tilt_table":[{"tilt_deg":0,"M_over_R":0.88539},{"tilt_deg":10,"M_over_R":0.91267},{"tilt_deg":20,"M_over_R":1.00523},{"tilt_deg":30,"M_over_R":1.08133},{"tilt_deg":40,"M_over_R":0.92692},{"tilt_deg":50,"M_over_R":0.72639},{"tilt_deg":60,"M_over_R":0.53277},{"tilt_deg":70,"M_over_R":0.3492},{"tilt_deg":80,"M_over_R":0.17281},{"tilt_deg":90,"M_over_R":0.0},{"tilt_deg":100,"M_over_R":-0.17281},{"tilt_deg":110,"M_over_R":-0.3492},{"tilt_deg":120,"M_over_R":-0.53277},{"tilt_deg":130,"M_over_R":-0.72639},{"tilt_deg":140,"M_over_R":-0.92692},{"tilt_deg":150,"M_over_R":-1.08133},{"tilt_deg":160,"M_over_R":-1.00523},{"tilt_deg":170,"M_over_R":-0.91267},{"tilt_deg":180,"M_over_R":-0.88539}],"crossing_family":"receiver tilted 40 deg (plane X, (0, sin40, cos40)), centre (2+d, 0, 0): Lk -1 for d<0, 0 for d>0","crossing_table":[{"d":-0.3,"Lk":-1,"M_over_R":-0.04657},{"d":-0.28,"Lk":-1,"M_over_R":-0.05386},{"d":-0.26,"Lk":-1,"M_over_R":-0.06113},{"d":-0.24,"Lk":-1,"M_over_R":-0.06838},{"d":-0.22,"Lk":-1,"M_over_R":-0.0756},{"d":-0.2,"Lk":-1,"M_over_R":-0.08279},{"d":-0.18,"Lk":-1,"M_over_R":-0.08996},{"d":-0.16,"Lk":-1,"M_over_R":-0.09711},{"d":-0.14,"Lk":-1,"M_over_R":-0.10423},{"d":-0.12,"Lk":-1,"M_over_R":-0.11133},{"d":-0.1,"Lk":-1,"M_over_R":-0.11841},{"d":-0.08,"Lk":-1,"M_over_R":-0.12547},{"d":-0.06,"Lk":-1,"M_over_R":-0.1325},{"d":-0.04,"Lk":-1,"M_over_R":-0.13952},{"d":-0.02,"Lk":-1,"M_over_R":-0.14651},{"d":-0.01,"Lk":-1,"M_over_R":-0.15},{"d":-0.0075,"Lk":-1,"M_over_R":-0.15087},{"d":-0.005,"Lk":-1,"M_over_R":-0.15174},{"d":-0.0025,"Lk":-1,"M_over_R":-0.15261},{"d":0.0,"Lk":0,"M_over_R":-0.1533},{"d":0.0025,"Lk":0,"M_over_R":-0.15226},{"d":0.005,"Lk":0,"M_over_R":-0.15106},{"d":0.0075,"Lk":0,"M_over_R":-0.14987},{"d":0.01,"Lk":0,"M_over_R":-0.1487},{"d":0.02,"Lk":0,"M_over_R":-0.14419},{"d":0.04,"Lk":0,"M_over_R":-0.13584},{"d":0.06,"Lk":0,"M_over_R":-0.12829},{"d":0.08,"Lk":0,"M_over_R":-0.12142},{"d":0.1,"Lk":0,"M_over_R":-0.11514},{"d":0.12,"Lk":0,"M_over_R":-0.10939},{"d":0.14,"Lk":0,"M_over_R":-0.10408},{"d":0.16,"Lk":0,"M_over_R":-0.09918},{"d":0.18,"Lk":0,"M_over_R":-0.09464},{"d":0.2,"Lk":0,"M_over_R":-0.09042},{"d":0.22,"Lk":0,"M_over_R":-0.08649},{"d":0.24,"Lk":0,"M_over_R":-0.08282},{"d":0.26,"Lk":0,"M_over_R":-0.07939},{"d":0.28,"Lk":0,"M_over_R":-0.07617},{"d":0.3,"Lk":0,"M_over_R":-0.07314}],"traversal":"source: X cos t + Y sin t; receiver: c + X cos t + e2 sin t, increasing t (readout8.py, ring(c, e1, e2, n)); crossing mode e2 = (0, sin 40, cos 40)"}}</script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.157.0/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+// ===== HONC stage-9 scenes · shared core (three.js r157, jsDelivr) =====
+// Geometry is taken from stage9_vis_data_v2.json without change. Units R = λ/2 = 1.
+
+
+
+const TUBE_R = 0.015;   // graphic radius of ring tubes (diameter 0.03) — NOT a physical thickness
+const TOR_A = 0.5;      // horn torus: axial radius = tube radius = 0.5
+
+function makeView(el, opts = {}) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  el.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd6dae3, 0.95));
+  const dl = new THREE.DirectionalLight(0xffffff, 0.85); dl.position.set(3, 5, 4); scene.add(dl);
+  const camera = new THREE.PerspectiveCamera(opts.fov || 38, 1, 0.05, 200);
+  camera.position.set(...(opts.cam || [6, 4, 7]));
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.target.set(...(opts.target || [0, 0, 0]));
+  const cbs = [];
+  function resize() { const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  window.addEventListener('resize', resize); resize();
+  (function loop() { controls.update(); cbs.forEach(f => f()); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+  return { renderer, scene, camera, controls, onFrame: f => cbs.push(f), resize };
+}
+const V = a => new THREE.Vector3(a[0], a[1], a[2]);
+const vec = V;
+function qFromZ(ax) { return new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), V(ax).normalize()); }
+
+function torusMesh(c, ax, color = 0x9db8ee, opacity = 0.35) {
+  const g = new THREE.TorusGeometry(TOR_A, TOR_A, 40, 80);
+  const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ color, transparent: true, opacity, roughness: 0.25, clearcoat: 0.4, depthWrite: false, side: THREE.DoubleSide }));
+  m.position.copy(V(c)); m.quaternion.copy(qFromZ(ax)); return m;
+}
+function axialCircle(c, ax, color = 0x7b3fb0, r = TOR_A) {
+  const g = new THREE.TorusGeometry(r, 0.009, 8, 120);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color }));
+  m.position.copy(V(c)); m.quaternion.copy(qFromZ(ax)); return m;
+}
+function sphereMesh(c, r, color = 0xc9d6f2, opacity = 0.3) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 64, 48), new THREE.MeshPhysicalMaterial({ color, transparent: true, opacity, roughness: 0.3, depthWrite: false, side: THREE.DoubleSide }));
+  m.position.copy(V(c)); return m;
+}
+// closed polyline → tube + direction arrows (polyline order = direction of traversal)
+function ringFromPolyline(P, color, opts = {}) {
+  const pts = P.map(V); if (pts[0].distanceTo(pts[pts.length - 1]) < 1e-6) pts.pop();
+  const curve = new THREE.CatmullRomCurve3(pts, true, 'centripetal');
+  const grp = new THREE.Group();
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(200, pts.length * 2), opts.r || TUBE_R, 8, true),
+    new THREE.MeshStandardMaterial({ color, roughness: 0.4, transparent: true, opacity: opts.opacity ?? 1 }));
+  grp.add(tube); grp.userData.tube = tube;
+  const arrows = new THREE.Group(); grp.add(arrows); grp.userData.arrows = arrows;
+  const na = opts.arrows ?? 3;
+  for (let i = 0; i < na; i++) {
+    const u = (i + 0.15) / na, p = curve.getPointAt(u), t = curve.getTangentAt(u);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.13, 14), new THREE.MeshStandardMaterial({ color: opts.arrowColor || 0x1d2330 }));
+    cone.position.copy(p); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), t); arrows.add(cone);
+  }
+  return grp;
+}
+function setOpacity(obj, op) { obj.traverse(o => { if (o.material) { o.material.transparent = true; o.material.opacity = op; o.material.needsUpdate = true; } }); }
+function dot3(c, r, color) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({ color })); m.position.copy(V(c)); return m; }
+function arrow(from, dir, len, color, head = 0.12) {
+  const d = V(dir).normalize(); const a = new THREE.ArrowHelper(d, V(from), len, color, head, head * 0.6); return a;
+}
+function line(a, b, color, dashed = false) {
+  const g = new THREE.BufferGeometry().setFromPoints([V(a), V(b)]);
+  const l = new THREE.Line(g, dashed ? new THREE.LineDashedMaterial({ color, dashSize: 0.08, gapSize: 0.05 }) : new THREE.LineBasicMaterial({ color }));
+  if (dashed) l.computeLineDistances(); return l;
+}
+
+// ----- labels in screen space -----
+function labeller(view, host) {
+  const items = []; const tmp = new THREE.Vector3();
+  view.onFrame(() => {
+    const w = host.clientWidth, h = host.clientHeight;
+    for (const it of items) {
+      tmp.copy(it.pos); if (it.obj) tmp.applyMatrix4(it.obj.matrixWorld); tmp.project(view.camera);
+      const vis = it.visible() && tmp.z < 1;
+      it.el.style.display = vis ? '' : 'none'; it.el.style.left = ((tmp.x + 1) / 2 * w) + 'px'; it.el.style.top = ((1 - tmp.y) / 2 * h) + 'px';
+    }
+  });
+  return (text, pos, opts = {}) => { const el = document.createElement('div'); el.className = 'lb ' + (opts.cls || ''); el.innerHTML = text; host.appendChild(el); const it = { el, pos: V(pos), obj: opts.obj || null, visible: opts.visible || (() => true) }; items.push(it); return it; };
+}
+
+// ----- geometry checks (pure) -----
+const G = {
+  sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  norm: a => Math.hypot(a[0], a[1], a[2]),
+  torMargin(p, c, ax) { const w = G.sub(p, c), n = G.norm(ax), u = [ax[0] / n, ax[1] / n, ax[2] / n], h = G.dot(w, u); const q = G.norm([w[0] - h * u[0], w[1] - h * u[1], w[2] - h * u[2]]); return Math.hypot(h, q - TOR_A) - TOR_A; },
+  circle(c, ax, r = TOR_A, n = 240) { const nn = G.norm(ax), u = ax.map(v => v / nn); const t = Math.abs(u[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]; let e1 = G.cross(u, t); const l = G.norm(e1); e1 = e1.map(v => v / l); const e2 = G.cross(u, e1); const P = []; for (let i = 0; i < n; i++) { const s = 2 * Math.PI * i / n; P.push([c[0] + r * (Math.cos(s) * e1[0] + Math.sin(s) * e2[0]), c[1] + r * (Math.cos(s) * e1[1] + Math.sin(s) * e2[1]), c[2] + r * (Math.cos(s) * e1[2] + Math.sin(s) * e2[2])]); } return P; },
+  minDist(P, Q) { let m = Infinity; for (const p of P) for (const q of Q) { const d = (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2; if (d < m) m = d; } return Math.sqrt(m); },
+  // Gauss linking integral of two closed polylines (midpoint rule)
+  lk(P, Q) {
+    const cl = A => (G.norm(G.sub(A[0], A[A.length - 1])) < 1e-9 ? A : A.concat([A[0]]));
+    const A = cl(P), B = cl(Q); let s = 0;
+    for (let i = 0; i < A.length - 1; i++) {
+      const a = [(A[i][0] + A[i + 1][0]) / 2, (A[i][1] + A[i + 1][1]) / 2, (A[i][2] + A[i + 1][2]) / 2], da = G.sub(A[i + 1], A[i]);
+      for (let j = 0; j < B.length - 1; j++) {
+        const b = [(B[j][0] + B[j + 1][0]) / 2, (B[j][1] + B[j + 1][1]) / 2, (B[j][2] + B[j + 1][2]) / 2], db = G.sub(B[j + 1], B[j]);
+        const r = G.sub(a, b), d = G.norm(r); s += G.dot(G.cross(da, db), r) / (d * d * d);
+      }
+    }
+    return s / (4 * Math.PI);
+  },
+  // distance from a point to a circle (centre c, unit axis u, radius r) — analytic
+  pcDist(p, c, u, r = TOR_A) { const w = G.sub(p, c), h = G.dot(w, u); const q = G.norm([w[0] - h * u[0], w[1] - h * u[1], w[2] - h * u[2]]); return Math.hypot(h, q - r); },
+  // minimum distance between two circles: 1-D scan over circle 1 + golden refinement (accurate to ~1e-9)
+  circDist(c1, a1, c2, a2, r = TOR_A) {
+    const n1 = G.norm(a1), u1 = a1.map(v => v / n1), n2 = G.norm(a2), u2 = a2.map(v => v / n2);
+    const t = Math.abs(u1[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]; let e1 = G.cross(u1, t); const l = G.norm(e1); e1 = e1.map(v => v / l); const e2 = G.cross(u1, e1);
+    const P = s => [c1[0] + r * (Math.cos(s) * e1[0] + Math.sin(s) * e2[0]), c1[1] + r * (Math.cos(s) * e1[1] + Math.sin(s) * e2[1]), c1[2] + r * (Math.cos(s) * e1[2] + Math.sin(s) * e2[2])];
+    const f = s => G.pcDist(P(s), c2, u2, r); const N = 360; let best = Infinity, bs = 0;
+    for (let i = 0; i < N; i++) { const v = f(2 * Math.PI * i / N); if (v < best) { best = v; bs = 2 * Math.PI * i / N; } }
+    let lo = bs - 2 * Math.PI / N, hi = bs + 2 * Math.PI / N; const g = (Math.sqrt(5) - 1) / 2;
+    for (let k = 0; k < 60; k++) { const x1 = hi - g * (hi - lo), x2 = lo + g * (hi - lo); if (f(x1) < f(x2)) hi = x2; else lo = x1; }
+    return Math.min(best, f((lo + hi) / 2));
+  },
+  apply(M, t, p) { return [M[0][0] * p[0] + M[0][1] * p[1] + M[0][2] * p[2] + t[0], M[1][0] * p[0] + M[1][1] * p[1] + M[1][2] * p[2] + t[1], M[2][0] * p[0] + M[2][1] * p[1] + M[2][2] * p[2] + t[2]]; },
+  rotX(deg) { const p = deg * Math.PI / 180, c = Math.cos(p), s = Math.sin(p); return [[1, 0, 0], [0, c, -s], [0, s, c]]; },
+  mul(A, B) { return A.map(r => [0, 1, 2].map(j => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j])); },
+};
+const fmt = (x, d = 4) => (Math.abs(x) < 0.5 * 10 ** -d ? '0' : x.toFixed(d)).replace('.', ',');
+const fmtS = (x, d = 3) => (Math.abs(x) < 0.5 * 10 ** -d ? '0,' + '0'.repeat(d) : (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(d).replace('.', ','));
+
+// ----- side panel helpers -----
+const ST = { 'К': 'st K', 'Д': 'st D', 'Г': 'st G', 'О': 'st O', 'М': 'st M' };
+function layerToggles(host, layers, onChange) {
+  host.innerHTML = layers.map(l => `<label class="lay"><input type="checkbox" data-k="${l.k}" ${l.on ? 'checked' : ''}> <span class="${l.cls}">${l.name}</span></label>`).join('');
+  host.querySelectorAll('input').forEach(i => i.onchange = () => onChange(i.dataset.k, i.checked));
+}
+
+const DATA = JSON.parse(document.getElementById('data').textContent);
+// TITLE: V4 · Два кольца: ориентация и зацепление · HONC этап 9
+/*HTML
+<header><h1>V4 · Два кольца: коэффициент M_AB видит ориентацию, а не зацепление</h1><span class="sub">источник R = 1 в плоскости XY · приёмник R = 1 · два независимых режима · только рассчитанные узлы</span></header>
+<div id="view"></div>
+<aside id="side"></aside>
+HTML*/
+const TW = DATA.two_rings;
+const view = makeView(document.getElementById('view'), { cam: [2.6, -4.2, 3.4], target: [0.8, 0, 0.3] });
+view.camera.up.set(0, 0, 1);
+const lab = labeller(view, document.getElementById('view'));
+const st = { mode: 'tilt', i: 0, bridge: false };
+const ringP = (c, e1, e2, n = 240) => { const P = []; for (let k = 0; k < n; k++) { const t = 2 * Math.PI * k / n; P.push([c[0] + Math.cos(t) * e1[0] + Math.sin(t) * e2[0], c[1] + Math.cos(t) * e1[1] + Math.sin(t) * e2[1], c[2] + Math.cos(t) * e1[2] + Math.sin(t) * e2[2]]); } return P; };
+const SRC = ringP([0, 0, 0], [1, 0, 0], [0, 1, 0]);
+view.scene.add(ringFromPolyline(SRC, 0x1f4fa8, { arrows: 4 }));
+const disk = new THREE.Mesh(new THREE.CircleGeometry(1, 96), new THREE.MeshBasicMaterial({ color: 0x1f4fa8, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false })); view.scene.add(disk);
+lab('источник A', [-1.05, -0.4, 0]);
+let recv = null, pierce = [];
+function receiver() {
+  if (st.mode === 'tilt') { const r = TW.tilt_table[st.i], c = r.tilt_deg * Math.PI / 180; return { P: ringP([0, 0, 0.5], [1, 0, 0], [0, Math.cos(c), Math.sin(c)]), row: r, par: `χ = ${r.tilt_deg}°` }; }
+  const r = TW.crossing_table[st.i], g = 40 * Math.PI / 180; return { P: ringP([2 + r.d, 0, 0], [1, 0, 0], [0, Math.sin(g), Math.cos(g)]), row: r, par: `d = ${r.d.toFixed(4).replace('.', ',')}` };
+}
+function plot() {
+  const rows = st.mode === 'tilt' ? TW.tilt_table.map(r => [r.tilt_deg, r.M_over_R, null]) : TW.crossing_table.map(r => [r.d, r.M_over_R, r.d === 0 ? null : r.Lk]);
+  const xs0 = rows[0][0], xs1 = rows[rows.length - 1][0], W = 350, Hh = 160, L = 38, R = 10, T = 10, B = 26;
+  const mn = Math.min(...rows.map(r => r[1])), mx = Math.max(...rows.map(r => r[1])), pad = 0.08 * (mx - mn || 1), vmin = Math.min(mn - pad, st.mode === 'tilt' ? -1.2 : mn - pad), vmax = Math.max(mx + pad, st.mode === 'tilt' ? 1.2 : mx + pad);
+  const xs = x => L + (x - xs0) / (xs1 - xs0) * (W - L - R), ys = v => T + (vmax - v) / (vmax - vmin) * (Hh - T - B);
+  let s = `<svg class="plot" viewBox="0 0 ${W} ${Hh}"><line x1="${L}" y1="${ys(0)}" x2="${W - R}" y2="${ys(0)}" stroke="#c4c9d2"/>`;
+  s += `<polyline fill="none" stroke="#1f5fae" stroke-width="1.6" points="${rows.map(r => xs(r[0]) + ',' + ys(r[1])).join(' ')}"/>`;
+  rows.forEach(r => s += `<circle cx="${xs(r[0])}" cy="${ys(r[1])}" r="1.8" fill="#1f5fae"/>`);
+  if (st.mode === 'cross') { const yl = v => v === 0 ? T + 6 : Hh - B - 6; s += `<polyline fill="none" stroke="#b45f06" stroke-width="1.4" stroke-dasharray="4 2" points="${rows.filter(r => r[2] !== null).map(r => xs(r[0]) + ',' + yl(r[2])).join(' ')}"/>`; s += `<text x="${W - R - 2}" y="${T + 16}" font-size="10" fill="#b45f06" text-anchor="end">Lk = 0</text><text x="${L + 4}" y="${Hh - B - 10}" font-size="10" fill="#b45f06">Lk = −1</text><text x="${xs(0)}" y="${Hh - B + 10}" font-size="9" fill="#b45f06" text-anchor="middle">d = 0: не опр.</text>`; }
+  const cur = rows[st.i]; s += `<line x1="${xs(cur[0])}" y1="${T}" x2="${xs(cur[0])}" y2="${Hh - B}" stroke="#c0262d" stroke-dasharray="3 2"/>`;
+  for (const v of [vmin, 0, vmax]) s += `<text x="${L - 4}" y="${ys(v) + 4}" font-size="10" text-anchor="end">${v.toFixed(2)}</text>`;
+  s += `<text x="${L}" y="${Hh - 8}" font-size="10">${st.mode === 'tilt' ? 'χ: 0°' : 'd: −0,3'}</text><text x="${W - R}" y="${Hh - 8}" font-size="10" text-anchor="end">${st.mode === 'tilt' ? '180°' : '+0,3'}</text>`;
+  s += `<text x="${L + 4}" y="${T + 10}" font-size="10" fill="#1f5fae">M_AB/R</text>`;
+  return s + '</svg>';
+}
+const side = document.getElementById('side');
+side.innerHTML = `
+  <div class="plaque">Геометрия и коэффициент <span class="st D">[Д | N1–N2]</span>. M_AB — геометрический коэффициент Неймана; показание = M_AB·I_A. Связь I_A с движением источника (N3) — <span class="st G">[Г]</span>, для таблицы не нужна.</div>
+  <h2>Режим</h2>
+  <div class="row"><button class="t" id="mT" aria-pressed="true">наклон приёмника χ</button><button class="t" id="mC">проход сквозь источник d</button></div>
+  <p class="note" id="mNote"></p>
+  <input type="range" id="sl" min="0" max="18" step="1" value="0">
+  <div class="row"><button class="t" id="bP">◀</button><button class="t" id="bN">▶</button><span class="num" id="par"></span></div>
+  <h2>Две разные величины</h2>
+  <table class="d"><tr><td>Lk — геометрическое число зацепления</td><td class="num big" id="lk"></td></tr>
+  <tr><td>M_AB/R — модельный коэффициент</td><td class="num big" id="mab"></td></tr></table>
+  <p class="note" id="lkNote"></p>
+  <div id="plot"></div>
+  <div class="plaque g" id="warn"></div>
+  <label class="lay"><input type="checkbox" id="cBr"> <span class="st M">[Мост]</span> подпись-гипотеза</label>
+  <div class="plaque m" id="bridge" style="display:none"><span class="st M">[Мост]</span> Показание, зависящее от ориентации, а не от зацепления, — пример темпорального согласования без обмена носителями; кандидат на мостовое соответствие слабому взаимодействию. Не доказанный результат.</div>`;
+const sl = document.getElementById('sl');
+function render() {
+  const R = receiver(); if (recv) view.scene.remove(recv); pierce.forEach(p => view.scene.remove(p)); pierce = [];
+  recv = ringFromPolyline(R.P, 0xc0262d, { arrows: 4 }); view.scene.add(recv);
+  // geometric linking: crossings of the source disk (live), undefined if the rings meet
+  // geometric Lk = signed piercings of the source disk (z = 0, |xy| < 1), as in readout8.py; analytic receiver, 4000 points
+  const Pd = (() => { const n = 4000, out = []; const c = st.mode === 'tilt' ? [0, 0, 0.5] : [2 + R.row.d, 0, 0]; const g = 40 * Math.PI / 180, ch = st.mode === 'tilt' ? R.row.tilt_deg * Math.PI / 180 : 0;
+    const e2 = st.mode === 'tilt' ? [0, Math.cos(ch), Math.sin(ch)] : [0, Math.sin(g), Math.cos(g)];
+    for (let k = 0; k < n; k++) { const t = 2 * Math.PI * k / n; out.push([c[0] + Math.cos(t), c[1] + Math.sin(t) * e2[1], c[2] + Math.sin(t) * e2[2]]); } return out; })();
+  let live = 0, edge = Infinity;
+  for (let k = 0; k < Pd.length; k++) { const p = Pd[k], q = Pd[(k + 1) % Pd.length]; if ((p[2] < 0 && q[2] >= 0) || (p[2] >= 0 && q[2] < 0)) { const s = p[2] / (p[2] - q[2]); const rr = Math.hypot(p[0] + s * (q[0] - p[0]), p[1] + s * (q[1] - p[1])); edge = Math.min(edge, Math.abs(rr - 1)); if (rr < 1) live += Math.sign(q[2] - p[2]); } }
+  const dmin = Math.min(edge, G.minDist(R.P, SRC));
+  let lkText, undefinedLk = false;
+  if (st.mode === 'cross' && R.row.d === 0) { lkText = 'не определено'; undefinedLk = true; }
+  else if (edge < 1e-9) { lkText = 'не определено'; undefinedLk = true; }
+  else lkText = String(Math.round(live)).replace('-', '−');
+  for (let k = 0; k < R.P.length; k++) { const p = R.P[k], q = R.P[(k + 1) % R.P.length]; if ((p[2] <= 0) !== (q[2] <= 0)) { const s = p[2] / (p[2] - q[2]); const x = [p[0] + s * (q[0] - p[0]), p[1] + s * (q[1] - p[1]), 0]; const inside = Math.hypot(x[0], x[1]) < 1; const m = dot3(x, 0.03, inside ? 0xb45f06 : 0x9aa0aa); view.scene.add(m); pierce.push(m); } }
+  document.getElementById('par').textContent = R.par;
+  document.getElementById('lk').textContent = lkText;
+  document.getElementById('mab').textContent = fmtS(R.row.M_over_R, 5);
+  document.getElementById('lkNote').innerHTML = undefinedLk
+    ? 'Кольца пересекаются: число зацепления в этом узле <b>не определено</b> (в данных стоит Lk = 0 — значение соседнего интервала). Коэффициент M_AB при этом конечен и непрерывен.'
+    : `Lk посчитан в странице как число проколов диска источника со знаком (оранжевые точки — внутри диска, серые — вне). ${st.mode === 'cross' ? 'Совпадает с таблицей: ' + (Math.round(live) === R.row.Lk ? 'да' : 'нет') : ''}`;
+  document.getElementById('mNote').innerHTML = st.mode === 'tilt'
+    ? 'Центр приёмника (0; 0; 0,5), плоскость (X, (0, cos χ, sin χ)), 19 узлов через 10°.'
+    : 'Приёмник наклонён на 40°: плоскость (X, (0, sin 40°, cos 40°)), центр (2 + d; 0; 0). Плоскость фиксирована, 39 узлов.';
+  document.getElementById('warn').innerHTML = st.mode === 'tilt'
+    ? 'M_AB = 0 при χ = 90° — следствие зеркальной симметрии <b>этой</b> постановки, а не закон для всех перпендикулярных колец.'
+    : 'При переходе d через 0 геометрический Lk скачет с −1 на 0, а M_AB/R меняется без ступени (излом в точке пересечения).';
+  document.getElementById('plot').innerHTML = plot();
+  document.getElementById('bridge').style.display = st.bridge ? '' : 'none';
+  window.__V4 = { mode: st.mode, i: st.i, lk: lkText, live, M: R.row.M_over_R, dmin };
+}
+function setMode(m) { st.mode = m; st.i = m === 'tilt' ? 0 : 0; sl.max = (m === 'tilt' ? TW.tilt_table.length : TW.crossing_table.length) - 1; sl.value = 0; document.getElementById('mT').setAttribute('aria-pressed', m === 'tilt'); document.getElementById('mC').setAttribute('aria-pressed', m === 'cross'); render(); }
+sl.oninput = () => { st.i = +sl.value; render(); };
+document.getElementById('bP').onclick = () => { st.i = Math.max(0, st.i - 1); sl.value = st.i; render(); };
+document.getElementById('bN').onclick = () => { st.i = Math.min(+sl.max, st.i + 1); sl.value = st.i; render(); };
+document.getElementById('mT').onclick = () => setMode('tilt'); document.getElementById('mC').onclick = () => setMode('cross');
+document.getElementById('cBr').onchange = e => { st.bridge = e.target.checked; render(); };
+window.__V4set = (m, i) => { setMode(m); st.i = i; sl.value = i; render(); return window.__V4; };
+setMode('tilt');
+
+</script>
+</body></html>
