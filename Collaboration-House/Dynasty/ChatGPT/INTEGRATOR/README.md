@@ -1,10 +1,11 @@
 # Chief Integrator / Methodologist — dynasty office index
 
-**Current professional office, not an automatic task queue.** Last index review: 2026-11-12.
+**Current professional office, not an automatic task queue.** Last index review: 2026-12-09.
 
 ## Read first
 - [Permanent professional contract](INTEGRATOR_SUCCESSOR_CONTRACT_FINAL_2026-10-16.md) — office responsibilities and limits; **Author has final authority**.
 - [Professional successor memory (12 Nov)](INTEGRATOR_SUCCESSOR_PROFESSIONAL_MEMORY_2026-11-12.md) — lessons, current sources and failure-prevention procedure; **not a Work Permit**.
+- [Team operating lessons and succession audit (9 Dec)](INTEGRATOR_TEAM_OPERATING_LESSONS_AND_SUCCESSION_AUDIT_2026-12-09.md) — Integrator output discipline, team function boundaries, complete dispatches, Keeper's four task modes, and successor-oriented error checks; **not a role appointment, canon change, or Work Permit**.
 - [KT-1 integrator decision (12 Nov)](INTEGRATOR_KT1_FINAL_GATE_DECISION_2026-11-12.md) — signoff recommendation with the K4 timing exception; **not an Author signature**.
 - [Gate V4](INTEGRATOR_SUCCESSOR_GATE_V4_2026-11-01.md) — A–G, I, K, L professional criteria; H/J are historical cases dated 01.11.
 - [Birth Protocol V4](INTEGRATOR_BIRTH_PROTOCOL_V4_2026-11-01.md) — dated procedure; use the Doctor/Author's latest decisions.
