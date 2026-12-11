@@ -1,6 +1,13 @@
 # Chief Integrator / Methodologist — dynasty office index
 
-**Current professional office, not an automatic task queue.** Last index review: 2026-12-09.
+**Current professional office, not an automatic task queue.** Last index review: 2026-12-11.
+
+## Current prenatal intake — 11 December 2026
+
+- [Doctor: new Integrator birth control](DOCTOR_INTEGRATOR_BIRTH_CONTROL_2026-12-11.md) — **formation authorized by Author; new candidate not yet examined or activated**. Professional inheritance and current working-state inheritance are separate. The incumbent's last ChatGPT page could not be inspected in Doctor's session; do not infer death or vacancy.
+- [Doctor → Dot: second-assistant source-audit order](DOCTOR_TO_DOT_INTEGRATOR_PRENATAL_ORDER_2026-12-11.md) — prepare complete provenance and live 9–11 Dec current-state package for Doctor; message is **prepared in repo, not claimed delivered to Dot**.
+- Date priority: the 09 Dec [team lessons/audit](INTEGRATOR_TEAM_OPERATING_LESSONS_AND_SUCCESSION_AUDIT_2026-12-09.md) is the latest **verified predecessor professional document listed here**; ask Dot to verify any later separately authored testament and latest source material before calling it current.
+- A new Integrator does **not** inherit any predecessor Work Permit, scientific verdict, chat memory or office activation. Author appointment follows Doctor gate.
 
 ## Read first
 - [Permanent professional contract](INTEGRATOR_SUCCESSOR_CONTRACT_FINAL_2026-10-16.md) — office responsibilities and limits; **Author has final authority**.
