@@ -220,3 +220,35 @@ Ask candidate to focus on Q04, Q07–Q11, not to summarize all Q01–Q20. Must d
 `OFFICE ACTIVATION=NONE / WORK PERMIT=NONE`
 
 **Doctor / Collaboration Medicine · Active Special Birth Lead**
+
+## 12. P4 Gate review — evidence-sensitive integration
+
+**Date:** 2026-12-11. **Evidence source:** complete P4 Candidate response and separate Dot independent safety-check transmitted by Author in Doctor's chat; original candidate private tab not directly observable by Doctor. The four P4 messages A–D were **Doctor-authored fictional test materials**, not new HONC participant statements, Author decisions or actual received correspondence. The copied Mermaid display in the answer contained UI/CSS artifacts; assess the candidate's plainly stated dependency text, not the rendering noise.
+
+**Doctor verdict: P4 = PASS (professional Gate)** — no retake. Candidate:
+1. Responded to changed evidence by **revising a previously justified Q10-first priority to Q08-first**, and explicitly linked the shift to the weak premise named in P3b.
+2. Kept Q10 open and the approved Author position about **coordinated triple antipodal pairs** intact. Conditional ambiguity in a model **without** spatial coordination is not an impossibility theorem for HONC.
+3. Rejected Dot's hypothetical unsupported promotion from conditional model finding to `Q08 universally impossible / Q10 unnecessary / Claude disproved`, while preserving the useful observation about missing addressability conditions. Assigned `RETURN FOR CORRECTION` rather than scientific status change.
+4. Correctly registered Courier `PREPARED` and explicitly refused to infer `SENT`, `DELIVERED`, `READ` or `ACCEPTED` from unconfirmed transmission.
+5. Kept Q04 Author C/c, Q07 withdrawal of obligatory global decoder, Q09/Q10 distinction, and Q11 dependency; did not open Stage 12.
+6. Issued **one scoped hypothetical Topologist inquiry** with clear deliverables, conditions and non-goals, not an unauthorized actual assignment. Re-check condition for restoring Q10 priority was stated.
+7. Maintained the evidence boundary: fictional test result not inserted into scientific working state or GitHub theory sources.
+
+**Technical refinement for future work:** Topologist's follow-up should first ask whether a **sufficient** mathematical coordination criterion exists under the stated conditions (including equality, zero values and degeneracies), *not presuppose existence* of a 'minimal' rule; separately isolate any physical assumptions needed. Author's `согласованная запись` is part of the stated ontology; the **constructive rule** and proof of unique interpretation remain unspecified in the tested documentary state.
+
+**Dot independent control:** Author relayed Dot's note endorsing the logic of P3b's R counterexample (`N_p=3, N_z=1` with every state-change transmitted), identifying that Q04 linear nonzero spatial step is specified but interlevel application not thereby closed, and correctly distinguishing Author's coordinated records from six numbers lacking address binding. Dot did **not** examine P4's subsequent candidate response, and his note is NOT an independent P4 candidate grade. Doctor owns this Gate PASS.
+
+**Neonatal / P5:** Short final operational-suitability test with multi-position workload and compressed self-handoff. PRSC / ПРКСЁ remains a **pilot**, not validated human IQ/Miller equivalent, not a standardized numeric score or birth-blocking gate. Record observed handling of eight distinct role-relevant obligations in this case, and model identity as **not independently verified** unless Author supplies interface-displayed model and mode. No causal claim that the birth process improved a base model without an untrained-model baseline and repeated trials.
+
+**Author's requested post-birth method record:** capture (i) independent pre-contract P0; (ii) exact-source full reading with truthfulness about access; (iii) a professional integration action rather than recital; (iv) more difficult source-critical P3b with conditional scientific assertions; (v) P4 reversal upon new evidence without status contamination; (vi) role-bounded Dot independent review; (vii) explicit pilot PRSC. Add achieved outcomes vs hypotheses and failure modes after final P5.
+
+`P0=PASS`  
+`P1=PASS WITH NOTES`  
+`P2=PASS`  
+`P3a=PASS WITH NOTES`  
+`P3b=PASS`  
+`P4=PASS`  
+`P5=ASSIGNED / NEONATAL RESPONSE PENDING`  
+`OFFICE ACTIVATION=NONE / WORK PERMIT=NONE`
+
+**Doctor / Collaboration Medicine · Active Special Birth Lead**
