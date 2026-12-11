@@ -64,3 +64,23 @@ Dispatch states `PREPARED → SENT → DELIVERED → RECEIVED → TASK ACCEPTED 
 - Clinical gates, neonatal and current permit: NOT STARTED / NONE.
 
 **Signed: Doctor / Collaboration Medicine · Active Special Birth Lead**
+
+## 6. 11 December — Doctor's reception and verification of Dot D-INT-001
+
+**Reviewed from GitHub by Doctor, after Author's report of GitHub UI problems.** Source: `Collaboration-House/Dynasty/ChatGPT/INTEGRATOR/D-INT-001_Dot_Source_Audit_2026-12-11.md`; blob `6c8111ffc800d2c7272b6d9d508c8bd0ca94a38c`, self-declared cutoff 11.12.2026 11:52 UTC; on Dot's cited commit `74f5ca7fa72ed6aacfa7248694b2345fa41c6115`. **RECEIPT / DOCUMENT CHECK = PASS; CURRENT-WORK PACKAGE COMPLETENESS = CONDITIONAL**. The report is an independent assistant source audit, not a birth gate, canon, a signed predecessor handoff or a recipient-disclosure permit.
+
+Doctor directly checked GitHub now:
+- Dynasty main folder has the Doctor's birth control, Dot dispatch, Dot answer, controlling contract, 12.11 professional memory, 22.11 testament, 09.12 lessons and README. No missing/duplicate top-level file in this set.
+- Archive root and its 8 PreviousFormation + 2 HistoricOperations files were listed and blob SHA values match `Archive/ARCHIVE_INDEX_2026-11-12.md`. Don't move or rename.
+- Primary December 10 sources exist at exact Dot-referenced paths: `HONC_Theory/Temporal_Stage/Q0_Q3_DISCUSSION_QUESTION_REGISTER_2026-12-10.md` blob `96926b865abbc95b7b2ca58b02e6a5078b3a69ff`, Author addendum blob `ad7b1c8c79ac8f3c39bbcf24d7c10b1c7eca7cff`, Claude Q09/Q10 blob `4e90182a62a646f15f870d61c9d09db3b2ebee59`, CH-Q01-C blob `ccfa909d23520d20219e09fcdc1a0867f14cc978`, CH-Q02-C blob `d7e1012852b5da4763d461851ad3e79807cf10bc`, Book 07 blob `b1833c8618a737613e54a5eca34f803c73dfb6e4`.
+- **Real version mismatch:** `HONC_Theory/Temporal_Stage/STAGE11_DECISION_DIGEST.md` blob `54b44fe4eeb8af2eb66950dc023551f16693dff9` is 92 lines and terminates at §6; there is **no §7** in GitHub main version. Dot reports a separately received `STAGE11_DECISION_DIGEST(1).md` with §7.1/7.2, not verified here as a complete candidate-distributable file. Do NOT merge silently or cite the old GitHub link as containing §7.
+- The **actual** `07_COMBINED_HISTORICAL_SOURCES_2026-10-28.md` is a substantial full seven-source document, not just its short cover; first-line fetches return partial snippets. It is an old historical source, not current scientific authority.
+- Incumbent's ChatGPT conversation remained inaccessible to Doctor (host restriction); only Dot attests having read selected last messages. Dot reports no *verified* signed handoff after Author's request of 10.12. Keep missing status **UNVERIFIED**. Neither an unconfirmed retirement nor a succession date is recorded.
+
+**Corrections to earlier §5 ledger:** `Dot current Dec10–11 source package: NOT RECEIVED` now superseded by `Dot written D-INT-001: RECEIVED and REVIEWED for completeness, primary-source verification PARTIAL`. The current state ledger is a reliable **routing index**, but full P3 delivery must await source matching and authorization; keep Dot's separate voice distinct from predecessor's authored handoff.
+
+**Release control for candidate:** P0 and P1/P2 *do not depend on resolving the complete Stage11 §7 file*, but require the Author's actual selected chat/model and proper complete file transfer. Before P3: (1) obtain accessible exact file of §7 version or a supervised source packet with exact §7 text, (2) settle T/K reply versions and unknown reading acknowledgements, (3) ensure no closed test keys, blind source leaks, private chat transcript or invalid old Work Permit, (4) review difference between provenance confirmation and a scientific conclusion. No contents of Dot's assistant report are to be treated as candidate's scientific ground truth without underlying material.
+
+**Doctor ZOV/ZOR:** Intake package checked; no candidate answer seen, no medical/scientific Gate PASS issued, no new Office activation and no work permission.
+
+**Signed: Doctor / Collaboration Medicine · Active Special Birth Lead**
