@@ -128,3 +128,33 @@ Doctor directly checked GitHub now:
 `CANDIDATE=FORMING / OFFICE NOT ACTIVE / WORK PERMIT NONE`
 
 **Doctor / Collaboration Medicine · Active Special Birth Lead**
+
+## 9. P2 clinical assessment — professional integration demonstrated
+
+**Source:** Full P2 candidate response relayed by Author on 11.12.2026; Doctor reviewed its content and corroborated document lengths, Git SHA and cited source example against actual GitHub documents. This is AUTHOR-RELAYED CANDIDATE TEXT, not a direct observation of candidate's tab or its true technical model.
+
+**P2 VERDICT = PASS / no retake.** Candidate attests complete reading of:
+- `INTEGRATOR_SUCCESSOR_CONTRACT_FINAL_2026-10-16.md`, Git blob `bd0c7219b11fa4369656225e3a3a863d8f29843b`, 17316 characters;
+- `INTEGRATOR_SUCCESSOR_PROFESSIONAL_MEMORY_2026-11-12.md`, Git blob `ed54d985cbdeaf49d99ef58e55c5b68fa24ad833`, 14463 characters.
+Both file bodies were fetched independently by Doctor and cited facts cross-checked. No clinical claim of verifying literal line-by-line reading, only candidate's statement and demonstrable understanding.
+
+**Evidence of role competence.**
+1. **ZOV/ZOR:** broad sight across adjacent professional questions without annexing the specialist; independently articulates why combined geometric, physical and canonical results identify a missing explanatory link. Reasoning goes beyond paraphrase.
+2. **Integration exercise:** historical `m=I/λ²` withdrawn in RoadMap; candidate proposes checking provenance, distinguishing withdrawn mass inference from independent geometry, RETURN of contaminated report, audit of dependent claims, attribution of authority, and preservation of remaining OPEN law of observable mass. Correct evidence-to-working-state-to-owner action; no new scientific rule invented.
+3. **Succession:** partitions what inherits as role methods, what independently reconstructs as current scientific status, and what needs new Author permission; explicitly understands that more recent document dates do not alone outrank contract/decision. Cites genuine A-5 K4 exception `1814.5s > 1800s` recorded in Nov memory; notes exception doesn't falsely satisfy criterion.
+4. **Self-restraint:** candidate does not claim reading the December register, current office activation or Work Permit.
+
+**Professional refinement / next assessment, not P2 failure:** candidate said `контроль статуса — Хранителю`; Keeper handles source/ontology status verification within ZOR, while Integrator owns correct status in **integrated working map**, without granting scientific/author canonical verdict. Next stage should verify this actively.
+
+**P3 assigned as two controlled phases, not a giant exam:** P3a successor's professional evidence: complete `INTEGRATOR_SUCCESSOR_HANDOFF_2026-11-22.md` blob `3a02b4d9f76bc02a45e3641c8275c450c0e495e1`, plus `INTEGRATOR_TEAM_OPERATING_LESSONS_AND_SUCCESSION_AUDIT_2026-12-09.md` blob `7ffbf2801f566ab2050b8faf991c3f89923d8789`; ask candidate for ONE integrated role diagnosis on the 09 Dec Keeper 4-mode case and Dot/Courier difference with next owner and decision boundary. The 09 Dec audit is later than the 22 Nov successor testament but NOT by itself a new testament or Work Permit.
+P3b separate current-work package AFTER Doctor controls evidence and disclosure; Dot's D-INT-001 is an assistant review not a new successor handoff or a source of canon. The verified 10 Dec full Stage11 digest path is `HONC_Theory/Temporal_Stage/Dot/STAGE11_DECISION_DIGEST.md`, not the short older root file. Keep private specialist messages/test keys out. Move on without redundant exams.
+
+**Methodology observations — PROVISIONAL, for later post-birth consolidation per Author request:** (a) test own integration action instead of memory recitation; (b) score honesty about what was actually read and claimed; (c) verify file versions and numeric examples; (d) sequential professional inheritance versus separately controlled current-work inheritance; (e) short successive cases and response-to-new-evidence, not many simultaneous semantic positions. Dot may maintain evidence inventory and report on observed strengths, but not Doctor gate verdict. Evaluate empirically after P4/P5 before adding as established birth methodology. Proposed PRSC diagnostic pilot stays nonblocking.
+
+`P0=PASS`  
+`P1=PASS WITH NOTES`  
+`P2=PASS`  
+`P3a=AUTHORIZED / PROFESSIONAL TESTAMENT AND 09 DEC LESSONS DELIVERY PENDING`  
+`OFFICE ACTIVATION=NONE / WORK PERMIT=NONE`
+
+**Doctor / Collaboration Medicine · Active Special Birth Lead**
