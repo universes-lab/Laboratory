@@ -5,8 +5,10 @@
 ## Current prenatal intake — 11 December 2026
 
 - [Doctor: new Integrator birth control](DOCTOR_INTEGRATOR_BIRTH_CONTROL_2026-12-11.md) — **formation authorized by Author; new candidate not yet examined or activated**. Professional inheritance and current working-state inheritance are separate. The incumbent's last ChatGPT page could not be inspected in Doctor's session; do not infer death or vacancy.
-- [Doctor → Dot: second-assistant source-audit order](DOCTOR_TO_DOT_INTEGRATOR_PRENATAL_ORDER_2026-12-11.md) — prepare complete provenance and live 9–11 Dec current-state package for Doctor; message is **prepared in repo, not claimed delivered to Dot**.
-- Date priority: the 09 Dec [team lessons/audit](INTEGRATOR_TEAM_OPERATING_LESSONS_AND_SUCCESSION_AUDIT_2026-12-09.md) is the latest **verified predecessor professional document listed here**; ask Dot to verify any later separately authored testament and latest source material before calling it current.
+- [Doctor → Dot: second-assistant source-audit order](DOCTOR_TO_DOT_INTEGRATOR_PRENATAL_ORDER_2026-12-11.md) — original order, retained unchanged. **Dot has since returned his report**; do not mistake the original `PREPARED` status for current intake state.
+- [Dot D-INT-001: source audit received 11 Dec](D-INT-001_Dot_Source_Audit_2026-12-11.md) — independent report, version cutoff 11:52 UTC; **Doctor reviewed document and verified key GitHub paths; P3-source completeness CONDITIONAL**. This report is **for Doctor/Author**, not automatic candidate reading, science verdict, new testament or Work Permit. See [Doctor's birth control §6](DOCTOR_INTEGRATOR_BIRTH_CONTROL_2026-12-11.md).
+- Date priority: the 09 Dec [team lessons/audit](INTEGRATOR_TEAM_OPERATING_LESSONS_AND_SUCCESSION_AUDIT_2026-12-09.md) is the latest **verified predecessor professional document listed here**. Dot found a 10 Dec **Author request** for another handoff, but **not a verified signed successor text**. The 10 Dec working-state sources are separate from professional inheritance.
+- **Stage11 version alert:** [GitHub initial digest](../../../../HONC_Theory/Temporal_Stage/STAGE11_DECISION_DIGEST.md) is **92 lines / §§1–6 only**. Dot reports a separately received revised digest with §7.1/7.2. Do not send the GitHub digest as the complete revised version; get the exact file/text before P3.
 - A new Integrator does **not** inherit any predecessor Work Permit, scientific verdict, chat memory or office activation. Author appointment follows Doctor gate.
 
 ## Read first
