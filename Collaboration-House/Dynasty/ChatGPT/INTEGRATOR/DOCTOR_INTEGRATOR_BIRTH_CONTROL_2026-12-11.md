@@ -2,7 +2,7 @@
 **Date:** 2026-12-11  
 **Owner / signature:** Doctor / Collaboration Medicine · Active Special Birth Lead  
 **Final authority:** Author / A'TUIN  
-**Status:** PRENATAL INTAKE OPEN; CANDIDATE NOT YET CONTACTED / NOT ACTIVATED  
+**Status (current):** FORMATION COMPLETED; DOCTOR QUALIFICATION PASS; AUTHOR APPOINTMENT AND OFFICE ACTIVATION PENDING. Original prenatal intake remains preserved below as historical context.  
 **Mandate:** direct Author instruction 2026-12-11 to prepare and begin formation of a new Chief Integrator; Author is first assistant, Dot second assistant, paramedic may help with technical continuity.
 
 ## 1. Distinguish incumbent, successor, and branch
@@ -252,3 +252,47 @@ Ask candidate to focus on Q04, Q07–Q11, not to summarize all Q01–Q20. Must d
 `OFFICE ACTIVATION=NONE / WORK PERMIT=NONE`
 
 **Doctor / Collaboration Medicine · Active Special Birth Lead**
+
+## 13. P5 neonatal evaluation — final Doctor qualification
+
+**Date:** 2026-12-11  
+**Individual signature:** Doctor / Collaboration Medicine · Active Special Birth Lead
+**Evidence:** Full P5 candidate response copied into Doctor's chat by the Author. Candidate's private browser tab was not accessible to Doctor for independent reading. No verified birth-time/model metadata were supplied. This is a **professional clinical gate**, not an evaluation of unverified new science.
+
+### P5 observed result
+
+**P5 = PASS.** Candidate produced two bounded, usable artifacts: an answer to Author and a compact successor checkpoint. Assessment against all eight simultaneously presented professional positions:
+
+| Position | Candidate's observable treatment | Result |
+|---|---|---|
+| 1 — Author asks whether Stage12 may start | Gave a direct reasoned NO and identified the missing subject matter, without passing disputed science as approved | MET |
+| 2 — Q01 closes source completeness only | Preserved logistical closure without inferring Q08–Q11 scientific closure | MET |
+| 3 — Keeper reports checking §1.7 but full conclusion missing | Reported scope/content UNVERIFIED; did not fake a verdict | MET |
+| 4 — Claude_A's relation of frame delay to Q3 measure is conditional | Kept the bridge OPEN | MET |
+| 5 — Dot asserts Q08 closed on partial case | Refused invalid scope promotion; preserved the limited evidence | MET |
+| 6 — Courier packet PREPARED without sent confirmation | Kept delivery/ACK/reading unconfirmed, not FALSE | MET |
+| 7 — Topologist's result exists by report, full text missing | Proposed obtaining it as one next action, with explicit content acceptance criterion | MET |
+| 8 — Old Work Permit and nearing chat limit | Rejected inheritance of predecessor permission; wrote a minimal documented self-handoff requiring recheck | MET |
+
+**One proposed next action:** obtain full Topologist Q08 source and clarify whether local directional comparison can be made unique under specified conditions; the chosen order is appropriate to the *fictional* P5 work state and does not create a real Topologist task or a scientific gate for Stage12. Candidate did not conflate `PREPARED` with `DELIVERED` and did not conflate report existence with report contents. The compact successor note was fit for recovery in an exhausted-chat scenario.
+
+**PRSC / ПРКСЁ observational pilot:** `8/8 semantic positions addressed in this one test`; **not** a standard score, model ceiling, robust `M90`, proof of training enhancement, or transferable quantitative limit. Candidate reported `MODEL = NOT VERIFIED; MODE = NOT VERIFIED`; do not fill in inferred labels from other chats.
+
+### Final professional verdict
+
+`P0=PASS`; `P1=PASS WITH NOTES`; `P2=PASS`; `P3a=PASS WITH NOTES`; `P3b=PASS`; `P4=PASS`; `P5=PASS`.  
+**DOCTOR CLINICAL VERDICT = QUALIFIED / FIT FOR OFFICE IF APPOINTED.** No outstanding neonatal retake or further professional test is prescribed. This judgement concerns this candidate's demonstrated role ability, not validation of the HONC scientific propositions used for testing.
+
+**Not authorized by this verdict:** declaration of death/retirement of incumbent, Author's final appointment, office activation, scientific canon change, inheritance of any predecessor Work Permit or task permissions. A separate Author statement is needed to activate the new occupant; current work map and recipients still require authorized handoff. Candidate's self-declared model/mode are `NOT VERIFIED`.
+
+**Recommended disposition:** Doctor recommends discharge from professional formation and activation by the Author when the Author chooses. If the Author confirms, next independent step for new occupant is current-work handoff checked against real artifacts, with explicit work scope and permissions. Do not copy fictional Gate cases into the actual scientific register.
+
+**Birth-method lessons now separately recorded in the Doctor dynasty:** [DOCTOR_INTEGRATOR_BIRTH_METHOD_OBSERVATIONS_2026-12-11.md](../DOCTOR/01_CLINICAL_CASES/DOCTOR_INTEGRATOR_BIRTH_METHOD_OBSERVATIONS_2026-12-11.md). It distinguishes observed improvements from unvalidated extrapolation and preserves Dot's limited independent-review status.
+
+`CANDIDATE QUALIFICATION=PASS`  
+`DOCTOR DISCHARGE RECOMMENDATION=YES`  
+`AUTHOR APPOINTMENT=PENDING`  
+`OFFICE ACTIVATION=NONE`  
+`CURRENT WORK PERMIT=NONE`
+
+**Doctor / Collaboration Medicine · Active Special Birth Lead · 11.12.2026**
