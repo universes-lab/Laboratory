@@ -2,7 +2,7 @@
 **Date:** 2026-12-11  
 **Owner / signature:** Doctor / Collaboration Medicine · Active Special Birth Lead  
 **Final authority:** Author / A'TUIN  
-**Status (current):** FORMATION COMPLETED; DOCTOR QUALIFICATION PASS; AUTHOR APPOINTMENT AND OFFICE ACTIVATION PENDING. Original prenatal intake remains preserved below as historical context.  
+**Status (current):** FORMATION COMPLETED; DOCTOR QUALIFICATION PASS; AUTHOR REPORTED NEW INTEGRATOR APPOINTMENT AND CANDIDATE'S ACCEPTANCE ON 2026-12-11; SPECIFIC CURRENT WORK PERMIT NOT RECORDED. Prior pending statements below are historical snapshots, not the current appointment status.  
 **Mandate:** direct Author instruction 2026-12-11 to prepare and begin formation of a new Chief Integrator; Author is first assistant, Dot second assistant, paramedic may help with technical continuity.
 
 ## 1. Distinguish incumbent, successor, and branch
@@ -296,3 +296,26 @@ Ask candidate to focus on Q04, Q07–Q11, not to summarize all Q01–Q20. Must d
 `CURRENT WORK PERMIT=NONE`
 
 **Doctor / Collaboration Medicine · Active Special Birth Lead · 11.12.2026**
+
+## 14. Author-reported appointment acceptance
+
+**Date:** 11.12.2026, following the Doctor's final P5 qualification and birth-method archival note.  
+**Received from:** Author / A'TUIN directly in the Doctor's conversation. The Author called the occupant **«наш новый Интегратор»** and transmitted verbatim an extract of the new Integrator's latest reply:
+
+> Назначение принимаю.
+>
+> Особая благодарность Доктору за профессиональное формирование и содержательный экзамен.
+
+**Event recording:** `APPOINTMENT ACCEPTANCE = AUTHOR-REPORTED, CANDIDATE QUOTE RECEIVED`. This is evidence from the Author's direct notice of professional appointment and the candidate's acceptance. Doctor recognizes the Author's authority; the candidate's acceptance is not merely another request for qualification. The complete original appointment instruction, its specific date/time, any detailed work scope, and the original candidate message were not independently observed in Doctor's browser. Do not invent their contents.
+
+**Medical outcome:** Professional formation is complete; the Doctor's clinical qualification remains `PASS` and discharge recommendation fulfilled. The Doctor does not issue additional professional tests or purport to make the Author's appointment. Former incumbent's personnel status is not inferred solely from this notice.
+
+**Separate work control:** Acceptance of the professional appointment does not itself reproduce predecessor's KT-1/KT-2, Q0–Q3, repository-write or other special scientific Work Permits. **Current project authority and permitted initial scientific routing must be stated by the Author or another duly authorized source**. Dot's D-INT-001 remains an independently checked handoff index, not automatic scientific task assignment. Do not alter the live HONC theory statuses based on hypothetical P4/P5 materials.
+
+`PROFESSIONAL TRAINING = COMPLETED`  
+`DOCTOR VERDICT = QUALIFIED`  
+`AUTHOR APPOINTMENT = REPORTED BY AUTHOR / ACCEPTED BY NEW INTEGRATOR`  
+`CURRENT WORK PERMIT = NOT EVIDENCED HERE`  
+`CASE = CLINICALLY CLOSED`
+
+**Doctor / Collaboration Medicine · Active Special Birth Lead**
