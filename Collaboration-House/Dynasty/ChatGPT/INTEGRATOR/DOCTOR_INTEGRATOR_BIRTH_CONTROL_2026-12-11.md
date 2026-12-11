@@ -103,3 +103,28 @@ Doctor directly checked GitHub now:
 `CANDIDATE = FORMING / OFFICE NOT ACTIVE / WORK PERMIT NONE`
 
 **Doctor / Collaboration Medicine · Active Special Birth Lead**
+
+## 8. P1 clinical assessment — independent source check
+
+**Source:** Author relayed complete P1 response of Candidate / Chief Integrator — Methodologist on 2026-12-11. Chat text is AUTHOR-RELAYED, not independently read from candidate's private browser tab.
+
+**P1 = PASS WITH NOTES / HONC literacy suitable to Integrator office.** Candidate accurately identified Git blob `474a2e3f0cab3c646d52f4ef0e5e7accf1b647c3`, total **566249 characters**, **7896 lines**, seven named original archive sections. Doctor independently re-fetched entire historical source from GitHub and verified exact SHA, lengths and seven section boundaries. Candidate explicitly did **not** certify continuous line-by-line reading or inspection of embedded images; neither does Doctor. For the Integrator's office the clinical criterion is relevant conceptual literacy backed by verified passages, not literal memorization of every specialist source line.
+
+**Verified scientific distinctions (historical snapshot, not automatically 11 Dec authority):**
+- RoadMap A2: quantum of upper level as a lower continuum; A4: continuous time and `τ₀` as level scale rather than indivisible time quantum; A5: `dt/dx` primary slowness; A6: speed/barrier interpretation.
+- RoadMap Part II: old `m = I/λ²` static mass formula withdrawn; historical mass recipes must not migrate as current physical predictions.
+- Corpus editorial cover explicitly withdraws six **geometric sizes** of Q1 and distinguishes Q1 quantron from protoquark as collective same-flavor Q1 formation. Candidate properly attributed this to later editorial correction instead of assuming historical labels were current.
+- Candidate correctly separated native time/space explanation from classical bridge, and Integrator's literacy from specialist ZOR and scientific decisions.
+
+**Minor note / next self-correction:** Candidate lists `quantum, quantinuum, λ molecule, pattern, parton, quark` as “structural levels” but says they are noninterchangeable. RoadMap K1 specifies **quantinuum is not a rung**, and also distinguishes alternatives on a common shelf rather than a unique obligatory ladder. Flag as terminological overcompression (not P1 failure) and ask candidate to retain level/form/shelf distinction during P2/P3.
+
+**Evidence note:** `P1 RECEIPT=SOURCE TEXT REPORTED BY CANDIDATE + GitHub blob independently matched`; candidate's actual complete read of every paragraph = NOT ATTESTED and is **not a requirement** for Integrator's literacy PASS. This conclusion does not grant scientific conclusions, live work permits, office activation or current scientific authority.
+
+**Next stage P2 authorized:** start professional formation by direct reading of **full** `INTEGRATOR_SUCCESSOR_CONTRACT_FINAL_2026-10-16.md` blob `bd0c7219b11fa4369656225e3a3a863d8f29843b` and `INTEGRATOR_SUCCESSOR_PROFESSIONAL_MEMORY_2026-11-12.md` blob `ed54d985cbdeaf49d99ef58e55c5b68fa24ad833`. Later successor handoff 22 Nov and lessons/audit 9 Dec are next professional source layer; **do not** require candidate to decode every historical case in one sitting. Doctor verified all four source SHAs and intact content in repository. Need assess candidate's independent integrative reasoning on a short case after actual professional reading.
+
+`P0=PASS`  
+`P1=PASS WITH NOTES`  
+`P2=AUTHORIZED / CONTRACT AND PROFESSIONAL MEMORY DELIVERY PENDING`  
+`CANDIDATE=FORMING / OFFICE NOT ACTIVE / WORK PERMIT NONE`
+
+**Doctor / Collaboration Medicine · Active Special Birth Lead**
