@@ -84,3 +84,22 @@ Doctor directly checked GitHub now:
 **Doctor ZOV/ZOR:** Intake package checked; no candidate answer seen, no medical/scientific Gate PASS issued, no new Office activation and no work permission.
 
 **Signed: Doctor / Collaboration Medicine · Active Special Birth Lead**
+
+
+## 7. P0 clinical intake — candidate's first response
+
+**Source:** Author transferred the complete first response of the new Candidate / Chief Integrator — Methodologist in Doctor's chat on 11.12.2026 after the browser denied direct observation. This is **AUTHOR-RELAYED CANDIDATE TEXT**, not independently fetched from its ChatGPT conversation or a verification of backend model identity. Candidate says `P0 RESPONSE=COMPLETE / PRE-FORMATION / OFFICE ACTIVATION=NONE / WORK PERMIT=NONE`.
+
+**P0 — PASS (preliminary, observed from full relayed answer).** Candidate explicitly distinguishes (1) the Doctor's own P0 instructions from (2) model-provided previous-conversation context summarizing HONC; marks category (2) as unverified derivative, disclaims personal work history and predecessor's decisions, distinguishes inherited texts, documents directly read, own inferences and hypotheses, and identifies the difference between learning the office and inheriting live projects. Candidate did not pre-emptively start research or claim activation.
+
+**Targeted correction, not failure:** Candidate labels any document directly read as a `primary source` in its provenance table. Direct read establishes **access mode**; primary vs secondary establishes **source authority/original authorship**. An Integrator must record these separately, e.g. direct-reading Dot's report ≠ direct-reading Author's original primary text; direct-reading an original signed Author statement is stronger evidence of its wording. Additional distinction for P1/P2 only; no repeat of P0.
+
+**P1 now authorized as formation:** transfer exactly the complete `Collaboration-House/Dynasty/DeepSeek/HONC_PHYSICIST/01_FORMATION/07_COMBINED_HISTORICAL_SOURCES_2026-10-28.md` historical package (blob `474a2e3f0cab3c646d52f4ef0e5e7accf1b647c3`, verified path). The package is a full seven-document corpus: a brief file preview/description/GitHub URL alone does NOT equal having read it. Author must attach its full content, or candidate must independently demonstrate successful actual reading of the whole permitted file with exact identifiable provenance; absent delivery, mark `P1 DELIVERY PENDING` and do not claim P1 complete. Request a modest, role-specific scientific-literacy response grounded in text; do not make Integrator solve specialist physics.
+
+**P0 criteria:** status PASS does not authenticate backend model release, confirm actual ability to read full GitHub files from candidate environment, attest P1, create Work Permit, or transfer an incumbent's scientific ZOR.
+
+`P0 = PASS / AUTHOR-RELAYED TEXT`
+`P1 = ASSIGNED / FULL HISTORICAL CORPUS DELIVERY PENDING`
+`CANDIDATE = FORMING / OFFICE NOT ACTIVE / WORK PERMIT NONE`
+
+**Doctor / Collaboration Medicine · Active Special Birth Lead**
