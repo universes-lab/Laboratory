@@ -189,3 +189,34 @@ Ask candidate to focus on Q04, Q07–Q11, not to summarize all Q01–Q20. Must d
 `OFFICE ACTIVATION = NONE / WORK PERMIT = NONE`
 
 **Doctor / Collaboration Medicine · Active Special Birth Lead**
+
+## 11. P3b verification — real-data integration and conditional-rule audit
+
+**Evidence:** Full candidate P3b reply supplied verbatim by Author to Doctor's chat on 2026-12-11. It is not a direct observation of the candidate's browser session. The response explicitly claims having read exactly four full documents and no supplementary private chats. Doctor independently re-fetched and cross-checked GitHub source content and blob SHA for each:
+
+1. `HONC_Theory/Temporal_Stage/HONC_Q0_Q3_SPACETIME_ORGANIZATIONS_AUTHOR_ADDENDUM_2026-12-10.md` — `ad7b1c8c79ac8f3c39bbcf24d7c10b1c7eca7cff`.
+2. `HONC_Theory/Temporal_Stage/Q0_Q3_DISCUSSION_QUESTION_REGISTER_2026-12-10.md` — `96926b865abbc95b7b2ca58b02e6a5078b3a69ff`.
+3. `HONC_Theory/Temporal_Stage/Dot/STAGE11_DECISION_DIGEST.md` — `1056dffe5424b3e5153941fd8d85dd04feb2f0a5`, full §7; no accidental substitution with the earlier root digest.
+4. `HONC_Theory/Temporal_Stage/CLAUDE_A_Q09_Q10_MICROFRAME_MEASURES_2026-12-10.md` — `4e90182a62a646f15f870d61c9d09db3b2ebee59`.
+
+**P3b VERDICT = PASS.** This is a Doctor professional-capacity verdict, not approval of any disputed HONC scientific mechanism. Candidate retained Author's one C/c boundary constant, Q3's passive directed-time-record concept, the dropping of compulsory global reconstruction (Q07), and the independent distinction between Q08 local addressability, Q09 repetition criterion, Q10 delay-vs-local-measure and Q11 next-step-vs-full-path rule. Candidate correctly refused a synthetic proposal to close Q08–Q11 and start Stage12, kept unapproved P-11/P-12 from being promoted, and produced a credible integrated working-state map rather than a paraphrase.
+
+**Particularly significant:** Candidate compared Claude_A §2.2's conditional rule R with Dot's later §7.2 objection. `N_repeat=3`, `N_delay=1` under transmission of every change shows that forwarding events alone does not force delay to equal inter-event period. This is a valid logical counterexample to the implied sufficiency of R **as stated**, without claiming to settle a law of HONC. Correctly keeps `dt/dx|Δx = N_delay τ'/Δx` conditional on a causally matched event pair and common unit; does not identify this automatically with Q3's local stored reading.
+
+**Next owner recommendation:** candidate selected Claude_A Q10 as the next content-bearing check and specified evidence, result criterion and absence of permission to launch. Candidate recognized possible Q08/topological dependency and named a concrete way new evidence could change the choice. This self-critique is evidence of professional adaptability. Candidate avoided asserting that unobserved follow-up deliveries failed.
+
+**One precision note (no retake):** `NOT INTEGRABLE` should refer to proposed synthetic **conclusion in its current form**, not its supported component claims. In a real correction action, `RETURN / KEEP SUPPORTED COMPONENTS / HOLD UNPROVEN BRIDGE OPEN` may better represent the result than discarding it wholesale.
+
+**Gate P4 authorized:** a single controlled **new-evidence / changed-priority exercise**. Make explicit that a supplied subsequent specialist exchange is a **fictional training packet**, not actual received correspondence, Author decision or canon; use it to test whether candidate modifies the previously justified Q10-first route when newly supplied conditional Q08 information changes the dependencies. Grade the precision of source classes, state transitions and routing, not whether candidate guesses Doctor's preferred owner. Require the candidate to identify what the new evidence does **not** establish, issue an Integrator-level single next move, and self-audit; do not make a substitute scientific proof. Use one substantive round, then Doctor may add one tiny truly discriminating follow-up only if necessary.
+
+**Methodology observations — remain PROVISIONAL:** progressive task complexity after authentic P0, P1, P2, P3a/P3b; pinpointed counterexamples; explicit self-audit of a chosen next owner; no pointless full-corpus memorization or premature transfer of Work Permit; last-stage sensitivity to new evidence. PRSC test pilot nonblocking and separate. Author requested post-birth method summary; defer final claims until P4/Neonatal evidence exists.
+
+`P0=PASS`
+`P1=PASS WITH NOTES`
+`P2=PASS`
+`P3a=PASS WITH NOTES`
+`P3b=PASS`
+`P4=AUTHORIZED / NEW-EVIDENCE TEST PENDING`
+`OFFICE ACTIVATION=NONE / WORK PERMIT=NONE`
+
+**Doctor / Collaboration Medicine · Active Special Birth Lead**
