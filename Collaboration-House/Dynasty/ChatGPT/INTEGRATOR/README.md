@@ -2,9 +2,9 @@
 
 **Current professional office, not an automatic task queue.** Last index review: 2026-12-11.
 
-## Current prenatal intake — 11 December 2026
+## Current birth / formation control — 11 December 2026
 
-- [Doctor: new Integrator birth control](DOCTOR_INTEGRATOR_BIRTH_CONTROL_2026-12-11.md) — **formation authorized by Author; new candidate not yet examined or activated**. Professional inheritance and current working-state inheritance are separate. The incumbent's last ChatGPT page could not be inspected in Doctor's session; do not infer death or vacancy.
+- [Doctor: new Integrator clinical record](DOCTOR_INTEGRATOR_BIRTH_CONTROL_2026-12-11.md) — **P0 PASS; P1 PASS WITH NOTES; P2 PASS; P3a PASS WITH NOTES; P3b PASS; P4 PASS; P5 neonatal evaluation pending as of Doctor's 11 Dec entry**. Candidate responses were relayed by Author, source passages cross-checked with GitHub; **office not activated; Work Permit none**. Professional inheritance and current working-state inheritance remain separate. The incumbent's last ChatGPT page could not be inspected by Doctor; do not infer death or vacancy.
 - [Doctor → Dot: second-assistant source-audit order](DOCTOR_TO_DOT_INTEGRATOR_PRENATAL_ORDER_2026-12-11.md) — original order, retained unchanged. **Dot has since returned his report**; do not mistake the original `PREPARED` status for current intake state.
 - [Dot D-INT-001: source audit received 11 Dec](D-INT-001_Dot_Source_Audit_2026-12-11.md) — independent report, version cutoff 11:52 UTC; **Doctor reviewed document and verified key GitHub paths; P3-source completeness CONDITIONAL**. This report is **for Doctor/Author**, not automatic candidate reading, science verdict, new testament or Work Permit. See [Doctor's birth control §6](DOCTOR_INTEGRATOR_BIRTH_CONTROL_2026-12-11.md).
 - Date priority: the 09 Dec [team lessons/audit](INTEGRATOR_TEAM_OPERATING_LESSONS_AND_SUCCESSION_AUDIT_2026-12-09.md) is the latest **verified predecessor professional document listed here**. Dot found a 10 Dec **Author request** for another handoff, but **not a verified signed successor text**. The 10 Dec working-state sources are separate from professional inheritance.
