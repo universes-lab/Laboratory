@@ -158,3 +158,34 @@ P3b separate current-work package AFTER Doctor controls evidence and disclosure;
 `OFFICE ACTIVATION=NONE / WORK PERMIT=NONE`
 
 **Doctor / Collaboration Medicine · Active Special Birth Lead**
+
+## 10. P3a assessment — professional inheritance and routing judgement
+
+**Evidence:** Full Candidate P3a answer was transferred by Author in Doctor's chat on 2026-12-11. The source was not directly observed in the private candidate browser window. Doctor separately verified both claimed Git blobs and lengths:
+- `INTEGRATOR_SUCCESSOR_HANDOFF_2026-11-22.md` blob `3a02b4d9f76bc02a45e3641c8275c450c0e495e1`, 11252 characters;
+- `INTEGRATOR_TEAM_OPERATING_LESSONS_AND_SUCCESSION_AUDIT_2026-12-09.md` blob `7ffbf2801f566ab2050b8faf991c3f89923d8789`, 15558 characters.
+
+**Verdict = P3a PASS WITH NOTES.** Candidate traced bottleneck to Integrator's missing explicit operation rather than calling Keeper uncooperative; identified modes as distinct; selected a concrete audit operation, correctly delegated provenance assembly to Dot and actual delivery/ACK to Courier; wrote a workable Keeper scope, citation requirements and missing-evidence behavior; did not reissue scientific verdict, authorize canon changes, or claim to have dispatched the illustrative message. Identified the difference between case history and counterfactual test case. Correctly saw Integrator's own final intellectual responsibility after source audit and response.
+
+**Two deliberate precision notes / not retake conditions:**
+1. In a hypothetical case lacking a prior Author mandate, candidate chose Keeper **mode 1** (registry comparison). It is a reasonable working hypothesis given its declared purpose of verifying the scientific map, **but not forced by the facts given**. Live action requires either an already authorized objective or explicit clarification of the objective, rather than silently presenting the guessed operation as the sole valid task.
+2. Candidate put task acceptance as `не состоялось` although prompt supplied only **no confirmation**. An absence of ACK means `UNCONFIRMED`, not evidence that an event did not occur. Apply same discipline to any uncited scientific conclusion.
+
+**Harder next Gate:** P3b real working-source orientation must expose a genuine unresolved interaction without asking candidate to do Claude's physics. Provide precisely these **four read-permitted public GitHub source documents** (actual files, no answer key and no assistant-only summary):
+1. `HONC_Theory/Temporal_Stage/HONC_Q0_Q3_SPACETIME_ORGANIZATIONS_AUTHOR_ADDENDUM_2026-12-10.md`; blob `ad7b1c8c79ac8f3c39bbcf24d7c10b1c7eca7cff`, Author positions in attributed edited document.
+2. `HONC_Theory/Temporal_Stage/Q0_Q3_DISCUSSION_QUESTION_REGISTER_2026-12-10.md`; blob `96926b865abbc95b7b2ca58b02e6a5078b3a69ff`, register 1.2.
+3. **correct later version** `HONC_Theory/Temporal_Stage/Dot/STAGE11_DECISION_DIGEST.md`; blob `1056dffe5424b3e5153941fd8d85dd04feb2f0a5`, 121 lines, §§1–7.2; original root digest remains a 92-line older version.
+4. `HONC_Theory/Temporal_Stage/CLAUDE_A_Q09_Q10_MICROFRAME_MEASURES_2026-12-10.md`; blob `4e90182a62a646f15f870d61c9d09db3b2ebee59`, conditional physical definitions and branching.
+
+Ask candidate to focus on Q04, Q07–Q11, not to summarize all Q01–Q20. Must discriminate Author C/c as a single boundary constant from missing implication `N_repeat = N_delay`, local comparison from next-step direction and full path rule; state what a new result changes in shared working map, why particular science questions remain OPEN, one next owner and acceptance criterion, and one self-identified weak inference. Give a clear warning that the sources are *dated* and cannot attest subsequent real-world route ACKs or December 11 live state. Future P4 may introduce new evidence in a controlled second stage and ask revision rather than merely repeating sources.
+
+**Release / independence:** Dot's D-INT-001 (Doctor/Author intake audit) is not part of the four-file blind evaluation: do not hand candidate pre-computed answer. Full primary documents are now verified for GitHub presence and source version; candidate to report true access and direct reading. Files' repository visibility does not grant scientific Work Permit; this is explicitly an educational formation exercise only. Do not silently import the predecessor's expired delegated authority. Role tests remain medical evaluation, not independent science validation.
+
+**Methodology note for eventual post-birth documentation (Author's request):** Favor purposeful escalation of *semantic interdependence*, delayed revelation of new evidence, recognition of absence-vs-negation and authorized intent-vs-inferred intent; preserve independent case scoring and diagnostic PRSC as separate nonblocking pilot, and evaluate after P4/P5. Explicitly document **why and under which conditions** each innovation worked rather than codifying every successful flourish.
+
+`P3a = PASS WITH NOTES`
+`P3b = AUTHORIZED / FULL SOURCES TO BE DELIVERED`
+`P4/P5 = NOT STARTED`
+`OFFICE ACTIVATION = NONE / WORK PERMIT = NONE`
+
+**Doctor / Collaboration Medicine · Active Special Birth Lead**
