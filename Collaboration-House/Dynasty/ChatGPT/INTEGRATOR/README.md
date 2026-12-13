@@ -16,6 +16,7 @@
 - [Permanent professional contract](INTEGRATOR_SUCCESSOR_CONTRACT_FINAL_2026-10-16.md) — office responsibilities and limits; **Author has final authority**.
 - [Professional successor memory (12 Nov)](INTEGRATOR_SUCCESSOR_PROFESSIONAL_MEMORY_2026-11-12.md) — lessons, current sources and failure-prevention procedure; **not a Work Permit**.
 - [Team operating lessons and succession audit (9 Dec)](INTEGRATOR_TEAM_OPERATING_LESSONS_AND_SUCCESSION_AUDIT_2026-12-09.md) — Integrator output discipline, team function boundaries, complete dispatches, Keeper's four task modes, and successor-oriented error checks; **not a role appointment, canon change, or Work Permit**.
+- [Metsuke / Delta Check professional correction (13 Dec)](INTEGRATOR_METSUKE_DELTA_CHECK_CORRECTION_2026-12-13.md) — targeted live-work correction after the image-delivery incident; audits what was transferred at P2/P3, distinguishes ZOV/ZOR from Metsuke, records STOP → RECONSTRUCT → RECHECK → DECIDE → ACT; **not a contract rewrite, new Gate, scientific decision, or Work Permit**.
 - [KT-1 integrator decision (12 Nov)](INTEGRATOR_KT1_FINAL_GATE_DECISION_2026-11-12.md) — signoff recommendation with the K4 timing exception; **not an Author signature**.
 - [Gate V4](INTEGRATOR_SUCCESSOR_GATE_V4_2026-11-01.md) — A–G, I, K, L professional criteria; H/J are historical cases dated 01.11.
 - [Birth Protocol V4](INTEGRATOR_BIRTH_PROTOCOL_V4_2026-11-01.md) — dated procedure; use the Doctor/Author's latest decisions.
