@@ -71,7 +71,7 @@ Other Doctor / Prompter birthcraft and strategy documents are guidance for the D
 - Panel c: the continuous analogue of the nonlinear recurrence approaches the common asymptote 4/(c²n²); the values reported by Claude_A are consistent with the approximation.
 - Panels a, b and d: the levels, gradients and orientation-damping distinctions shown in the figure are confirmed.
 - The phrase "20 orders of magnitude" is an extrapolation, not a result drawn on panel d. The plotted range to r/a=100 directly shows four orders for the "Среднее" curve; the twenty-order estimate extrapolates to r/a≈10¹⁰. The "Небо" orientation contribution does not decay.
-- The "Доля на стыке" curve is not identified by the Keeper from §§4.1–4.2; he asks Claude_A to specify which rule it represents.
+- The Keeper did not identify the "Доля на стыке" curve from the supplied §§4.1–4.2 and asks for its rule. A later full-source check found that Claude_A §4.3 already identifies the conceptual rule: accumulation at successive joins produces exponential decay. That §4.3 was not included in the Keeper's packet. The correct next step is to provide that exact section to the Keeper and ask whether it resolves the issue. The exact numerical formula/parameterization of the plotted curve is not explicit there; only if that remains unclear should Claude_A be asked for the formula.
 
 The Keeper says the figure changes no ontological constraints and does not establish a delay law. No canon change follows.
 
@@ -171,7 +171,20 @@ Do not prescribe a second P0–P5 examination. Doctor's P5 PASS remains in force
 
 Before acting: "Where am I now? What has already happened? What changed after my last check? What is actually still required?"
 
-For the current image incident the correct answer is: the Keeper has already received and reviewed the original; no Courier resend is required. The remaining scientific follow-up is the Keeper's request to identify the "Доля на стыке" curve, and any further routing to Claude_A must be decided separately by the Integrator within the current mandate.
+For the current image incident the correct answer is: the Keeper has already received and reviewed the original; no Courier resend is required. The next possible follow-up is to provide the Keeper with the omitted Claude_A §4.3, which already explains the accumulated exponential attenuation represented by "Доля на стыке". Do not send a question to Claude_A until the Keeper has seen that missing source; ask Claude only for any exact plotted formula that remains unspecified.
 
 **Chief Integrator / Methodologist**  
 13.12.2026
+
+
+## 11. Source check following the Keeper's figure review
+
+After recording the Keeper's question, I reopened the full Claude_A Track B source. §4.3 (lines 183–195) explicitly states that:
+- the "Доля на стыке" mechanism is cumulative attenuation over successive joins;
+- this accumulation produces exponential decay;
+- "Небо" reduces the occupied fraction of directions at the receiver without accumulation at joins;
+- "Среднее" sets the local value from all neighbours at once.
+
+Therefore the Keeper's non-recognition is explained by an incomplete supplied excerpt: he received §§4.1–4.2, not §4.3. The next step is a narrow source delivery to the Keeper, not an immediate question to Claude_A. The exact numeric curve/parameter is not stated in §4.3 and may still require a targeted clarification.
+
+This is another application of Metsuke: update the interpretation of an open issue when a previously unread part of the primary source is checked. Do not preserve an earlier plan to ask the source author when the answer is already present in the source.
