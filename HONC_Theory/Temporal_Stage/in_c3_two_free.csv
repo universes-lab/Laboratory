@@ -1,0 +1,37 @@
+geometry,relay,M,rule,outcome,Q0_path,twin_path
+meet,transparent,4,HOLD,pass through (each keeps its direction),0 1 2 3 4 5 6,0 -1 -2 -3 -4 -5 -6
+meet,transparent,4,CHG,stuck,0 0 0 0 0 0 0,0 0 0 0 0 0 0
+meet,transparent,4,HYBRID,pass through (each keeps its direction),0 1 2 3 4 5 6,0 -1 -2 -3 -4 -5 -6
+meet,transparent,8,HOLD,pass through (each keeps its direction),0 1 2 3 4 5 6,0 -1 -2 -3 -4 -5 -6
+meet,transparent,8,CHG,stuck,0 0 0 0 0 0 0,0 0 0 0 0 0 0
+meet,transparent,8,HYBRID,pass through (each keeps its direction),0 1 2 3 4 5 6,0 -1 -2 -3 -4 -5 -6
+meet,matte,4,HOLD,pass through (each keeps its direction),0 1 2 3 4 5 6,0 -1 -2 -3 -4 -5 -6
+meet,matte,4,CHG,stuck,0 0 0 0 0 0 0,0 0 0 0 0 0 0
+meet,matte,4,HYBRID,pass through (each keeps its direction),0 1 2 3 4 5 6,0 -1 -2 -3 -4 -5 -6
+meet,matte,8,HOLD,pass through (each keeps its direction),0 1 2 3 4 5 6,0 -1 -2 -3 -4 -5 -6
+meet,matte,8,CHG,stuck,0 0 0 0 0 0 0,0 0 0 0 0 0 0
+meet,matte,8,HYBRID,pass through (each keeps its direction),0 1 2 3 4 5 6,0 -1 -2 -3 -4 -5 -6
+meet,storage,4,HOLD,pass through (each keeps its direction),0 1 2 3 4 5 6,0 -1 -2 -3 -4 -5 -6
+meet,storage,4,CHG,stuck,0 0 0 0 0 0 0,0 0 0 0 0 0 0
+meet,storage,4,HYBRID,pass through (each keeps its direction),0 1 2 3 4 5 6,0 -1 -2 -3 -4 -5 -6
+meet,storage,8,HOLD,pass through (each keeps its direction),0 1 2 3 4 5 6,0 -1 -2 -3 -4 -5 -6
+meet,storage,8,CHG,stuck,0 0 0 0 0 0 0,0 0 0 0 0 0 0
+meet,storage,8,HYBRID,pass through (each keeps its direction),0 1 2 3 4 5 6,0 -1 -2 -3 -4 -5 -6
+swap,transparent,4,HOLD,pass through (each keeps its direction),0 1 2 3 4 5 6,1 0 -1 -2 -3 -4 -5
+swap,transparent,4,CHG,stuck,0 1 1 1 1 1 1,1 0 0 0 0 0 0
+swap,transparent,4,HYBRID,pass through (each keeps its direction),0 1 2 3 4 5 6,1 0 -1 -2 -3 -4 -5
+swap,transparent,8,HOLD,pass through (each keeps its direction),0 1 2 3 4 5 6,1 0 -1 -2 -3 -4 -5
+swap,transparent,8,CHG,stuck,0 1 1 1 1 1 1,1 0 0 0 0 0 0
+swap,transparent,8,HYBRID,pass through (each keeps its direction),0 1 2 3 4 5 6,1 0 -1 -2 -3 -4 -5
+swap,matte,4,HOLD,pass through (each keeps its direction),0 1 2 3 4 5 6,1 0 -1 -2 -3 -4 -5
+swap,matte,4,CHG,bounce (directions exchanged),0 1 0 1 0 1 0,1 0 1 0 1 0 1
+swap,matte,4,HYBRID,bounce (directions exchanged),0 1 0 1 0 1 0,1 0 1 0 1 0 1
+swap,matte,8,HOLD,pass through (each keeps its direction),0 1 2 3 4 5 6,1 0 -1 -2 -3 -4 -5
+swap,matte,8,CHG,bounce (directions exchanged),0 1 0 1 0 1 0,1 0 1 0 1 0 1
+swap,matte,8,HYBRID,bounce (directions exchanged),0 1 0 1 0 1 0,1 0 1 0 1 0 1
+swap,storage,4,HOLD,pass through (each keeps its direction),0 1 2 3 4 5 6,1 0 -1 -2 -3 -4 -5
+swap,storage,4,CHG,bounce (directions exchanged),0 1 0 1 0 1 0,1 0 1 0 1 0 1
+swap,storage,4,HYBRID,bounce (directions exchanged),0 1 0 1 0 1 0,1 0 1 0 1 0 1
+swap,storage,8,HOLD,pass through (each keeps its direction),0 1 2 3 4 5 6,1 0 -1 -2 -3 -4 -5
+swap,storage,8,CHG,stuck,0 1 0 1 0 1 1,1 0 1 0 1 0 0
+swap,storage,8,HYBRID,pass through (each keeps its direction),0 1 0 1 0 1 2,1 0 1 0 1 0 -1

@@ -1,0 +1,423 @@
+scenario,relay,M,rule,junction,t,frm,to,interval,note
+S0 no foreign source,transparent,4,DARK,1,4,0,1,4,
+S0 no foreign source,transparent,4,DARK,2,8,1,2,4,
+S0 no foreign source,transparent,4,DARK,3,12,2,3,4,
+S0 no foreign source,transparent,4,DARK,4,16,3,4,4,
+S0 no foreign source,transparent,4,CHG,1,4,0,1,4,
+S0 no foreign source,transparent,4,CHG,2,8,1,2,4,
+S0 no foreign source,transparent,4,CHG,3,12,2,3,4,
+S0 no foreign source,transparent,4,CHG,4,16,3,4,4,
+S0 no foreign source,transparent,8,DARK,1,8,0,1,8,
+S0 no foreign source,transparent,8,DARK,2,16,1,2,8,
+S0 no foreign source,transparent,8,DARK,3,24,2,3,8,
+S0 no foreign source,transparent,8,DARK,4,32,3,4,8,
+S0 no foreign source,transparent,8,CHG,1,8,0,1,8,
+S0 no foreign source,transparent,8,CHG,2,16,1,2,8,
+S0 no foreign source,transparent,8,CHG,3,24,2,3,8,
+S0 no foreign source,transparent,8,CHG,4,32,3,4,8,
+S0 no foreign source,matte,4,DARK,1,4,0,1,4,
+S0 no foreign source,matte,4,DARK,2,8,1,2,4,
+S0 no foreign source,matte,4,DARK,3,12,2,3,4,
+S0 no foreign source,matte,4,DARK,4,16,3,4,4,
+S0 no foreign source,matte,4,CHG,1,4,0,1,4,
+S0 no foreign source,matte,4,CHG,2,8,1,2,4,
+S0 no foreign source,matte,4,CHG,3,12,2,3,4,
+S0 no foreign source,matte,4,CHG,4,16,3,4,4,
+S0 no foreign source,matte,8,DARK,1,8,0,1,8,
+S0 no foreign source,matte,8,DARK,2,16,1,2,8,
+S0 no foreign source,matte,8,DARK,3,24,2,3,8,
+S0 no foreign source,matte,8,DARK,4,32,3,4,8,
+S0 no foreign source,matte,8,CHG,1,8,0,1,8,
+S0 no foreign source,matte,8,CHG,2,16,1,2,8,
+S0 no foreign source,matte,8,CHG,3,24,2,3,8,
+S0 no foreign source,matte,8,CHG,4,32,3,4,8,
+S0 no foreign source,storage,4,DARK,1,4,0,1,4,
+S0 no foreign source,storage,4,DARK,2,8,1,2,4,
+S0 no foreign source,storage,4,DARK,3,12,2,3,4,
+S0 no foreign source,storage,4,DARK,4,16,3,4,4,
+S0 no foreign source,storage,4,CHG,1,4,0,1,4,
+S0 no foreign source,storage,4,CHG,2,8,1,2,4,
+S0 no foreign source,storage,4,CHG,3,12,2,3,4,
+S0 no foreign source,storage,4,CHG,4,16,3,4,4,
+S0 no foreign source,storage,8,DARK,1,8,0,1,8,
+S0 no foreign source,storage,8,DARK,2,16,1,2,8,
+S0 no foreign source,storage,8,DARK,3,24,2,3,8,
+S0 no foreign source,storage,8,DARK,4,32,3,4,8,
+S0 no foreign source,storage,8,CHG,1,8,0,1,8,
+S0 no foreign source,storage,8,CHG,2,16,1,2,8,
+S0 no foreign source,storage,8,CHG,3,24,2,3,8,
+S0 no foreign source,storage,8,CHG,4,32,3,4,8,
+S1 static foreign source at B+1,transparent,4,DARK,1,4,0,,,no sign
+S1 static foreign source at B+1,transparent,4,CHG,1,4,0,1,4,
+S1 static foreign source at B+1,transparent,4,CHG,2,8,1,2,4,
+S1 static foreign source at B+1,transparent,4,CHG,3,12,2,,,no sign
+S1 static foreign source at B+1,transparent,8,DARK,1,8,0,,,no sign
+S1 static foreign source at B+1,transparent,8,CHG,1,8,0,1,8,
+S1 static foreign source at B+1,transparent,8,CHG,2,16,1,2,8,
+S1 static foreign source at B+1,transparent,8,CHG,3,24,2,,,no sign
+S1 static foreign source at B+1,matte,4,DARK,1,4,0,,,no sign
+S1 static foreign source at B+1,matte,4,CHG,1,4,0,1,4,
+S1 static foreign source at B+1,matte,4,CHG,2,8,1,2,4,
+S1 static foreign source at B+1,matte,4,CHG,3,12,2,3,4,
+S1 static foreign source at B+1,matte,4,CHG,4,16,3,4,4,
+S1 static foreign source at B+1,matte,8,DARK,1,8,0,,,no sign
+S1 static foreign source at B+1,matte,8,CHG,1,8,0,1,8,
+S1 static foreign source at B+1,matte,8,CHG,2,16,1,2,8,
+S1 static foreign source at B+1,matte,8,CHG,3,24,2,3,8,
+S1 static foreign source at B+1,matte,8,CHG,4,32,3,4,8,
+S1 static foreign source at B+1,storage,4,DARK,1,4,0,,,no sign
+S1 static foreign source at B+1,storage,4,CHG,1,4,0,1,4,
+S1 static foreign source at B+1,storage,4,CHG,2,8,1,2,4,
+S1 static foreign source at B+1,storage,4,CHG,3,12,2,,,no sign
+S1 static foreign source at B+1,storage,8,DARK,1,8,0,,,no sign
+S1 static foreign source at B+1,storage,8,CHG,1,8,0,1,8,
+S1 static foreign source at B+1,storage,8,CHG,2,16,1,2,8,
+S1 static foreign source at B+1,storage,8,CHG,3,24,2,,,no sign
+S1 static foreign source at B+2,transparent,4,DARK,1,4,0,,,no sign
+S1 static foreign source at B+2,transparent,4,CHG,1,4,0,1,4,
+S1 static foreign source at B+2,transparent,4,CHG,2,8,1,2,4,
+S1 static foreign source at B+2,transparent,4,CHG,3,12,2,3,4,
+S1 static foreign source at B+2,transparent,4,CHG,4,16,3,,,no sign
+S1 static foreign source at B+2,transparent,8,DARK,1,8,0,,,no sign
+S1 static foreign source at B+2,transparent,8,CHG,1,8,0,1,8,
+S1 static foreign source at B+2,transparent,8,CHG,2,16,1,2,8,
+S1 static foreign source at B+2,transparent,8,CHG,3,24,2,3,8,
+S1 static foreign source at B+2,transparent,8,CHG,4,32,3,,,no sign
+S1 static foreign source at B+2,matte,4,DARK,1,4,0,1,4,
+S1 static foreign source at B+2,matte,4,DARK,2,8,1,,,no sign
+S1 static foreign source at B+2,matte,4,CHG,1,4,0,1,4,
+S1 static foreign source at B+2,matte,4,CHG,2,8,1,2,4,
+S1 static foreign source at B+2,matte,4,CHG,3,12,2,3,4,
+S1 static foreign source at B+2,matte,4,CHG,4,16,3,4,4,
+S1 static foreign source at B+2,matte,8,DARK,1,8,0,1,8,
+S1 static foreign source at B+2,matte,8,DARK,2,16,1,,,no sign
+S1 static foreign source at B+2,matte,8,CHG,1,8,0,1,8,
+S1 static foreign source at B+2,matte,8,CHG,2,16,1,2,8,
+S1 static foreign source at B+2,matte,8,CHG,3,24,2,3,8,
+S1 static foreign source at B+2,matte,8,CHG,4,32,3,4,8,
+S1 static foreign source at B+2,storage,4,DARK,1,4,0,1,4,
+S1 static foreign source at B+2,storage,4,DARK,2,8,1,,,no sign
+S1 static foreign source at B+2,storage,4,CHG,1,4,0,1,4,
+S1 static foreign source at B+2,storage,4,CHG,2,8,1,2,4,
+S1 static foreign source at B+2,storage,4,CHG,3,12,2,3,4,
+S1 static foreign source at B+2,storage,4,CHG,4,16,3,,,no sign
+S1 static foreign source at B+2,storage,8,DARK,1,8,0,,,no sign
+S1 static foreign source at B+2,storage,8,CHG,1,8,0,1,8,
+S1 static foreign source at B+2,storage,8,CHG,2,16,1,2,8,
+S1 static foreign source at B+2,storage,8,CHG,3,24,2,3,8,
+S1 static foreign source at B+2,storage,8,CHG,4,32,3,,,no sign
+S1 static foreign source at B+3,transparent,4,DARK,1,4,0,,,no sign
+S1 static foreign source at B+3,transparent,4,CHG,1,4,0,1,4,
+S1 static foreign source at B+3,transparent,4,CHG,2,8,1,2,4,
+S1 static foreign source at B+3,transparent,4,CHG,3,12,2,3,4,
+S1 static foreign source at B+3,transparent,4,CHG,4,16,3,4,4,
+S1 static foreign source at B+3,transparent,8,DARK,1,8,0,,,no sign
+S1 static foreign source at B+3,transparent,8,CHG,1,8,0,1,8,
+S1 static foreign source at B+3,transparent,8,CHG,2,16,1,2,8,
+S1 static foreign source at B+3,transparent,8,CHG,3,24,2,3,8,
+S1 static foreign source at B+3,transparent,8,CHG,4,32,3,4,8,
+S1 static foreign source at B+3,matte,4,DARK,1,4,0,1,4,
+S1 static foreign source at B+3,matte,4,DARK,2,8,1,2,4,
+S1 static foreign source at B+3,matte,4,DARK,3,12,2,,,no sign
+S1 static foreign source at B+3,matte,4,CHG,1,4,0,1,4,
+S1 static foreign source at B+3,matte,4,CHG,2,8,1,2,4,
+S1 static foreign source at B+3,matte,4,CHG,3,12,2,3,4,
+S1 static foreign source at B+3,matte,4,CHG,4,16,3,4,4,
+S1 static foreign source at B+3,matte,8,DARK,1,8,0,1,8,
+S1 static foreign source at B+3,matte,8,DARK,2,16,1,2,8,
+S1 static foreign source at B+3,matte,8,DARK,3,24,2,,,no sign
+S1 static foreign source at B+3,matte,8,CHG,1,8,0,1,8,
+S1 static foreign source at B+3,matte,8,CHG,2,16,1,2,8,
+S1 static foreign source at B+3,matte,8,CHG,3,24,2,3,8,
+S1 static foreign source at B+3,matte,8,CHG,4,32,3,4,8,
+S1 static foreign source at B+3,storage,4,DARK,1,4,0,1,4,
+S1 static foreign source at B+3,storage,4,DARK,2,8,1,2,4,
+S1 static foreign source at B+3,storage,4,DARK,3,12,2,,,no sign
+S1 static foreign source at B+3,storage,4,CHG,1,4,0,1,4,
+S1 static foreign source at B+3,storage,4,CHG,2,8,1,2,4,
+S1 static foreign source at B+3,storage,4,CHG,3,12,2,3,4,
+S1 static foreign source at B+3,storage,4,CHG,4,16,3,4,4,
+S1 static foreign source at B+3,storage,8,DARK,1,8,0,,,no sign
+S1 static foreign source at B+3,storage,8,CHG,1,8,0,1,8,
+S1 static foreign source at B+3,storage,8,CHG,2,16,1,2,8,
+S1 static foreign source at B+3,storage,8,CHG,3,24,2,3,8,
+S1 static foreign source at B+3,storage,8,CHG,4,32,3,4,8,
+S1 static foreign source at B+5,transparent,4,DARK,1,4,0,,,no sign
+S1 static foreign source at B+5,transparent,4,CHG,1,4,0,1,4,
+S1 static foreign source at B+5,transparent,4,CHG,2,8,1,2,4,
+S1 static foreign source at B+5,transparent,4,CHG,3,12,2,3,4,
+S1 static foreign source at B+5,transparent,4,CHG,4,16,3,4,4,
+S1 static foreign source at B+5,transparent,8,DARK,1,8,0,,,no sign
+S1 static foreign source at B+5,transparent,8,CHG,1,8,0,1,8,
+S1 static foreign source at B+5,transparent,8,CHG,2,16,1,2,8,
+S1 static foreign source at B+5,transparent,8,CHG,3,24,2,3,8,
+S1 static foreign source at B+5,transparent,8,CHG,4,32,3,4,8,
+S1 static foreign source at B+5,matte,4,DARK,1,4,0,1,4,
+S1 static foreign source at B+5,matte,4,DARK,2,8,1,2,4,
+S1 static foreign source at B+5,matte,4,DARK,3,12,2,3,4,
+S1 static foreign source at B+5,matte,4,DARK,4,16,3,4,4,
+S1 static foreign source at B+5,matte,4,CHG,1,4,0,1,4,
+S1 static foreign source at B+5,matte,4,CHG,2,8,1,2,4,
+S1 static foreign source at B+5,matte,4,CHG,3,12,2,3,4,
+S1 static foreign source at B+5,matte,4,CHG,4,16,3,4,4,
+S1 static foreign source at B+5,matte,8,DARK,1,8,0,1,8,
+S1 static foreign source at B+5,matte,8,DARK,2,16,1,2,8,
+S1 static foreign source at B+5,matte,8,DARK,3,24,2,3,8,
+S1 static foreign source at B+5,matte,8,DARK,4,32,3,4,8,
+S1 static foreign source at B+5,matte,8,CHG,1,8,0,1,8,
+S1 static foreign source at B+5,matte,8,CHG,2,16,1,2,8,
+S1 static foreign source at B+5,matte,8,CHG,3,24,2,3,8,
+S1 static foreign source at B+5,matte,8,CHG,4,32,3,4,8,
+S1 static foreign source at B+5,storage,4,DARK,1,4,0,1,4,
+S1 static foreign source at B+5,storage,4,DARK,2,8,1,2,4,
+S1 static foreign source at B+5,storage,4,DARK,3,12,2,3,4,
+S1 static foreign source at B+5,storage,4,DARK,4,16,3,4,4,
+S1 static foreign source at B+5,storage,4,CHG,1,4,0,1,4,
+S1 static foreign source at B+5,storage,4,CHG,2,8,1,2,4,
+S1 static foreign source at B+5,storage,4,CHG,3,12,2,3,4,
+S1 static foreign source at B+5,storage,4,CHG,4,16,3,4,4,
+S1 static foreign source at B+5,storage,8,DARK,1,8,0,,,no sign
+S1 static foreign source at B+5,storage,8,CHG,1,8,0,1,8,
+S1 static foreign source at B+5,storage,8,CHG,2,16,1,2,8,
+S1 static foreign source at B+5,storage,8,CHG,3,24,2,3,8,
+S1 static foreign source at B+5,storage,8,CHG,4,32,3,4,8,
+S1 static foreign source at B-2,transparent,4,DARK,1,4,0,1,4,
+S1 static foreign source at B-2,transparent,4,DARK,2,8,1,2,4,
+S1 static foreign source at B-2,transparent,4,DARK,3,12,2,3,4,
+S1 static foreign source at B-2,transparent,4,DARK,4,16,3,4,4,
+S1 static foreign source at B-2,transparent,4,CHG,1,4,0,1,4,
+S1 static foreign source at B-2,transparent,4,CHG,2,8,1,2,4,
+S1 static foreign source at B-2,transparent,4,CHG,3,12,2,3,4,
+S1 static foreign source at B-2,transparent,4,CHG,4,16,3,4,4,
+S1 static foreign source at B-2,transparent,8,DARK,1,8,0,1,8,
+S1 static foreign source at B-2,transparent,8,DARK,2,16,1,2,8,
+S1 static foreign source at B-2,transparent,8,DARK,3,24,2,3,8,
+S1 static foreign source at B-2,transparent,8,DARK,4,32,3,4,8,
+S1 static foreign source at B-2,transparent,8,CHG,1,8,0,1,8,
+S1 static foreign source at B-2,transparent,8,CHG,2,16,1,2,8,
+S1 static foreign source at B-2,transparent,8,CHG,3,24,2,3,8,
+S1 static foreign source at B-2,transparent,8,CHG,4,32,3,4,8,
+S1 static foreign source at B-2,matte,4,DARK,1,4,0,1,4,
+S1 static foreign source at B-2,matte,4,DARK,2,8,1,2,4,
+S1 static foreign source at B-2,matte,4,DARK,3,12,2,3,4,
+S1 static foreign source at B-2,matte,4,DARK,4,16,3,4,4,
+S1 static foreign source at B-2,matte,4,CHG,1,4,0,1,4,
+S1 static foreign source at B-2,matte,4,CHG,2,8,1,2,4,
+S1 static foreign source at B-2,matte,4,CHG,3,12,2,3,4,
+S1 static foreign source at B-2,matte,4,CHG,4,16,3,4,4,
+S1 static foreign source at B-2,matte,8,DARK,1,8,0,1,8,
+S1 static foreign source at B-2,matte,8,DARK,2,16,1,2,8,
+S1 static foreign source at B-2,matte,8,DARK,3,24,2,3,8,
+S1 static foreign source at B-2,matte,8,DARK,4,32,3,4,8,
+S1 static foreign source at B-2,matte,8,CHG,1,8,0,1,8,
+S1 static foreign source at B-2,matte,8,CHG,2,16,1,2,8,
+S1 static foreign source at B-2,matte,8,CHG,3,24,2,3,8,
+S1 static foreign source at B-2,matte,8,CHG,4,32,3,4,8,
+S1 static foreign source at B-2,storage,4,DARK,1,4,0,1,4,
+S1 static foreign source at B-2,storage,4,DARK,2,8,1,2,4,
+S1 static foreign source at B-2,storage,4,DARK,3,12,2,3,4,
+S1 static foreign source at B-2,storage,4,DARK,4,16,3,4,4,
+S1 static foreign source at B-2,storage,4,CHG,1,4,0,1,4,
+S1 static foreign source at B-2,storage,4,CHG,2,8,1,2,4,
+S1 static foreign source at B-2,storage,4,CHG,3,12,2,3,4,
+S1 static foreign source at B-2,storage,4,CHG,4,16,3,4,4,
+S1 static foreign source at B-2,storage,8,DARK,1,8,0,1,8,
+S1 static foreign source at B-2,storage,8,DARK,2,16,1,2,8,
+S1 static foreign source at B-2,storage,8,DARK,3,24,2,3,8,
+S1 static foreign source at B-2,storage,8,DARK,4,32,3,4,8,
+S1 static foreign source at B-2,storage,8,CHG,1,8,0,1,8,
+S1 static foreign source at B-2,storage,8,CHG,2,16,1,2,8,
+S1 static foreign source at B-2,storage,8,CHG,3,24,2,3,8,
+S1 static foreign source at B-2,storage,8,CHG,4,32,3,4,8,
+S1 static foreign source at B-5,transparent,4,DARK,1,4,0,1,4,
+S1 static foreign source at B-5,transparent,4,DARK,2,8,1,2,4,
+S1 static foreign source at B-5,transparent,4,DARK,3,12,2,3,4,
+S1 static foreign source at B-5,transparent,4,DARK,4,16,3,4,4,
+S1 static foreign source at B-5,transparent,4,CHG,1,4,0,1,4,
+S1 static foreign source at B-5,transparent,4,CHG,2,8,1,2,4,
+S1 static foreign source at B-5,transparent,4,CHG,3,12,2,3,4,
+S1 static foreign source at B-5,transparent,4,CHG,4,16,3,4,4,
+S1 static foreign source at B-5,transparent,8,DARK,1,8,0,1,8,
+S1 static foreign source at B-5,transparent,8,DARK,2,16,1,2,8,
+S1 static foreign source at B-5,transparent,8,DARK,3,24,2,3,8,
+S1 static foreign source at B-5,transparent,8,DARK,4,32,3,4,8,
+S1 static foreign source at B-5,transparent,8,CHG,1,8,0,1,8,
+S1 static foreign source at B-5,transparent,8,CHG,2,16,1,2,8,
+S1 static foreign source at B-5,transparent,8,CHG,3,24,2,3,8,
+S1 static foreign source at B-5,transparent,8,CHG,4,32,3,4,8,
+S1 static foreign source at B-5,matte,4,DARK,1,4,0,1,4,
+S1 static foreign source at B-5,matte,4,DARK,2,8,1,2,4,
+S1 static foreign source at B-5,matte,4,DARK,3,12,2,3,4,
+S1 static foreign source at B-5,matte,4,DARK,4,16,3,4,4,
+S1 static foreign source at B-5,matte,4,CHG,1,4,0,1,4,
+S1 static foreign source at B-5,matte,4,CHG,2,8,1,2,4,
+S1 static foreign source at B-5,matte,4,CHG,3,12,2,3,4,
+S1 static foreign source at B-5,matte,4,CHG,4,16,3,4,4,
+S1 static foreign source at B-5,matte,8,DARK,1,8,0,1,8,
+S1 static foreign source at B-5,matte,8,DARK,2,16,1,2,8,
+S1 static foreign source at B-5,matte,8,DARK,3,24,2,3,8,
+S1 static foreign source at B-5,matte,8,DARK,4,32,3,4,8,
+S1 static foreign source at B-5,matte,8,CHG,1,8,0,1,8,
+S1 static foreign source at B-5,matte,8,CHG,2,16,1,2,8,
+S1 static foreign source at B-5,matte,8,CHG,3,24,2,3,8,
+S1 static foreign source at B-5,matte,8,CHG,4,32,3,4,8,
+S1 static foreign source at B-5,storage,4,DARK,1,4,0,1,4,
+S1 static foreign source at B-5,storage,4,DARK,2,8,1,2,4,
+S1 static foreign source at B-5,storage,4,DARK,3,12,2,3,4,
+S1 static foreign source at B-5,storage,4,DARK,4,16,3,4,4,
+S1 static foreign source at B-5,storage,4,CHG,1,4,0,1,4,
+S1 static foreign source at B-5,storage,4,CHG,2,8,1,2,4,
+S1 static foreign source at B-5,storage,4,CHG,3,12,2,3,4,
+S1 static foreign source at B-5,storage,4,CHG,4,16,3,4,4,
+S1 static foreign source at B-5,storage,8,DARK,1,8,0,1,8,
+S1 static foreign source at B-5,storage,8,DARK,2,16,1,2,8,
+S1 static foreign source at B-5,storage,8,DARK,3,24,2,3,8,
+S1 static foreign source at B-5,storage,8,DARK,4,32,3,4,8,
+S1 static foreign source at B-5,storage,8,CHG,1,8,0,1,8,
+S1 static foreign source at B-5,storage,8,CHG,2,16,1,2,8,
+S1 static foreign source at B-5,storage,8,CHG,3,24,2,3,8,
+S1 static foreign source at B-5,storage,8,CHG,4,32,3,4,8,
+S2 exact mirror twin (co-occupies B in frame 0),transparent,4,DARK,1,4,0,,,no sign
+S2 exact mirror twin (co-occupies B in frame 0),transparent,4,CHG,1,4,0,,,no sign
+S2 exact mirror twin (co-occupies B in frame 0),transparent,8,DARK,1,8,0,,,no sign
+S2 exact mirror twin (co-occupies B in frame 0),transparent,8,CHG,1,8,0,,,no sign
+S2 exact mirror twin (co-occupies B in frame 0),matte,4,DARK,1,4,0,,,no sign
+S2 exact mirror twin (co-occupies B in frame 0),matte,4,CHG,1,4,0,,,no sign
+S2 exact mirror twin (co-occupies B in frame 0),matte,8,DARK,1,8,0,,,no sign
+S2 exact mirror twin (co-occupies B in frame 0),matte,8,CHG,1,8,0,,,no sign
+S2 exact mirror twin (co-occupies B in frame 0),storage,4,DARK,1,4,0,,,no sign
+S2 exact mirror twin (co-occupies B in frame 0),storage,4,CHG,1,4,0,,,no sign
+S2 exact mirror twin (co-occupies B in frame 0),storage,8,DARK,1,8,0,,,no sign
+S2 exact mirror twin (co-occupies B in frame 0),storage,8,CHG,1,8,0,,,no sign
+S3 facing twin arriving at B+1 in frame 0,transparent,4,DARK,1,4,0,,,no sign
+S3 facing twin arriving at B+1 in frame 0,transparent,4,CHG,1,4,0,1,4,
+S3 facing twin arriving at B+1 in frame 0,transparent,4,CHG,2,8,1,,,no sign
+S3 facing twin arriving at B+1 in frame 0,transparent,8,DARK,1,8,0,,,no sign
+S3 facing twin arriving at B+1 in frame 0,transparent,8,CHG,1,8,0,1,8,
+S3 facing twin arriving at B+1 in frame 0,transparent,8,CHG,2,16,1,,,no sign
+S3 facing twin arriving at B+1 in frame 0,matte,4,DARK,1,4,0,1,4,
+S3 facing twin arriving at B+1 in frame 0,matte,4,DARK,2,8,1,2,4,
+S3 facing twin arriving at B+1 in frame 0,matte,4,DARK,3,12,2,3,4,
+S3 facing twin arriving at B+1 in frame 0,matte,4,DARK,4,16,3,4,4,
+S3 facing twin arriving at B+1 in frame 0,matte,4,CHG,1,4,0,1,4,
+S3 facing twin arriving at B+1 in frame 0,matte,4,CHG,2,8,1,0,4,
+S3 facing twin arriving at B+1 in frame 0,matte,4,CHG,3,12,0,-1,4,
+S3 facing twin arriving at B+1 in frame 0,matte,4,CHG,4,16,-1,-2,4,
+S3 facing twin arriving at B+1 in frame 0,matte,8,DARK,1,8,0,1,8,
+S3 facing twin arriving at B+1 in frame 0,matte,8,DARK,2,16,1,2,8,
+S3 facing twin arriving at B+1 in frame 0,matte,8,DARK,3,24,2,3,8,
+S3 facing twin arriving at B+1 in frame 0,matte,8,DARK,4,32,3,4,8,
+S3 facing twin arriving at B+1 in frame 0,matte,8,CHG,1,8,0,1,8,
+S3 facing twin arriving at B+1 in frame 0,matte,8,CHG,2,16,1,0,8,
+S3 facing twin arriving at B+1 in frame 0,matte,8,CHG,3,24,0,-1,8,
+S3 facing twin arriving at B+1 in frame 0,matte,8,CHG,4,32,-1,-2,8,
+S3 facing twin arriving at B+1 in frame 0,storage,4,DARK,1,4,0,1,4,
+S3 facing twin arriving at B+1 in frame 0,storage,4,DARK,2,8,1,2,4,
+S3 facing twin arriving at B+1 in frame 0,storage,4,DARK,3,12,2,3,4,
+S3 facing twin arriving at B+1 in frame 0,storage,4,DARK,4,16,3,4,4,
+S3 facing twin arriving at B+1 in frame 0,storage,4,CHG,1,4,0,1,4,
+S3 facing twin arriving at B+1 in frame 0,storage,4,CHG,2,8,1,0,4,
+S3 facing twin arriving at B+1 in frame 0,storage,4,CHG,3,12,0,-1,4,
+S3 facing twin arriving at B+1 in frame 0,storage,4,CHG,4,16,-1,-2,4,
+S3 facing twin arriving at B+1 in frame 0,storage,8,DARK,1,8,0,,,no sign
+S3 facing twin arriving at B+1 in frame 0,storage,8,CHG,1,8,0,1,8,
+S3 facing twin arriving at B+1 in frame 0,storage,8,CHG,2,16,1,0,8,
+S3 facing twin arriving at B+1 in frame 0,storage,8,CHG,3,24,0,-1,8,
+S3 facing twin arriving at B+1 in frame 0,storage,8,CHG,4,32,-1,-2,8,
+S3 facing twin arriving at B+2 in frame 0,transparent,4,DARK,1,4,0,,,no sign
+S3 facing twin arriving at B+2 in frame 0,transparent,4,CHG,1,4,0,1,4,
+S3 facing twin arriving at B+2 in frame 0,transparent,4,CHG,2,8,1,,,no sign
+S3 facing twin arriving at B+2 in frame 0,transparent,8,DARK,1,8,0,,,no sign
+S3 facing twin arriving at B+2 in frame 0,transparent,8,CHG,1,8,0,1,8,
+S3 facing twin arriving at B+2 in frame 0,transparent,8,CHG,2,16,1,,,no sign
+S3 facing twin arriving at B+2 in frame 0,matte,4,DARK,1,4,0,1,4,
+S3 facing twin arriving at B+2 in frame 0,matte,4,DARK,2,8,1,,,no sign
+S3 facing twin arriving at B+2 in frame 0,matte,4,CHG,1,4,0,1,4,
+S3 facing twin arriving at B+2 in frame 0,matte,4,CHG,2,8,1,,,no sign
+S3 facing twin arriving at B+2 in frame 0,matte,8,DARK,1,8,0,1,8,
+S3 facing twin arriving at B+2 in frame 0,matte,8,DARK,2,16,1,,,no sign
+S3 facing twin arriving at B+2 in frame 0,matte,8,CHG,1,8,0,1,8,
+S3 facing twin arriving at B+2 in frame 0,matte,8,CHG,2,16,1,,,no sign
+S3 facing twin arriving at B+2 in frame 0,storage,4,DARK,1,4,0,1,4,
+S3 facing twin arriving at B+2 in frame 0,storage,4,DARK,2,8,1,,,no sign
+S3 facing twin arriving at B+2 in frame 0,storage,4,CHG,1,4,0,1,4,
+S3 facing twin arriving at B+2 in frame 0,storage,4,CHG,2,8,1,,,no sign
+S3 facing twin arriving at B+2 in frame 0,storage,8,DARK,1,8,0,,,no sign
+S3 facing twin arriving at B+2 in frame 0,storage,8,CHG,1,8,0,1,8,
+S3 facing twin arriving at B+2 in frame 0,storage,8,CHG,2,16,1,,,no sign
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,transparent,4,DARK,1,4,0,,,no sign
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,transparent,4,CHG,1,4,0,1,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,transparent,4,CHG,2,8,1,,,no sign
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,transparent,8,DARK,1,8,0,,,no sign
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,transparent,8,CHG,1,8,0,1,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,transparent,8,CHG,2,16,1,2,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,transparent,8,CHG,3,24,2,,,no sign
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,4,DARK,1,4,0,,,no sign
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,4,CHG,1,4,0,1,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,4,CHG,2,8,1,0,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,4,CHG,3,12,0,-1,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,4,CHG,4,16,-1,0,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,8,DARK,1,8,0,,,no sign
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,8,CHG,1,8,0,1,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,8,CHG,2,16,1,2,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,8,CHG,3,24,2,1,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,8,CHG,4,32,1,2,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,4,DARK,1,4,0,,,no sign
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,4,CHG,1,4,0,1,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,4,CHG,2,8,1,2,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,4,CHG,3,12,2,3,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,4,CHG,4,16,3,4,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,8,DARK,1,8,0,,,no sign
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,8,CHG,1,8,0,1,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,8,CHG,2,16,1,2,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,8,CHG,3,24,2,3,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,8,CHG,4,32,3,4,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,transparent,4,DARK,1,4,0,,,no sign
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,transparent,4,CHG,1,4,0,1,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,transparent,4,CHG,2,8,1,,,no sign
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,transparent,8,DARK,1,8,0,,,no sign
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,transparent,8,CHG,1,8,0,1,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,transparent,8,CHG,2,16,1,2,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,transparent,8,CHG,3,24,2,,,no sign
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,4,DARK,1,4,0,-1,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,4,DARK,2,8,-1,0,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,4,DARK,3,12,0,1,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,4,DARK,4,16,1,,,no sign
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,4,CHG,1,4,0,-1,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,4,CHG,2,8,-1,0,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,4,CHG,3,12,0,1,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,4,CHG,4,16,1,2,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,8,DARK,1,8,0,-1,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,8,DARK,2,16,-1,-2,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,8,DARK,3,24,-2,-1,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,8,DARK,4,32,-1,-2,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,8,CHG,1,8,0,-1,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,8,CHG,2,16,-1,-2,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,8,CHG,3,24,-2,-1,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,8,CHG,4,32,-1,-2,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,4,DARK,1,4,0,-1,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,4,DARK,2,8,-1,-2,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,4,DARK,3,12,-2,-3,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,4,DARK,4,16,-3,-4,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,4,CHG,1,4,0,1,4,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,4,CHG,2,8,1,,,no sign
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,8,DARK,1,8,0,-1,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,8,DARK,2,16,-1,-2,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,8,DARK,3,24,-2,-3,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,8,DARK,4,32,-3,-4,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,8,CHG,1,8,0,1,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,8,CHG,2,16,1,2,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,8,CHG,3,24,2,3,8,
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,8,CHG,4,32,3,2,8,
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,transparent,4,DARK,1,4,0,,,no sign
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,transparent,4,CHG,1,4,0,,,no sign
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,transparent,8,DARK,1,8,0,,,no sign
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,transparent,8,CHG,1,8,0,,,no sign
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,matte,4,DARK,1,4,0,,,no sign
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,matte,4,CHG,1,4,0,,,no sign
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,matte,8,DARK,1,8,0,,,no sign
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,matte,8,CHG,1,8,0,,,no sign
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,storage,4,DARK,1,4,0,,,no sign
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,storage,4,CHG,1,4,0,,,no sign
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,storage,8,DARK,1,8,0,,,no sign
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,storage,8,CHG,1,8,0,,,no sign

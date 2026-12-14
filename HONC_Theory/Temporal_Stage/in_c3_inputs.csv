@@ -1,0 +1,313 @@
+scenario,relay,M,j,L,R
+S0 no foreign source,transparent,4,0,1.0,0.5
+S0 no foreign source,transparent,4,1,0.0,0.5
+S0 no foreign source,transparent,4,2,0.5,0.5
+S0 no foreign source,transparent,4,3,0.5,0.5
+S0 no foreign source,transparent,8,0,1.0,0.5
+S0 no foreign source,transparent,8,1,0.0,0.5
+S0 no foreign source,transparent,8,2,0.5,0.5
+S0 no foreign source,transparent,8,3,0.5,0.5
+S0 no foreign source,matte,4,0,1.0,0.6423330712947796
+S0 no foreign source,matte,4,1,0.7662018525233939,0.657076694961675
+S0 no foreign source,matte,4,2,0.8387910796663844,0.6780766972523847
+S0 no foreign source,matte,4,3,0.8325102600864442,0.7214759044929726
+S0 no foreign source,matte,8,0,1.0,0.7722756970211984
+S0 no foreign source,matte,8,1,0.8471846194527304,0.7770998167172177
+S0 no foreign source,matte,8,2,0.8907473794529016,0.7846073167815915
+S0 no foreign source,matte,8,3,0.8840862710241433,0.8090691523735203
+S0 no foreign source,storage,4,0,1.0,0.4999998157717336
+S0 no foreign source,storage,4,1,0.6,0.49999988946304014
+S0 no foreign source,storage,4,2,0.56,0.4999999336778241
+S0 no foreign source,storage,4,3,0.536,0.49999996020669446
+S0 no foreign source,storage,8,0,1.0,0.4999999999999998
+S0 no foreign source,storage,8,1,0.6,0.4999999999999999
+S0 no foreign source,storage,8,2,0.56,0.49999999999999994
+S0 no foreign source,storage,8,3,0.536,0.49999999999999994
+S1 static foreign source at B+1,transparent,4,0,1.0,1.0
+S1 static foreign source at B+1,transparent,4,1,0.5,1.0
+S1 static foreign source at B+1,transparent,4,2,0.5,1.0
+S1 static foreign source at B+1,transparent,4,3,0.5,1.0
+S1 static foreign source at B+1,transparent,8,0,1.0,1.0
+S1 static foreign source at B+1,transparent,8,1,0.5,1.0
+S1 static foreign source at B+1,transparent,8,2,0.5,1.0
+S1 static foreign source at B+1,transparent,8,3,0.5,1.0
+S1 static foreign source at B+1,matte,4,0,1.0,1.0
+S1 static foreign source at B+1,matte,4,1,0.9547358587360009,1.0
+S1 static foreign source at B+1,matte,4,2,0.9651379193831036,1.0
+S1 static foreign source at B+1,matte,4,3,0.9614310948415143,1.0
+S1 static foreign source at B+1,matte,8,0,1.0,1.0
+S1 static foreign source at B+1,matte,8,1,0.9610465360754441,1.0
+S1 static foreign source at B+1,matte,8,2,0.9695095792804087,1.0
+S1 static foreign source at B+1,matte,8,3,0.9664844218526363,1.0
+S1 static foreign source at B+1,storage,4,0,1.0,1.0
+S1 static foreign source at B+1,storage,4,1,0.8,1.0
+S1 static foreign source at B+1,storage,4,2,0.6799999999999999,1.0
+S1 static foreign source at B+1,storage,4,3,0.608,1.0
+S1 static foreign source at B+1,storage,8,0,1.0,1.0
+S1 static foreign source at B+1,storage,8,1,0.8,1.0
+S1 static foreign source at B+1,storage,8,2,0.6799999999999999,1.0
+S1 static foreign source at B+1,storage,8,3,0.608,1.0
+S1 static foreign source at B+2,transparent,4,0,1.0,1.0
+S1 static foreign source at B+2,transparent,4,1,0.5,1.0
+S1 static foreign source at B+2,transparent,4,2,0.5,1.0
+S1 static foreign source at B+2,transparent,4,3,0.5,1.0
+S1 static foreign source at B+2,transparent,8,0,1.0,1.0
+S1 static foreign source at B+2,transparent,8,1,0.5,1.0
+S1 static foreign source at B+2,transparent,8,2,0.5,1.0
+S1 static foreign source at B+2,transparent,8,3,0.5,1.0
+S1 static foreign source at B+2,matte,4,0,1.0,0.9615630925921813
+S1 static foreign source at B+2,matte,4,1,0.9523443631299897,0.9615482010850873
+S1 static foreign source at B+2,matte,4,2,0.9569607642071358,0.9560220241071669
+S1 static foreign source at B+2,matte,4,3,0.950262799970905,0.9575825485925062
+S1 static foreign source at B+2,matte,8,0,1.0,0.9728967992178663
+S1 static foreign source at B+2,matte,8,1,0.9603919187651733,0.9729708676762783
+S1 static foreign source at B+2,matte,8,2,0.9645269653591513,0.9677406385709694
+S1 static foreign source at B+2,matte,8,3,0.9590604536483902,0.9689147549355663
+S1 static foreign source at B+2,storage,4,0,1.0,0.9999998146577757
+S1 static foreign source at B+2,storage,4,1,0.8,0.9999998887946654
+S1 static foreign source at B+2,storage,4,2,0.6799999999999999,0.9999999332767993
+S1 static foreign source at B+2,storage,4,3,0.608,0.9999999599660796
+S1 static foreign source at B+2,storage,8,0,1.0,0.9999999999999998
+S1 static foreign source at B+2,storage,8,1,0.8,0.9999999999999999
+S1 static foreign source at B+2,storage,8,2,0.6799999999999999,0.9999999999999999
+S1 static foreign source at B+2,storage,8,3,0.608,0.9999999999999999
+S1 static foreign source at B+3,transparent,4,0,1.0,1.0
+S1 static foreign source at B+3,transparent,4,1,0.5,1.0
+S1 static foreign source at B+3,transparent,4,2,0.5,1.0
+S1 static foreign source at B+3,transparent,4,3,0.5,1.0
+S1 static foreign source at B+3,transparent,8,0,1.0,1.0
+S1 static foreign source at B+3,transparent,8,1,0.5,1.0
+S1 static foreign source at B+3,transparent,8,2,0.5,1.0
+S1 static foreign source at B+3,transparent,8,3,0.5,1.0
+S1 static foreign source at B+3,matte,4,0,1.0,0.9802567065491032
+S1 static foreign source at B+3,matte,4,1,0.953045965519191,0.9803542102605912
+S1 static foreign source at B+3,matte,4,2,0.9598567332246726,0.976696860174322
+S1 static foreign source at B+3,matte,4,3,0.9542747516275817,0.9805164333794196
+S1 static foreign source at B+3,matte,8,0,1.0,0.9861807290108389
+S1 static foreign source at B+3,matte,8,1,0.9617641854890661,0.9861329963600005
+S1 static foreign source at B+3,matte,8,2,0.9671337269868527,0.9823912338233886
+S1 static foreign source at B+3,matte,8,3,0.9625163584036085,0.9852172219495718
+S1 static foreign source at B+3,storage,4,0,1.0,0.999999813915137
+S1 static foreign source at B+3,storage,4,1,0.8,0.9999998883490823
+S1 static foreign source at B+3,storage,4,2,0.6799999999999999,0.9999999330094493
+S1 static foreign source at B+3,storage,4,3,0.608,0.9999999598056696
+S1 static foreign source at B+3,storage,8,0,1.0,0.9999999999999998
+S1 static foreign source at B+3,storage,8,1,0.8,0.9999999999999999
+S1 static foreign source at B+3,storage,8,2,0.6799999999999999,0.9999999999999999
+S1 static foreign source at B+3,storage,8,3,0.608,0.9999999999999999
+S1 static foreign source at B+5,transparent,4,0,1.0,1.0
+S1 static foreign source at B+5,transparent,4,1,0.5,1.0
+S1 static foreign source at B+5,transparent,4,2,0.5,1.0
+S1 static foreign source at B+5,transparent,4,3,0.5,1.0
+S1 static foreign source at B+5,transparent,8,0,1.0,1.0
+S1 static foreign source at B+5,transparent,8,1,0.5,1.0
+S1 static foreign source at B+5,transparent,8,2,0.5,1.0
+S1 static foreign source at B+5,transparent,8,3,0.5,1.0
+S1 static foreign source at B+5,matte,4,0,1.0,0.9644196016633818
+S1 static foreign source at B+5,matte,4,1,0.9424021804614522,0.9673103148743447
+S1 static foreign source at B+5,matte,4,2,0.9527662890503309,0.9653673390685001
+S1 static foreign source at B+5,matte,4,3,0.9471930081532975,0.9718497172054195
+S1 static foreign source at B+5,matte,8,0,1.0,0.9848588414219674
+S1 static foreign source at B+5,matte,8,1,0.9617820529971541,0.984863483230345
+S1 static foreign source at B+5,matte,8,2,0.9666364990213792,0.9806091705527391
+S1 static foreign source at B+5,matte,8,3,0.9617737757227092,0.9831773392688956
+S1 static foreign source at B+5,storage,4,0,1.0,0.9999998106145211
+S1 static foreign source at B+5,storage,4,1,0.8,0.9999998863687127
+S1 static foreign source at B+5,storage,4,2,0.6799999999999999,0.9999999318212276
+S1 static foreign source at B+5,storage,4,3,0.608,0.9999999590927365
+S1 static foreign source at B+5,storage,8,0,1.0,0.9999999999999998
+S1 static foreign source at B+5,storage,8,1,0.8,0.9999999999999999
+S1 static foreign source at B+5,storage,8,2,0.6799999999999999,0.9999999999999999
+S1 static foreign source at B+5,storage,8,3,0.608,0.9999999999999999
+S1 static foreign source at B-2,transparent,4,0,1.0,0.5
+S1 static foreign source at B-2,transparent,4,1,0.5,0.5
+S1 static foreign source at B-2,transparent,4,2,1.0,0.5
+S1 static foreign source at B-2,transparent,4,3,1.0,0.5
+S1 static foreign source at B-2,transparent,8,0,1.0,0.5
+S1 static foreign source at B-2,transparent,8,1,0.5,0.5
+S1 static foreign source at B-2,transparent,8,2,1.0,0.5
+S1 static foreign source at B-2,transparent,8,3,1.0,0.5
+S1 static foreign source at B-2,matte,4,0,1.0,0.7736173074046541
+S1 static foreign source at B-2,matte,4,1,0.8929953798708045,0.7810996113545107
+S1 static foreign source at B-2,matte,4,2,0.9306246560070096,0.7955421306028372
+S1 static foreign source at B-2,matte,4,3,0.9276203556385585,0.8178631886904406
+S1 static foreign source at B-2,matte,8,0,1.0,0.8489896762851519
+S1 static foreign source at B-2,matte,8,1,0.9263560909124723,0.8514305290722366
+S1 static foreign source at B-2,matte,8,2,0.9505554453146712,0.858390795737435
+S1 static foreign source at B-2,matte,8,3,0.9477038693581705,0.8718594591851775
+S1 static foreign source at B-2,storage,4,0,1.0,0.4999999969056726
+S1 static foreign source at B-2,storage,4,1,0.8,0.49999999814340357
+S1 static foreign source at B-2,storage,4,2,0.88,0.49999999888604213
+S1 static foreign source at B-2,storage,4,3,0.928,0.49999999933162526
+S1 static foreign source at B-2,storage,8,0,1.0,0.49999999999999994
+S1 static foreign source at B-2,storage,8,1,0.8,0.49999999999999994
+S1 static foreign source at B-2,storage,8,2,0.88,0.49999999999999994
+S1 static foreign source at B-2,storage,8,3,0.928,0.49999999999999994
+S1 static foreign source at B-5,transparent,4,0,1.0,0.5
+S1 static foreign source at B-5,transparent,4,1,0.5,0.5
+S1 static foreign source at B-5,transparent,4,2,1.0,0.5
+S1 static foreign source at B-5,transparent,4,3,1.0,0.5
+S1 static foreign source at B-5,transparent,8,0,1.0,0.5
+S1 static foreign source at B-5,transparent,8,1,0.5,0.5
+S1 static foreign source at B-5,transparent,8,2,1.0,0.5
+S1 static foreign source at B-5,transparent,8,3,1.0,0.5
+S1 static foreign source at B-5,matte,4,0,1.0,0.6947964192639559
+S1 static foreign source at B-5,matte,4,1,0.837813320568153,0.7068986196510382
+S1 static foreign source at B-5,matte,4,2,0.8973797913544374,0.7302847506603445
+S1 static foreign source at B-5,matte,4,3,0.897839629155933,0.7654941885550298
+S1 static foreign source at B-5,matte,8,0,1.0,0.8062219453804609
+S1 static foreign source at B-5,matte,8,1,0.9000709167058325,0.8102031408244424
+S1 static foreign source at B-5,matte,8,2,0.9348884227998429,0.8215194256492153
+S1 static foreign source at B-5,matte,8,3,0.9337777886608304,0.8410292246046238
+S1 static foreign source at B-5,storage,4,0,1.0,0.49999998567441
+S1 static foreign source at B-5,storage,4,1,0.8,0.499999991404646
+S1 static foreign source at B-5,storage,4,2,0.88,0.4999999948427876
+S1 static foreign source at B-5,storage,4,3,0.928,0.4999999969056726
+S1 static foreign source at B-5,storage,8,0,1.0,0.49999999999999994
+S1 static foreign source at B-5,storage,8,1,0.8,0.49999999999999994
+S1 static foreign source at B-5,storage,8,2,0.88,0.49999999999999994
+S1 static foreign source at B-5,storage,8,3,0.928,0.49999999999999994
+S2 exact mirror twin (co-occupies B in frame 0),transparent,4,0,1.0,1.0
+S2 exact mirror twin (co-occupies B in frame 0),transparent,4,1,0.5,0.5
+S2 exact mirror twin (co-occupies B in frame 0),transparent,4,2,0.5,0.5
+S2 exact mirror twin (co-occupies B in frame 0),transparent,4,3,0.5,0.5
+S2 exact mirror twin (co-occupies B in frame 0),transparent,8,0,1.0,1.0
+S2 exact mirror twin (co-occupies B in frame 0),transparent,8,1,0.5,0.5
+S2 exact mirror twin (co-occupies B in frame 0),transparent,8,2,0.5,0.5
+S2 exact mirror twin (co-occupies B in frame 0),transparent,8,3,0.5,0.5
+S2 exact mirror twin (co-occupies B in frame 0),matte,4,0,1.0,1.0
+S2 exact mirror twin (co-occupies B in frame 0),matte,4,1,0.9540659586760024,0.9540659586760024
+S2 exact mirror twin (co-occupies B in frame 0),matte,4,2,0.9494601638801757,0.9494601638801756
+S2 exact mirror twin (co-occupies B in frame 0),matte,4,3,0.9440061461792355,0.9440061461792355
+S2 exact mirror twin (co-occupies B in frame 0),matte,8,0,1.0,1.0
+S2 exact mirror twin (co-occupies B in frame 0),matte,8,1,0.964190294854326,0.964190294854326
+S2 exact mirror twin (co-occupies B in frame 0),matte,8,2,0.9607683559848605,0.9607683559848607
+S2 exact mirror twin (co-occupies B in frame 0),matte,8,3,0.9565707607255428,0.9565707607255429
+S2 exact mirror twin (co-occupies B in frame 0),storage,4,0,1.0,1.0
+S2 exact mirror twin (co-occupies B in frame 0),storage,4,1,0.8,0.8
+S2 exact mirror twin (co-occupies B in frame 0),storage,4,2,0.6799999999999999,0.6799999999999999
+S2 exact mirror twin (co-occupies B in frame 0),storage,4,3,0.608,0.608
+S2 exact mirror twin (co-occupies B in frame 0),storage,8,0,1.0,1.0
+S2 exact mirror twin (co-occupies B in frame 0),storage,8,1,0.8,0.8
+S2 exact mirror twin (co-occupies B in frame 0),storage,8,2,0.6799999999999999,0.6799999999999999
+S2 exact mirror twin (co-occupies B in frame 0),storage,8,3,0.608,0.608
+S3 facing twin arriving at B+1 in frame 0,transparent,4,0,1.0,1.0
+S3 facing twin arriving at B+1 in frame 0,transparent,4,1,0.5,1.0
+S3 facing twin arriving at B+1 in frame 0,transparent,4,2,0.5,1.0
+S3 facing twin arriving at B+1 in frame 0,transparent,4,3,0.5,1.0
+S3 facing twin arriving at B+1 in frame 0,transparent,8,0,1.0,1.0
+S3 facing twin arriving at B+1 in frame 0,transparent,8,1,0.5,1.0
+S3 facing twin arriving at B+1 in frame 0,transparent,8,2,0.5,1.0
+S3 facing twin arriving at B+1 in frame 0,transparent,8,3,0.5,1.0
+S3 facing twin arriving at B+1 in frame 0,matte,4,0,1.0,0.9767187958354351
+S3 facing twin arriving at B+1 in frame 0,matte,4,1,0.948080103878649,1.0
+S3 facing twin arriving at B+1 in frame 0,matte,4,2,0.9595421633454048,1.0
+S3 facing twin arriving at B+1 in frame 0,matte,4,3,0.9544020300521108,1.0
+S3 facing twin arriving at B+1 in frame 0,matte,8,0,1.0,0.9847823426709817
+S3 facing twin arriving at B+1 in frame 0,matte,8,1,0.96311072939463,1.0
+S3 facing twin arriving at B+1 in frame 0,matte,8,2,0.9703349985718959,1.0
+S3 facing twin arriving at B+1 in frame 0,matte,8,3,0.9663575893497722,1.0
+S3 facing twin arriving at B+1 in frame 0,storage,4,0,1.0,0.9999997052347737
+S3 facing twin arriving at B+1 in frame 0,storage,4,1,0.8,1.0
+S3 facing twin arriving at B+1 in frame 0,storage,4,2,0.6799999999999999,1.0
+S3 facing twin arriving at B+1 in frame 0,storage,4,3,0.608,1.0
+S3 facing twin arriving at B+1 in frame 0,storage,8,0,1.0,0.9999999999999996
+S3 facing twin arriving at B+1 in frame 0,storage,8,1,0.8,1.0
+S3 facing twin arriving at B+1 in frame 0,storage,8,2,0.6799999999999999,1.0
+S3 facing twin arriving at B+1 in frame 0,storage,8,3,0.608,1.0
+S3 facing twin arriving at B+2 in frame 0,transparent,4,0,1.0,1.0
+S3 facing twin arriving at B+2 in frame 0,transparent,4,1,0.5,1.0
+S3 facing twin arriving at B+2 in frame 0,transparent,4,2,0.5,1.0
+S3 facing twin arriving at B+2 in frame 0,transparent,4,3,0.5,1.0
+S3 facing twin arriving at B+2 in frame 0,transparent,8,0,1.0,1.0
+S3 facing twin arriving at B+2 in frame 0,transparent,8,1,0.5,1.0
+S3 facing twin arriving at B+2 in frame 0,transparent,8,2,0.5,1.0
+S3 facing twin arriving at B+2 in frame 0,transparent,8,3,0.5,1.0
+S3 facing twin arriving at B+2 in frame 0,matte,4,0,1.0,0.9759775832557885
+S3 facing twin arriving at B+2 in frame 0,matte,4,1,0.9386490962294097,0.9790180461610782
+S3 facing twin arriving at B+2 in frame 0,matte,4,2,0.9502702260326981,0.9693245481147048
+S3 facing twin arriving at B+2 in frame 0,matte,4,3,0.9430303227867556,0.975135113016349
+S3 facing twin arriving at B+2 in frame 0,matte,8,0,1.0,0.9907849732848627
+S3 facing twin arriving at B+2 in frame 0,matte,8,1,0.9629269300677838,0.9905905885965061
+S3 facing twin arriving at B+2 in frame 0,matte,8,2,0.9672091981674245,0.981463465033892
+S3 facing twin arriving at B+2 in frame 0,matte,8,3,0.9611648314847709,0.9836045990837122
+S3 facing twin arriving at B+2 in frame 0,storage,4,0,1.0,0.9999996315434672
+S3 facing twin arriving at B+2 in frame 0,storage,4,1,0.8,0.9999997789260803
+S3 facing twin arriving at B+2 in frame 0,storage,4,2,0.6799999999999999,0.9999998673556482
+S3 facing twin arriving at B+2 in frame 0,storage,4,3,0.608,0.9999999204133889
+S3 facing twin arriving at B+2 in frame 0,storage,8,0,1.0,0.9999999999999996
+S3 facing twin arriving at B+2 in frame 0,storage,8,1,0.8,0.9999999999999998
+S3 facing twin arriving at B+2 in frame 0,storage,8,2,0.6799999999999999,0.9999999999999999
+S3 facing twin arriving at B+2 in frame 0,storage,8,3,0.608,0.9999999999999999
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,transparent,4,0,0.5,0.5
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,transparent,4,1,0.25,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,transparent,4,2,0.5,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,transparent,4,3,0.5,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,transparent,8,0,0.5,0.5
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,transparent,8,1,0.25,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,transparent,8,2,0.5,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,transparent,8,3,0.5,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,4,0,0.5,0.5
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,4,1,0.5956180364832199,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,4,2,0.8048967744371804,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,4,3,0.8334886450294787,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,8,0,0.5,0.5
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,8,1,0.5996947644136627,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,8,2,0.8077502856493426,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,matte,8,3,0.8367593855780995,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,4,0,0.5,0.5
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,4,1,0.4,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,4,2,0.44,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,4,3,0.464,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,8,0,0.5,0.5
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,8,1,0.4,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,8,2,0.44,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+1,storage,8,3,0.464,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,transparent,4,0,0.5,0.5
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,transparent,4,1,0.25,0.5
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,transparent,4,2,0.5,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,transparent,4,3,0.5,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,transparent,8,0,0.5,0.5
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,transparent,8,1,0.25,0.5
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,transparent,8,2,0.5,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,transparent,8,3,0.5,1.0
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,4,0,0.5,0.5835271767117407
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,4,1,0.6177490878850753,0.5421125814280265
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,4,2,0.6900629324077119,0.7908088801371257
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,4,3,0.7835629904665097,0.8341039937236636
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,8,0,0.5,0.5929174673381868
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,8,1,0.6245416884020263,0.5530934383313262
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,8,2,0.6962509979859701,0.8000834803171937
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,matte,8,3,0.7899579774323637,0.8431396148410013
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,4,0,0.5,0.6863864364456684
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,4,1,0.4,0.611831861867401
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,4,2,0.44,0.7670991171204407
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,4,3,0.464,0.8602594702722643
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,8,0,0.5,0.7011419841397946
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,8,1,0.4,0.6206851904838767
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,8,2,0.44,0.772411114290326
+S4 own series (Ns=3) and static twin with the same series and phase at B+2,storage,8,3,0.464,0.8634466685741956
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,transparent,4,0,0.5,0.5
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,transparent,4,1,0.25,0.25
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,transparent,4,2,0.5,0.5
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,transparent,4,3,0.5,0.5
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,transparent,8,0,0.5,0.5
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,transparent,8,1,0.25,0.25
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,transparent,8,2,0.5,0.5
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,transparent,8,3,0.5,0.5
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,matte,4,0,0.5,0.5
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,matte,4,1,0.5938921285530764,0.5938921285530764
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,matte,4,2,0.6995044542559018,0.6995044542559017
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,matte,4,3,0.7542359491280437,0.7542359491280436
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,matte,8,0,0.5,0.5
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,matte,8,1,0.6016781216153375,0.6016781216153375
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,matte,8,2,0.7079405068209047,0.7079405068209048
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,matte,8,3,0.7632607924903456,0.7632607924903457
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,storage,4,0,0.5,0.5
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,storage,4,1,0.4,0.4
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,storage,4,2,0.44,0.44
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,storage,4,3,0.464,0.464
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,storage,8,0,0.5,0.5
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,storage,8,1,0.4,0.4
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,storage,8,2,0.44,0.44
+S5 own series (Ns=3) and exact mirror twin with the same series and phase,storage,8,3,0.464,0.464
