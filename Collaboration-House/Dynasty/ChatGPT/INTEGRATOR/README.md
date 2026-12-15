@@ -1,6 +1,6 @@
 # Chief Integrator / Methodologist — dynasty office index
 
-**Current professional office, not an automatic task queue.** Last index review: 2026-12-11.
+**Current professional office, not an automatic task queue.** Last index review: 2026-12-15.
 
 ## Current birth / formation control — 11 December 2026
 
