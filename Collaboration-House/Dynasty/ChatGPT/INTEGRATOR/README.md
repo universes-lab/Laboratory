@@ -16,7 +16,10 @@
 
 - [Q0–Q3 time review / CP-03](INTEGRATOR_Q0_Q3_TIME_REVIEW_2026-12-15.md) — integrates Author clarifications, Dot IN-D6, Claude_A IN-C6 and the two Mentor/Qwen alternatives. Records **Q0 = dark matter** as the Author's fixed HONC identification; Q3 as passive transparent vacuum with no inertia, direction, memory or own time; linear time as common to the continuum. **Working synthesis only: no canon/status change, no Work Permit.**
 - [Full Q0–Q3 linear-time synthesis](../../../../HONC_Theory/Temporal_Stage/INTEGRATOR_Q0_Q3_LINEAR_TIME_SYNTHESIS_2026-12-15.md) — detailed source separation, correction of previous Integrator wording, scope of old tests, unresolved questions and next research focus.
-- This 15 Dec record supersedes the 22 Nov checkpoint only on the current Author-defined identity of Q0; the older checkpoint remains historical and is not rewritten.
+- [Dot audit corrections to CP-03](INTEGRATOR_CP03_DOT_AUDIT_CORRECTIONS_2026-12-15.md) — corrects the IN-C3/IN-D4 scope, separates common frame switching from local indication relay, rejects isotropy as proof of orientation persistence, and records unresolved source conflicts.
+- Historical Q0 identity conflicts: D04 in the 22 Nov checkpoint **and D10** in [Author Decisions 24 Nov, §1](../../../../HONC_Theory/Book/HONC_AUTHOR_DECISIONS_AND_FINAL_ROUND_2026-11-24.md) call Q0 a candidate. The 15 Dec Author clarification controls the current working map (**Q0 = dark matter**); historical files remain unchanged.
+- Micro-q3 frequency conflict: [Author Addendum 10 Dec, §4.1/§8](../../../../HONC_Theory/Temporal_Stage/HONC_Q0_Q3_SPACETIME_ORGANIZATIONS_AUTHOR_ADDENDUM_2026-12-10.md) attributes a microframe frequency to each micro-q3; the later 14 Dec author text and 15 Dec clarification require an explicit decision about whether that frequency belongs to the lower-level source or is Q3's own property. **Open; not resolved by the Integrator.**
+- The 15 Dec record supersedes earlier checkpoints only where the current Author clarification explicitly changes the working position; older documents remain historical and are not rewritten.
 
 ## Read first
 - [Permanent professional contract](INTEGRATOR_SUCCESSOR_CONTRACT_FINAL_2026-10-16.md) — office responsibilities and limits; **Author has final authority**.
