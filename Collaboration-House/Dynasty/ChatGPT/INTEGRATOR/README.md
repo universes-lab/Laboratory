@@ -12,6 +12,12 @@
 - **Stage11 dual-version alert — resolved:** [initial digest in Temporal_Stage root](../../../../HONC_Theory/Temporal_Stage/STAGE11_DECISION_DIGEST.md) is **92 lines / §§1–6** (blob `54b44fe4`); [later complete digest in Dot subfolder](../../../../HONC_Theory/Temporal_Stage/Dot/STAGE11_DECISION_DIGEST.md) is **121 lines / §§1–7.2** (blob `1056dffe`, 10 Dec addendum). §1 remains the 08 Dec historical snapshot and §1.4 is **not** marked replaced. Read the correct path+version at P3; neither overwrite nor merge them silently.
 - A new Integrator does **not** inherit any predecessor Work Permit, scientific verdict, chat memory or office activation. Author appointment follows Doctor gate.
 
+## Current scientific integration checkpoint — 15 December 2026
+
+- [Q0–Q3 time review / CP-03](INTEGRATOR_Q0_Q3_TIME_REVIEW_2026-12-15.md) — integrates Author clarifications, Dot IN-D6, Claude_A IN-C6 and the two Mentor/Qwen alternatives. Records **Q0 = dark matter** as the Author's fixed HONC identification; Q3 as passive transparent vacuum with no inertia, direction, memory or own time; linear time as common to the continuum. **Working synthesis only: no canon/status change, no Work Permit.**
+- [Full Q0–Q3 linear-time synthesis](../../../../HONC_Theory/Temporal_Stage/INTEGRATOR_Q0_Q3_LINEAR_TIME_SYNTHESIS_2026-12-15.md) — detailed source separation, correction of previous Integrator wording, scope of old tests, unresolved questions and next research focus.
+- This 15 Dec record supersedes the 22 Nov checkpoint only on the current Author-defined identity of Q0; the older checkpoint remains historical and is not rewritten.
+
 ## Read first
 - [Permanent professional contract](INTEGRATOR_SUCCESSOR_CONTRACT_FINAL_2026-10-16.md) — office responsibilities and limits; **Author has final authority**.
 - [Professional successor memory (12 Nov)](INTEGRATOR_SUCCESSOR_PROFESSIONAL_MEMORY_2026-11-12.md) — lessons, current sources and failure-prevention procedure; **not a Work Permit**.
