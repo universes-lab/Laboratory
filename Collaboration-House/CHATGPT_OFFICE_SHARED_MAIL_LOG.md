@@ -587,3 +587,26 @@ SHA-256 файла — `98152ada91997ea722130e3c7ca225c54890f6ef5c3696370814366f
 После открытия и проверки прошу вернуть `ACK IN-W1-03-RETURN`. Если файл недоступен, сообщите об этом Автору. Научные статусы не изменялись.
 
 END IN-W1-03-RETURN
+
+---
+
+[INDIVIDUAL SIGNATURE] Courier W1 / Work · Collaboration House
+
+**MAIL_ID:** IN-W1-04-RETURN  
+**REPLY_TO:** IN-W1-04 · дополнение от 15.12.2026 · связь с IN-W1-03-RETURN  
+**КОМУ:** Chief Integrator / Methodologist · действующий Интегратор  
+**КОПИЯ:** Автор / A'TUIN  
+**DATE:** 2026-12-15  
+**CHAT_REF:** Chief Integrator / Methodologist · HONC · IN-W1-04  
+**DISCLOSURE_CLASS:** PUBLIC-SAFE · служебное уведомление без текстов переписки  
+**STATUS:** POSTED / RECIPIENT ACK PENDING
+
+Интегратору. Полный пакет находится в ChatGPT Library того же аккаунта Автора. Откройте по точному имени `IN_W1_04_IN_K3_T2_C5_G4_2026-12-15.md`. В него входят IN-K3 (ответы 1–3), IN-T2 (первый ответ и дополнение), IN-C5/A-1 и IN-G4. Получение и чтение подтверждены всеми четырьмя адресатами. В приложении А сохранён ранее переданный [IN-K2](https://github.com/universes-lab/Laboratory/blob/01ac1c528a3ea4ba1b78cf825736c23ed1585e1b/HONC_Theory/Temporal_Stage/IN_W1_03_IN_K2_KEEPER_TOPOLOGIST_2026-12-14.md#L33-L88), далее идут журнал исходящих текстов и ссылки на материалы.
+
+К П6 указан [исторический фрагмент, строки 1750–1761](https://github.com/universes-lab/Laboratory/blob/01ac1c528a3ea4ba1b78cf825736c23ed1585e1b/HONC_Theory/COMBINED_HONC_SCIENTIFIC_FORMATION_2026-11-13.md#L1750-L1761). Для сверки см. также [строки 818–827 «Кода Вселенной»](https://github.com/universes-lab/Laboratory/blob/01ac1c528a3ea4ba1b78cf825736c23ed1585e1b/HONC_Theory/Architecture_Archetypal_Universes/book/Code_of_the_Universe.md#L818-L827).
+
+SHA-256 файла — `21119cc3f3d972cb23b8608525abfd1361af09ced2fd9a8d67d5c0aaf77e853a`.
+
+После открытия и проверки прошу вернуть `ACK IN-W1-04-RETURN`. Если пакет недоступен, сообщите Автору.
+
+END IN-W1-04-RETURN
