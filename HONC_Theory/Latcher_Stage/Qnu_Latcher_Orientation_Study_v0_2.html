@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qν-латчер: два условных «винта» · исследование ориентации v0.2</title>
+<style>
+:root {
+  --bg: #e9eeef; --panel: #f7f9f9; --fg: #1b2426; --muted: #5a6a6e; --rule: #ccd6d8; --chip: #eef2f2;
+  --tor: #8fa6a9; --ring: #2350a0; --par: #16808a; --lit: #ffb000; --geo: #2f7a4b; --demo: #b06a00; --clsA: #2350a0; --clsB: #b5532a;
+  --font-display: "PT Serif", Georgia, "Times New Roman", serif;
+  --font-body: "PT Sans", "Segoe UI", Arial, sans-serif;
+  --font-data: "PT Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14.5px; line-height: 1.42; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 410px; height: 100%; }
+.stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+.halves { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; }
+.half { position: relative; border-right: 1px solid var(--rule); overflow: hidden; }
+.half:last-child { border-right: 0; }
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.lbl { position: absolute; transform: translate(-50%, -50%); font-family: var(--font-data); font-size: 12px; padding: 0 4px; border-radius: 3px; background: color-mix(in srgb, var(--panel) 88%, transparent); color: var(--fg); border: 1px solid var(--rule); white-space: nowrap; }
+.lbl.q { opacity: .65; font-size: 11px; }
+.lbl.ax { opacity: .55; font-size: 11px; border-style: dashed; }
+.lbl.k { color: var(--ring); } .lbl.t { color: #3f6f74; } .lbl.p { color: var(--par); }
+.lbl.cp { border-color: var(--fg); font-weight: 700; }
+.head { position: absolute; left: 12px; top: 10px; right: 12px; display: flex; gap: 10px; align-items: flex-start; pointer-events: none; }
+.head .ttl { font-weight: 700; font-size: 14px; }
+.head .sub2 { font-size: 12.5px; color: var(--muted); }
+.cls { margin-left: auto; display: flex; gap: 8px; align-items: center; background: var(--panel); border: 1px solid var(--rule); border-radius: 7px; padding: 4px 9px; }
+.cls svg { width: 46px; height: 46px; }
+.cls .name { font-weight: 700; font-size: 14px; }
+.cls .name.A { color: var(--clsA); } .cls .name.B { color: var(--clsB); } .cls .name.none { color: var(--muted); font-weight: 400; }
+.cls .why { font-size: 11.5px; color: var(--muted); }
+.cls .loc { font-size: 11.5px; margin-top: 3px; border-top: 1px solid var(--rule); padding-top: 3px; }
+.cls .loc span { color: var(--muted); }
+.foot div + div { margin-top: 2px; }
+.foot { position: absolute; left: 12px; right: 12px; bottom: 9px; font-size: 12.5px; color: var(--muted); pointer-events: none; }
+.foot b { color: var(--fg); font-weight: 400; font-family: var(--font-data); }
+.panel { background: var(--panel); border-left: 1px solid var(--rule); overflow-y: auto; padding: 18px 20px 26px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+h1 { font-family: var(--font-display); font-size: 21px; line-height: 1.2; margin: 0; }
+h2 { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 7px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+p { margin: 0; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 5px; }
+.st { font-size: 10.5px; text-transform: none; letter-spacing: .02em; border-radius: 10px; padding: 1px 7px; border: 1px solid; white-space: nowrap; }
+.st.geo { color: var(--geo); border-color: var(--geo); } .st.demo { color: var(--demo); border-color: var(--demo); } .st.view { color: var(--muted); border-color: var(--rule); }
+.note { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--rule); background: var(--chip); color: var(--fg); border-radius: 5px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+input[type=range] { width: 100%; }
+.big { font-family: var(--font-data); font-size: 14px; }
+.box { border-left: 3px solid var(--demo); background: #fbf4e4; padding: 6px 9px; font-size: 12.5px; margin-top: 7px; }
+.log { font-family: var(--font-data); font-size: 12px; margin-top: 7px; background: #fff; border: 1px solid var(--rule); border-radius: 5px; padding: 5px 8px; min-height: 2.4em; }
+.log .chg { color: #b5532a; } .log .same { color: var(--geo); }
+.chk { display: flex; gap: 7px; align-items: flex-start; font-size: 13px; margin-top: 4px; }
+.chk input { margin-top: 3px; }
+table.ops { border-collapse: collapse; width: 100%; font-size: 12.5px; margin-top: 7px; }
+table.ops td, table.ops th { border: 1px solid var(--rule); padding: 2px 5px; text-align: left; }
+table.ops th { font-weight: 400; color: var(--muted); }
+details { font-size: 12.5px; color: var(--muted); }
+details summary { cursor: pointer; color: var(--fg); font-size: 13px; }
+details ul { padding-left: 18px; margin: 6px 0; }
+@media (max-width: 860px) { .app { grid-template-columns: 1fr; grid-template-rows: 72vh auto; height: auto; } .panel { border-left: 0; border-top: 1px solid var(--rule); } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="halves">
+      <div class="half" id="h0"><div class="labels" id="lb0"></div>
+        <div class="head"><div><div class="ttl" id="ttl0">Латчер слева</div><div class="sub2" id="desc0"></div></div><div class="cls" id="cls0"></div></div>
+        <div class="foot" id="foot0"></div></div>
+      <div class="half" id="h1"><div class="labels" id="lb1"></div>
+        <div class="head"><div><div class="ttl" id="ttl1">Латчер справа</div><div class="sub2" id="desc1"></div></div><div class="cls" id="cls1"></div></div>
+        <div class="foot" id="foot1"></div></div>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <div>
+      <h1>Два условных «винта» латчера Qν <span style="font-size:14px;color:var(--muted)">v0.2</span></h1>
+      <p class="sub">Два одинаковых одиночных латчера рядом, общий ракурс. Тор T, кольцо K, направленное смещение d от T к K. Геометрия проверена; порядки на кольце и торе заданы вручную — это условный пример отношения двух порядков, а не механизм.</p>
+      <div class="row"><span class="st geo">проверенная геометрия</span><span class="st demo">условная демонстрация</span><span class="st view">вид</span></div>
+    </div>
+
+    <section>
+      <h2>Режим</h2>
+      <div class="row"><button class="t" id="mBare">Без порядков</button><button class="t" id="mScrew" aria-pressed="true">Два условных винта</button><button class="t" id="mHug">Геометрический охват</button></div>
+      <p class="note" id="modeNote"></p>
+      <label class="chk"><input type="checkbox" id="cPlane"> плоскость отражения xz</label>
+    </section>
+
+    <section id="secHug">
+      <h2>Геометрический охват <span class="st geo">геометрия</span> <span class="st demo">условная сцена</span></h2>
+      <p class="note" style="margin-top:0">По LS-C07 §A. Слева — вид сверху вдоль оси тора, справа — крупный план воронки (ракурс мышью). Адреса кольца взяты в 20° от каспа: это выбор Интегратора для наглядности, точки лежат строго внутри диапазона высот |h| &lt; R/2; это не физический шаг.</p>
+      <p class="big" id="hugNums" style="margin-top:6px"></p>
+      <p class="note">На той же высоте внутренняя параллель тора охватывает адрес кольца; адрес остаётся на кольце, а не на оси. Дальняя ветвь кольца на этих высотах лежит вне всех параллелей. «Охват» здесь — только геометрия: отношение Г-охв не подтверждено; передачи, считывания или новой связи нет.</p>
+    </section>
+
+    <section id="secOrd">
+      <h2>Порядки <span class="st demo">условная демонстрация</span></h2>
+      <p class="note" style="margin-top:0">Кольцо: адрес на входе в касп → касп → адрес на выходе (три кадра, не движение вещества). Где вход — снизу или сверху, зависит от знака K и позы; см. подписи у латчеров. Адреса ±60° — исходный контроль порядка (пример LS-C04), не охват.</p>
+      <div class="row"><button id="fPrev">◀</button><button id="fNext">▶</button><button id="fRep">⟲ повтор</button><span class="big" id="fR"></span></div>
+      <p class="note">Параллели тора: четыре позиции на каждой. Отдельное пошаговое сравнение порядка обхода — не синхронизировано с кольцом, фазового закона нет.</p>
+      <div class="row"><button id="pPrev">◀</button><button id="pNext">▶</button><button id="pRep">⟲ обход</button><span class="big" id="pR"></span></div>
+      <p class="note">Удаление параллелей от каспа. Ближе к каспу радиус параллели уменьшается; в самом каспе она вырождается в точку, и местный порядок на параллели там не предъявляется. Заданный класс всей конструкции от этого не меняется. Это не утверждение, что в каспе нет смены внутреннего состояния.</p>
+      <input type="range" id="pd" min="0" max="100" step="1" value="62">
+    </section>
+
+    <section>
+      <h2>Операции <span class="st demo">условная демонстрация</span></h2>
+      <div class="row"><span class="note" style="margin:0">к чему:</span><button class="t" data-tg="0">левый</button><button class="t" data-tg="1">правый</button><button class="t" data-tg="2" aria-pressed="true">оба</button></div>
+      <div class="row"><button class="op" data-op="K">обратить K</button><button class="op" data-op="T">обратить T</button><button class="op" data-op="KT">обратить оба</button></div>
+      <div class="row"><button class="op" data-op="rot">повернуть на 180° вокруг d</button><button class="op" data-op="mir">зеркальный образ</button></div>
+      <div class="row"><button class="op" data-op="ren">переименовать оси</button><button id="bReset">сброс</button></div>
+      <div class="log" id="log">—</div>
+      <table class="ops">
+        <tr><th>операция</th><th>условный класс</th></tr>
+        <tr><td>обратить один порядок (K или T)</td><td>меняется</td></tr>
+        <tr><td>обратить оба порядка</td><td>тот же</td></tr>
+        <tr><td>поворот всего латчера на 180° вокруг d</td><td>тот же</td></tr>
+        <tr><td>переименовать оси (только подписи)</td><td>тот же</td></tr>
+        <tr><td>зеркальный образ в xz: T обращён, K тот же</td><td>меняется</td></tr>
+      </table>
+      <p class="note">Поворот на 180° — геометрическая демонстрация, не движение в цепи; знаки относительно внешних осей меняются оба, и это не физическое отличие. Зеркальный образ — сопоставление конечных поз, не превращение.</p>
+    </section>
+
+    <section>
+      <h2>Ω <span class="st demo">условная демонстрация</span></h2>
+      <div class="row"><button class="t" id="bOm" aria-pressed="false">▶ общий поворот вокруг d</button><button id="bOm0">сброс</button></div>
+      <p class="note">Простой поворот всей прямой геометрии вокруг d, отдельно от порядков T/K, без физических скоростей. Для класса не нужен и его не меняет.</p>
+    </section>
+
+    <section>
+      <h2>Конвенция <span class="st demo">рабочая, Клод_А</span></h2>
+      <p class="note" style="margin-top:0">Роли по порядку: кольцо, тор, d. +K — по правой руке вокруг нормали кольца +y: собственный касп слева от центра кольца, прохождение через касп вверх. +T — по правой руке вокруг оси тора +z: сверху обход против часовой. d = +x. Одинаковые знаки — условный класс A, противоположные — условный класс B.</p>
+      <p class="note">При условной ориентации кольца и параллели заданный класс соответствует знаку числа зацепления L (глава 02, §2.5): A ↔ L = +1, B ↔ L = −1 в этой конвенции. Модуль |L| = 1 — геометрический; происхождение физического знака не выведено.</p>
+      <div class="box">A и B, пиктограммы винта и стрелки не отождествляются с XYZ/YXZ, частицей/античастицей, зарядом, ароматом или Z. Порядки заданы вручную; их происхождение, доступ к соседним адресам, устойчивость, наследование или смена класса и физическая фаза не установлены.</div>
+    </section>
+
+    <section>
+      <h2>Обзор и показ <span class="st view">вид</span></h2>
+      <div class="row"><button data-cam="all">общий</button><button data-cam="cusp">касп крупно</button><button data-cam="top">сверху</button><button data-cam="d">вдоль d</button></div>
+      <label class="chk"><input type="checkbox" id="cAx" checked> внешние оси x, y, z (вспомогательно)</label>
+      <label class="chk"><input type="checkbox" id="cLbl" checked> подписи</label>
+      <p class="note">Общий ракурс: мышь вращает и приближает оба вида сразу. Толщина линий условная.</p>
+    </section>
+
+    <details>
+      <summary>Техническое описание</summary>
+      <ul>
+        <li>Латчер (LS-B02, LS-C06 §A): рогатый тор с радиусами R/2 и R/2, центр в начале, ось z; кольцо радиуса R в плоскости xz, нормаль y, центр (+R, 0, 0); d = +x. Длины в R.</li>
+        <li>Кольцо: адреса ±60° от каспа по кольцу (шаг условного примера LS-C04). Тор: две параллели над и под каспом с общим удалением u от каспа вдоль меридиана; радиус параллели 0,5(1 − cos u), высота ±0,5 sin u; при u = 0 — точка.</li>
+        <li>Заданный класс считается по заданным порядкам с учётом поворота и отражения: знак произведения направления прохождения кольца через касп и вектора обхода тора по правой руке; внешние оси в расчёт не входят. Местный порядок на параллели читается отдельно, по нарисованным стрелкам параллели, и только пока параллель предъявлена.</li>
+        <li>Охват (LS-C07 §A): h = ±sin 20°; радиус адреса кольца от оси 1 − cos 20°; внутренняя параллель (1 − √(1 − 4h²))/2; единица — внешний радиус тора R.</li>
+        <li>Зеркальный образ — отражение y → −y (плоскость xz): голая форма переходит в себя, прохождение кольца сохраняется, обход тора обращается.</li>
+        <li>Не показано: бегущие частицы, вспышки, винтовые траектории, новые носители, смена класса как процесс, скольжение, физическое зеркало как движение; четыре звена v0.1 (опциональный контроль) в эту версию не включены.</li>
+        <li>Источники: LS-B03 и LS-B02 (Интегратор, с замечаниями Dot), LS-C07 / RESULT §A и LS-C06 / RESULT (Клод_А), глава 02 §2.5, LS-B01 r1.0 и Qnu_Latcher_Thread_Study_v0_1.html. Three.js 0.157.0.</li>
+      </ul>
+    </details>
+  </aside>
+</div>
+
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.157.0/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const col = n => new THREE.Color(css(n));
+const DELTA = Math.PI / 3;               // ring address step (LS-C04 example)
+const $ = id => document.getElementById(id);
+
+// ---------- state ----------
+const st = { hugCam: false, mode: 'screw', frame: -1, pstep: 1, pu: 0.9, target: 2, plane: false, axes: true, lbl: true, om: false, omA: 0 };
+const L = [{ k: +1, t: +1 }, { k: +1, t: -1 }].map(o => ({ ...o, rot: 0, rotA: 0, mir: false, ren: 0 }));
+const RENAME = [['x', 'y', 'z'], ['e₁', 'e₂', 'e₃'], ['z', 'x', 'y']];
+
+// ---------- renderer, shared camera ----------
+const stage = $('stage'), cv = $('cv');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+renderer.setScissorTest(true);
+const camera = new THREE.PerspectiveCamera(36, 1, 0.02, 100); camera.up.set(0, 0, 1);
+const controls = new OrbitControls(camera, cv); controls.addEventListener('change', () => draw());
+
+const matSolid = (c, o = 1) => new THREE.MeshStandardMaterial({ color: typeof c === 'string' ? col(c) : c, roughness: 0.45, transparent: o < 1, opacity: o, side: THREE.DoubleSide });
+const tube = (P, rad, mat, closed) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P, closed), Math.max(16, P.length), rad, 10, closed), mat);
+const ringPt = t => new THREE.Vector3(1 + Math.cos(t), 0, Math.sin(t));
+function cone(pos, dir, color, r = 0.035, h = 0.11) {
+  const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 16), matSolid(color));
+  m.position.copy(pos); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize()); return m;
+}
+function arrow(from, to, color, rad = 0.012) {
+  const g = new THREE.Group(), d = to.clone().sub(from), len = d.length();
+  const sh = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, len - 0.09, 10), matSolid(color)); sh.position.y = (len - 0.09) / 2;
+  const hd = new THREE.Mesh(new THREE.ConeGeometry(rad * 3, 0.09, 14), matSolid(color)); hd.position.y = len - 0.045;
+  g.add(sh, hd); g.position.copy(from); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); return g;
+}
+function labeller(host) {
+  const A = [];
+  const add = (text, pos, cls, obj) => { const el = document.createElement('div'); el.className = 'lbl ' + (cls || ''); el.textContent = text; host.appendChild(el); const o = { el, pos, obj, show: true }; A.push(o); return o; };
+  const place = (cam, w, h, all) => { for (const o of A) { if (!all || !o.show) { o.el.style.display = 'none'; continue; } const p = o.pos.clone(); if (o.obj) { o.obj.updateWorldMatrix(true, false); p.applyMatrix4(o.obj.matrixWorld); } p.project(cam); if (p.z > 1 || Math.abs(p.x) > 1.05 || Math.abs(p.y) > 1.05) { o.el.style.display = 'none'; continue; } o.el.style.display = ''; o.el.style.left = ((p.x + 1) / 2 * w) + 'px'; o.el.style.top = ((1 - p.y) / 2 * h) + 'px'; } };
+  return { add, place };
+}
+
+// ---------- one latcher scene ----------
+function build(i) {
+  const S = new THREE.Scene(), lab = labeller($('lb' + i));
+  S.add(new THREE.HemisphereLight(0xffffff, 0x445055, 0.95));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(3, -5, 6); S.add(sun);
+  // world-fixed helpers: external axes and the xz mirror plane
+  const axes = new THREE.Group(); S.add(axes);
+  const axL = [];
+  [[1, 0, 0], [0, 1, 0], [0, 0, 1]].forEach((v, j) => {
+    const e = new THREE.Vector3(...v);
+    axes.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([e.clone().multiplyScalar(-1.25), e.clone().multiplyScalar(2.35)]), new THREE.LineDashedMaterial({ color: 0x8a989b, dashSize: 0.06, gapSize: 0.05 })));
+    axL.push(lab.add('x', e.clone().multiplyScalar(2.45), 'ax', null));
+  });
+  axes.children.forEach(l => l.computeLineDistances());
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.8), new THREE.MeshBasicMaterial({ color: 0x5b2fb8, transparent: true, opacity: 0.09, side: THREE.DoubleSide, depthWrite: false }));
+  plane.rotation.x = Math.PI / 2; plane.position.x = 0.6; S.add(plane);
+  const planeEdge = new THREE.LineSegments(new THREE.EdgesGeometry(plane.geometry), new THREE.LineBasicMaterial({ color: 0x5b2fb8, transparent: true, opacity: 0.5 }));
+  plane.add(planeEdge);
+  const planeLbl = lab.add('плоскость отражения xz', new THREE.Vector3(2.4, 0, 1.35), 'q', null);
+  // transform chain: mirror (world) · rotation about d · body
+  const mir = new THREE.Group(); S.add(mir);
+  const rot = new THREE.Group(); mir.add(rot);
+  const body = new THREE.Group(); rot.add(body);
+  body.add(new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.5, 64, 160), new THREE.MeshStandardMaterial({ color: col('--tor'), transparent: true, opacity: 0.24, roughness: 0.6, depthWrite: false, side: THREE.DoubleSide })));
+  const rp = []; for (let j = 0; j <= 240; j++) rp.push(ringPt(2 * Math.PI * j / 240));
+  body.add(tube(rp, 0.016, matSolid('--ring'), true));
+  body.add(arrow(new THREE.Vector3(0, 0, 0.0), new THREE.Vector3(1, 0, 0), 0x1b2426, 0.01));
+  const cusp = new THREE.Mesh(new THREE.SphereGeometry(0.035, 20, 14), matSolid(0x1b2426)); body.add(cusp);
+  lab.add('T', new THREE.Vector3(-0.78, 0, -0.62), 't', body);
+  lab.add('K', new THREE.Vector3(1.72, 0, 0.72), 'k', body);
+  lab.add('d: T → K', new THREE.Vector3(0.55, 0, 0.1), 'q', body);
+  const cLbl = lab.add('касп', new THREE.Vector3(-0.2, 0, -0.08), 'cp', body);
+  // ordered elements
+  const ord = new THREE.Group(); body.add(ord);
+  const ringOrd = new THREE.Group(); ord.add(ringOrd);
+  const addrOff = matSolid(0xd9dfe0), addrOn = matSolid(0xffb000);
+  const aLow = new THREE.Mesh(new THREE.SphereGeometry(0.045, 18, 12), addrOff); aLow.position.copy(ringPt(Math.PI + DELTA));
+  const aUp = new THREE.Mesh(new THREE.SphereGeometry(0.045, 18, 12), addrOff); aUp.position.copy(ringPt(Math.PI - DELTA));
+  const cuspOn = new THREE.Mesh(new THREE.SphereGeometry(0.075, 22, 14), new THREE.MeshBasicMaterial({ color: 0xffb000, transparent: true, opacity: 0.55, depthWrite: false }));
+  ord.add(aLow, aUp, cuspOn);
+  const aLowL = lab.add('адрес ниже', ringPt(Math.PI + DELTA).add(new THREE.Vector3(0.38, 0, -0.04)), 'k q', body);
+  const aUpL = lab.add('адрес выше', ringPt(Math.PI - DELTA).add(new THREE.Vector3(0.38, 0, 0.04)), 'k q', body);
+  const parG = new THREE.Group(); ord.add(parG);
+  return { S, lab, axes, axL, plane, planeLbl, mir, rot, body, ord, ringOrd, aLow, aUp, cuspOn, addrOn, addrOff, aLowL, aUpL, parG, cLbl, par: [] };
+}
+const V = [build(0), build(1)];
+
+// ring direction arrows and parallels depend on the orders (k, t) and on u
+function buildOrders(i) {
+  const v = V[i], s = L[i];
+  v.ringOrd.clear();
+  // ring order k: +1 = right hand about +y, i.e. the parameter decreases; passage through the cusp upward
+  for (const tt of [Math.PI + 0.42, Math.PI - 0.42, 0.25 * Math.PI, -0.25 * Math.PI + 2 * Math.PI]) {
+    const dir = new THREE.Vector3(Math.sin(tt), 0, -Math.cos(tt)).multiplyScalar(s.k);
+    v.ringOrd.add(cone(ringPt(tt), dir, 0x2350a0, 0.034, 0.1));
+  }
+  v.parG.clear(); v.par = [];
+  const u = st.pu, r = 0.5 * (1 - Math.cos(u)), h = 0.5 * Math.sin(u);
+  if (r < 1e-3) return;   // the parallel has degenerated into the cusp: no direction of circulation
+  for (const z of [h, -h]) {
+    const g = new THREE.Group(); g.position.z = z; v.parG.add(g);
+    const P = []; for (let j = 0; j <= 96; j++) { const a = 2 * Math.PI * j / 96; P.push(new THREE.Vector3(r * Math.cos(a), r * Math.sin(a), 0)); }
+    g.add(tube(P, Math.min(0.009, 0.06 * r), matSolid('--par'), true));
+    const sc = Math.min(1, r / 0.18);
+    for (const a of [Math.PI / 4, 5 * Math.PI / 4]) g.add(cone(new THREE.Vector3(r * Math.cos(a), r * Math.sin(a), 0), new THREE.Vector3(-Math.sin(a), Math.cos(a), 0).multiplyScalar(s.t), 0x16808a, 0.026 * sc, 0.075 * sc));
+    const pos = [];
+    for (let j = 0; j < 4; j++) { const a = j * Math.PI / 2; const m = new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.01, 0.021 * sc), 16, 10), v.addrOff); m.position.set(r * Math.cos(a), r * Math.sin(a), 0); g.add(m); pos.push(m); }
+    v.par.push({ g, pos });
+  }
+}
+
+// ---------- class: computed from what is drawn ----------
+// passage = direction of the ring order through the cusp; circulation = right-hand axial vector of the drawn torus order
+function worldVec(obj, local) { obj.updateWorldMatrix(true, false); return local.clone().applyMatrix4(obj.matrixWorld); }
+function drawnClass(i) {
+  const v = V[i], s = L[i];
+  if (st.mode !== 'screw') return null;
+  // ring passage at the cusp: ring tangent in body frame times k, then to world
+  const o = worldVec(v.body, new THREE.Vector3(0, 0, 0)), pz = worldVec(v.body, new THREE.Vector3(0, 0, 1).multiplyScalar(s.k)).sub(o);
+  // torus circulation: position r and velocity of the order on the drawn parallel, ω ∝ r × v (world, incl. mirror)
+  const p0 = worldVec(v.body, new THREE.Vector3(0.3, 0, 0)).sub(o), p1 = worldVec(v.body, new THREE.Vector3(0.3, 0.3 * 0.01 * s.t, 0)).sub(o);
+  const w = p0.clone().cross(p1.clone().sub(p0));
+  return { chi: Math.sign(pz.dot(w)), pass: pz.normalize(), circ: w.normalize() };
+}
+const clsName = chi => chi > 0 ? 'A' : 'B';
+// local order on the drawn parallel (separate from the assigned class): read from the drawn arrow, only while the parallel exists
+function localOrder(i) {
+  const v = V[i], c = drawnClass(i);
+  if (!c || !v.par.length) return { present: false };
+  const ca = v.par[0].g.children.find(o => o.geometry && o.geometry.type === 'ConeGeometry');
+  const q = new THREE.Quaternion(), pp = new THREE.Vector3(), c0 = new THREE.Vector3();
+  ca.getWorldQuaternion(q); ca.getWorldPosition(pp); v.par[0].g.getWorldPosition(c0);
+  const dir = new THREE.Vector3(0, 1, 0).applyQuaternion(q), w = pp.sub(c0).cross(dir);
+  return { present: true, ccwFromExit: w.dot(c.pass) > 0 };
+}
+function pictogram(chi) {
+  // passage up; front arc of the circulation moves right for A (anticlockwise seen from above), left for B
+  const dirR = chi > 0;
+  return `<svg viewBox="0 0 46 46"><line x1="23" y1="42" x2="23" y2="6" stroke="#1b2426" stroke-width="2"/><path d="M17 11 L23 3 L29 11" fill="none" stroke="#1b2426" stroke-width="2"/>
+  <ellipse cx="23" cy="25" rx="17" ry="6" fill="none" stroke="${dirR ? '#2350a0' : '#b5532a'}" stroke-width="2" stroke-dasharray="${dirR ? '0' : '0'}"/>
+  <path d="${dirR ? 'M31 26.5 L39 29.5 L31 33' : 'M15 26.5 L7 29.5 L15 33'}" fill="${dirR ? '#2350a0' : '#b5532a'}" stroke="none"/></svg>`;
+}
+
+// ---------- updates ----------
+const isBase = a => { const m = ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI); return Math.min(m, Math.abs(m - Math.PI), 2 * Math.PI - m) < 1e-6; };
+function refresh() {
+  L.forEach((s, i) => {
+    const v = V[i];
+    v.mir.scale.y = s.mir ? -1 : 1;
+    v.rot.rotation.x = s.rotA + st.omA;
+    v.ord.visible = st.mode === 'screw';
+    [v.aLowL, v.aUpL].forEach(o => o.show = st.mode === 'screw');
+    // address labels name the side relative to the cusp as it now stands in the scene
+    { const zc = worldVec(v.body, new THREE.Vector3()).z, zl = worldVec(v.body, v.aLow.position).z;
+      v.aLowL.el.textContent = zl < zc - 1e-6 ? 'адрес ниже' : zl > zc + 1e-6 ? 'адрес выше' : 'адрес'; v.aUpL.el.textContent = zl < zc - 1e-6 ? 'адрес выше' : zl > zc + 1e-6 ? 'адрес ниже' : 'адрес'; }
+    v.axes.visible = st.axes; v.axL.forEach((o, j) => { o.show = st.axes; o.el.textContent = RENAME[s.ren][j]; });
+    const showPlane = st.plane || s.mir; v.plane.visible = showPlane; v.planeLbl.show = showPlane;
+    // frames: ring (−1 lower address, 0 cusp, +1 upper address for k = +1; reversed for k = −1, in the body frame)
+    const lowLit = st.frame === -s.k, upLit = st.frame === s.k;
+    v.aLow.material = lowLit ? v.addrOn : v.addrOff; v.aUp.material = upLit ? v.addrOn : v.addrOff;
+    v.aLow.scale.setScalar(lowLit ? 1.4 : 1); v.aUp.scale.setScalar(upLit ? 1.4 : 1);
+    v.cuspOn.visible = st.frame === 0;
+    v.par.forEach(p => p.pos.forEach((m, j) => { const lit = j === (((st.pstep - 1) * s.t) % 4 + 4) % 4; m.material = lit ? v.addrOn : v.addrOff; m.scale.setScalar(lit ? 1.5 : 1); }));
+    // class plaque
+    const c = drawnClass(i), el = $('cls' + i);
+    const lo = localOrder(i);
+    if (st.mode === 'hug') el.innerHTML = `<div><div class="name none">геометрия охвата</div><div class="why">порядков нет · Г-охв не подтверждена</div></div>`;
+    else if (!c) el.innerHTML = `<div><div class="name none">класса нет</div><div class="why">без порядков форма зеркально симметрична</div><div class="loc"><span>местный порядок на параллели:</span> нет порядков</div></div>`;
+    else el.innerHTML = `${pictogram(c.chi)}<div><div class="name ${clsName(c.chi)}">заданный класс латчера: ${clsName(c.chi)}</div><div class="why">${c.chi > 0 ? 'правый' : 'левый'} винт всей условной конструкции · знак L = ${c.chi > 0 ? '+1' : '−1'} (гл. 02 §2.5)</div>` +
+      `<div class="loc"><span>местный порядок на параллели:</span> ${lo.present ? `<b>${lo.ccwFromExit ? 'против часовой' : 'по часовой'}</b> со стороны выхода кольца` : '<b>не предъявляется</b> — параллель стянута в касп'}</div></div>`;
+    // description in the latcher's own roles, and the auxiliary reading against external axes
+    const f = x => x > 0 ? '+' : '−';
+    $('ttl' + i).textContent = st.mode === 'hug' ? (i ? 'Крупный план воронки' : 'Вид сверху вдоль оси тора') : (i ? 'Латчер справа' : 'Латчер слева');
+    $('desc' + i).textContent = st.mode === 'hug' ? (i ? 'ракурс — мышью; кнопки обзора не действуют' : 'ортографическая проекция; верхняя и нижняя параллели совпадают') : st.mode === 'bare' ? 'голая геометрия' : (s.mir ? `зеркальный образ латчера с порядками K ${f(s.k)}, T ${f(s.t)}` : `собственные порядки: K ${f(s.k)}, T ${f(s.t)}`) + (s.rot ? ' · повёрнут на 180° вокруг d' : '');
+  });
+  updateReadings();
+  $('fR').textContent = 'кадр кольца ' + (st.frame > 0 ? '+1' : st.frame < 0 ? '−1' : '0');
+  $('pR').textContent = 'позиция на параллели ' + st.pstep + ' / 4';
+  if (st.mode === 'bare') $('modeNote').textContent = 'Голая форма: тор, кольцо и d без порядков. Двух зеркальных классов голой формы нет: её зеркальный образ совпадает с ней.';
+  else if (st.mode === 'hug') $('modeNote').textContent = 'Отдельная условная сцена: один латчер без порядков; только расстояния адреса кольца и внутренней параллели тора на одной высоте.';
+  else $('modeNote').textContent = 'Сейчас: ' + [0, 1].map(i => { const c = drawnClass(i); return `${i ? 'справа' : 'слева'} — заданный класс ${clsName(c.chi)}: обход тора, если смотреть со стороны выхода кольца из каспа, ${c.chi > 0 ? 'против часовой' : 'по часовой'}`; }).join('; ') + '. «Винт» — это отношение двух порядков, а не траектория и не новый носитель.';
+  $('secOrd').style.opacity = st.mode === 'screw' ? 1 : 0.45;
+  $('secHug').style.display = st.mode === 'hug' ? '' : 'none';
+  document.querySelectorAll('.op[data-op=K], .op[data-op=T], .op[data-op=KT]').forEach(b => b.disabled = st.mode !== 'screw');
+  document.querySelectorAll('.op[data-op=rot], .op[data-op=mir], .op[data-op=ren], #bReset, #bOm, #bOm0, [data-cam]').forEach(b => b.disabled = st.mode === 'hug');
+  ['fPrev', 'fNext', 'fRep', 'pPrev', 'pNext', 'pRep', 'pd'].forEach(id => $(id).disabled = st.mode !== 'screw');
+  draw();
+}
+
+// ---------- readings: own (no external axes), external z (auxiliary, base pose only), current view ----------
+function updateReadings() {
+  [0, 1].forEach(i => {
+    const s = L[i], c = drawnClass(i), el = $('foot' + i);
+    if (st.mode === 'hug') {
+      el.innerHTML = i ? '<div>Зазор между адресом кольца и внутренней параллелью — радиальный отрезок на той же высоте.</div>' : '<div>Сверху: точка адреса кольца лежит внутри окружности параллели; кольцо проецируется на отрезок вдоль d.</div>';
+      return;
+    }
+    if (!c) { el.innerHTML = '<div>Одинаковая голая геометрия: отражение в плоскости xz (и в z = 0) переводит T, K и d в себя.</div>'; return; }
+    const own = `<div>Без внешних осей: обход тора, если смотреть со стороны выхода кольца из каспа, — <b>${c.chi > 0 ? 'против часовой' : 'по часовой'}</b> (${c.chi > 0 ? 'правый' : 'левый'} винт).</div>`;
+    let ext;
+    if (isBase(s.rotA + st.omA)) ext = `<div>По внешней оси z (вспомогательно): прохождение через касп <b>${c.pass.z > 0 ? 'вверх' : 'вниз'}</b>; при взгляде с +z обход <b>${c.circ.z > 0 ? 'против часовой' : 'по часовой'}</b>.</div>`;
+    else ext = '<div>По внешней оси z: латчер вне базовой позы, чтение «вверх / с +z» не выводится.</div>';
+    // current view: where the passage goes on screen, and the circulation as seen from the camera side
+    const o = worldVec(V[i].body, new THREE.Vector3()), a = o.clone().project(camera), b = o.clone().addScaledVector(c.pass, 0.3).project(camera);
+    const dy = b.y - a.y, dx = b.x - a.x, len = Math.hypot(dx, dy);
+    const scr = len < 0.01 ? 'почти вдоль луча зрения' : Math.abs(dy) >= Math.abs(dx) ? (dy > 0 ? 'снизу вверх' : 'сверху вниз') : (dx > 0 ? 'слева направо' : 'справа налево');
+    const seen = c.circ.dot(camera.position.clone().sub(o)) > 0;
+    const view = `<div>С текущего ракурса: на экране кольцо проходит касп <b>${scr}</b>; обход тора с этой стороны виден <b>${seen ? 'против часовой' : 'по часовой'}</b>.</div>`;
+    el.innerHTML = own + ext + view;
+  });
+}
+
+// ---------- operations ----------
+const opName = { K: 'обратить K', T: 'обратить T', KT: 'обратить оба', rot: 'поворот на 180° вокруг d', mir: 'зеркальный образ', ren: 'переименовать оси' };
+let anim = null;
+function applyOp(op) {
+  const idx = st.target === 2 ? [0, 1] : [st.target];
+  const before = idx.map(i => drawnClass(i));
+  const finish = () => {
+    const parts = idx.map((i, n) => {
+      const a = before[n], b = drawnClass(i), side = i ? 'правый' : 'левый';
+      if (!a || !b) return `${side}: ${opName[op]} — без порядков класса нет; форма та же`;
+      return `${side}: ${opName[op]} — класс ${clsName(a.chi)} → ${clsName(b.chi)} <span class="${a.chi === b.chi ? 'same' : 'chg'}">(${a.chi === b.chi ? 'тот же' : 'сменился'})</span>`;
+    });
+    $('log').innerHTML = parts.join('<br>');
+  };
+  idx.forEach(i => {
+    const s = L[i];
+    if (op === 'K' || op === 'KT') s.k *= -1;
+    if (op === 'T' || op === 'KT') s.t *= -1;
+    if (op === 'mir') s.mir = !s.mir;
+    if (op === 'ren') s.ren = (s.ren + 1) % RENAME.length;
+    if (op === 'K' || op === 'T' || op === 'KT') buildOrders(i);
+  });
+  if (op === 'rot') {
+    // geometric demonstration: a proper rotation of the isolated latcher by 180° about d
+    idx.forEach(i => { L[i].rot ^= 1; });
+    const from = idx.map(i => L[i].rotA), to = idx.map(i => L[i].rotA + Math.PI), t0 = performance.now();
+    anim = now => { const q = Math.min(1, (now - t0) / 1200), e = q * q * (3 - 2 * q); idx.forEach((i, n) => L[i].rotA = from[n] + (to[n] - from[n]) * e); refresh(); if (q >= 1) { idx.forEach(i => L[i].rotA = L[i].rot ? Math.PI : 0); anim = null; refresh(); finish(); } };
+    return;
+  }
+  refresh(); finish();
+}
+document.querySelectorAll('.op').forEach(b => b.onclick = () => { if (!anim) applyOp(b.dataset.op); });
+document.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { st.target = +b.dataset.tg; document.querySelectorAll('[data-tg]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$('bReset').onclick = () => { L[0].k = 1; L[0].t = 1; L[1].k = 1; L[1].t = -1; L.forEach(s => { s.rot = 0; s.rotA = 0; s.mir = false; s.ren = 0; }); st.om = false; st.omA = 0; $('bOm').setAttribute('aria-pressed', false); $('bOm').textContent = '▶ общий поворот вокруг d'; [0, 1].forEach(buildOrders); $('log').textContent = '—'; refresh(); };
+
+// ---------- mode, frames, parallels ----------
+const setMode = m => {
+  const prev = st.mode; st.mode = m;
+  $('mBare').setAttribute('aria-pressed', m === 'bare'); $('mScrew').setAttribute('aria-pressed', m === 'screw'); $('mHug').setAttribute('aria-pressed', m === 'hug');
+  if (m === 'hug' && prev !== 'hug') { st.om = false; $('bOm').setAttribute('aria-pressed', false); $('bOm').textContent = '▶ общий поворот вокруг d'; camera.position.set(0.62, -1.55, 0.5); controls.target.set(0.07, 0, 0); controls.update(); }
+  if (m !== 'hug' && prev === 'hug') { const [p, t] = CAMS.all; camera.position.set(...p); controls.target.set(...t); controls.update(); }
+  refresh();
+};
+$('mBare').onclick = () => setMode('bare'); $('mScrew').onclick = () => setMode('screw'); $('mHug').onclick = () => setMode('hug');
+$('cPlane').onchange = e => { st.plane = e.target.checked; refresh(); };
+$('cAx').onchange = e => { st.axes = e.target.checked; refresh(); };
+$('cLbl').onchange = e => { st.lbl = e.target.checked; draw(); };
+let tm = null;
+const stop = () => { clearInterval(tm); tm = null; };
+$('fPrev').onclick = () => { stop(); st.frame = Math.max(-1, st.frame - 1); refresh(); };
+$('fNext').onclick = () => { stop(); st.frame = Math.min(1, st.frame + 1); refresh(); };
+$('fRep').onclick = () => { stop(); st.frame = -1; refresh(); tm = setInterval(() => { if (st.frame >= 1) return stop(); st.frame++; refresh(); }, 1100); };
+$('pPrev').onclick = () => { stop(); st.pstep = (st.pstep + 2) % 4 + 1; refresh(); };
+$('pNext').onclick = () => { stop(); st.pstep = st.pstep % 4 + 1; refresh(); };
+$('pRep').onclick = () => { stop(); st.pstep = 1; refresh(); let n = 0; tm = setInterval(() => { if (++n > 3) return stop(); st.pstep = st.pstep % 4 + 1; refresh(); }, 900); };
+$('pd').oninput = e => { st.pu = 1.45 * (+e.target.value) / 100; [0, 1].forEach(buildOrders); refresh(); };
+$('bOm').onclick = () => { st.om = !st.om; $('bOm').setAttribute('aria-pressed', st.om); $('bOm').textContent = st.om ? '⏸ общий поворот вокруг d' : '▶ общий поворот вокруг d'; };
+$('bOm0').onclick = () => { st.om = false; st.omA = 0; $('bOm').setAttribute('aria-pressed', false); $('bOm').textContent = '▶ общий поворот вокруг d'; refresh(); };
+
+// ---------- views ----------
+const CAMS = { all: [[2.6, -7.0, 3.2], [0.8, 0, -0.05]], cusp: [[0.9, -2.5, 0.9], [0.05, 0, 0]], top: [[0.55, -0.01, 7.6], [0.55, 0, 0]], d: [[6.8, -1.2, 1.2], [0.4, 0, 0]] };
+document.querySelectorAll('[data-cam]').forEach(b => b.onclick = () => { const [p, t] = CAMS[b.dataset.cam]; camera.position.set(...p); controls.target.set(...t); controls.update(); draw(); });
+
+// ---------- geometric "hug" scene (LS-C07 §A), unit = outer torus radius R ----------
+const HUG = (() => { const a = 20 * Math.PI / 180, h = Math.sin(a), rk = 1 - Math.cos(a), rt = (1 - Math.sqrt(1 - 4 * h * h)) / 2; return { a, h, rk, rt, gap: rt - rk }; })();
+const G = (() => {
+  const S = new THREE.Scene();
+  S.add(new THREE.HemisphereLight(0xffffff, 0x445055, 0.95));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(3, -5, 6); S.add(sun);
+  S.add(new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.5, 96, 220), new THREE.MeshStandardMaterial({ color: col('--tor'), transparent: true, opacity: 0.2, roughness: 0.6, depthWrite: false, side: THREE.DoubleSide })));
+  const rp = []; for (let j = 0; j <= 720; j++) rp.push(ringPt(2 * Math.PI * j / 720));
+  S.add(tube(rp, 0.0028, matSolid('--ring'), true));
+  const ax = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, -0.75), new THREE.Vector3(0, 0, 0.75)]), new THREE.LineDashedMaterial({ color: 0x5a6a6e, dashSize: 0.02, gapSize: 0.015 })); ax.computeLineDistances(); S.add(ax);
+  const cusp = new THREE.Mesh(new THREE.SphereGeometry(0.007, 20, 14), matSolid(0x1b2426)); S.add(cusp);
+  const addr = [], par = [], gap = [];
+  for (const sgn of [1, -1]) {
+    const z = sgn * HUG.h;
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 20, 14), matSolid(0xc98400)); m.position.copy(ringPt(Math.PI - sgn * HUG.a)); S.add(m); addr.push(m);
+    const P = []; for (let j = 0; j <= 160; j++) { const t = 2 * Math.PI * j / 160; P.push(new THREE.Vector3(HUG.rt * Math.cos(t), HUG.rt * Math.sin(t), z)); }
+    const c = tube(P, 0.003, matSolid('--par'), true); c.userData = { r: HUG.rt, z }; S.add(c); par.push(c);
+    const g = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, HUG.gap, 8), matSolid(0xb5532a)); g.rotation.z = Math.PI / 2; g.position.set((HUG.rk + HUG.rt) / 2, 0, z); S.add(g); gap.push(g);
+  }
+  const top = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 10); top.up.set(0, 1, 0); top.position.set(0.07, 0, 3); top.lookAt(0.07, 0, 0);
+  const f = (x, d = 3) => x.toFixed(d).replace('.', ',');
+  const labT = labeller($('lb0')), labS = labeller($('lb1'));
+  labT.add('ось тора, касп', new THREE.Vector3(0, -0.035, 0), 'cp', null);
+  labT.add(`адрес кольца: ${f(HUG.rk)} R от оси`, new THREE.Vector3(HUG.rk, -0.05, HUG.h), 'k', null);
+  labT.add(`внутренняя параллель: радиус ${f(HUG.rt)} R`, new THREE.Vector3(0.07, HUG.rt + 0.03, HUG.h), 'p', null);
+  labT.add(`зазор ${f(HUG.gap)} R`, new THREE.Vector3((HUG.rk + HUG.rt) / 2, 0.03, HUG.h), 'q', null);
+  labT.add('кольцо → d', new THREE.Vector3(0.24, -0.018, 0), 'k q', null);
+  labS.add('касп', new THREE.Vector3(-0.05, 0, 0), 'cp', null);
+  labS.add('ось тора', new THREE.Vector3(0, 0, 0.6), 'q', null);
+  labS.add(`адрес кольца, 20° от каспа, h = +${f(HUG.h)}`, ringPt(Math.PI - HUG.a).add(new THREE.Vector3(0.16, 0, 0.07)), 'k', null);
+  labS.add(`адрес кольца, h = −${f(HUG.h)}`, ringPt(Math.PI + HUG.a).add(new THREE.Vector3(0.12, 0, -0.07)), 'k', null);
+  labS.add('внутренняя параллель той же высоты', new THREE.Vector3(-HUG.rt - 0.03, 0, HUG.h - 0.06), 'p', null);
+  labS.add(`зазор ${f(HUG.gap)} R`, new THREE.Vector3((HUG.rk + HUG.rt) / 2, -0.01, HUG.h - 0.045), 'q', null);
+  labS.add(`зазор ${f(HUG.gap)} R`, new THREE.Vector3((HUG.rk + HUG.rt) / 2, -0.01, -HUG.h + 0.045), 'q', null);
+  $('hugNums').innerHTML = `h = ±${f(HUG.h)} R · адрес кольца от оси ${f(HUG.rk)} R<br>внутренняя параллель ${f(HUG.rt)} R · зазор ${f(HUG.gap)} R`;
+  return { S, top, labT, labS, addr, par, gap };
+})();
+
+let W = 0, H = 0;
+function resize() { const r = stage.getBoundingClientRect(); W = r.width; H = r.height; renderer.setSize(W, H, false); camera.aspect = (W / 2) / H; camera.updateProjectionMatrix(); draw(); }
+function draw() {
+  const hw = W / 2;
+  if (st.mode === 'hug') {
+    V.forEach(v => v.lab.place(camera, hw, H, false));
+    const asp = hw / H, half = 0.24; G.top.left = -half * asp; G.top.right = half * asp; G.top.top = half; G.top.bottom = -half; G.top.updateProjectionMatrix();
+    renderer.setViewport(0, 0, hw, H); renderer.setScissor(0, 0, hw, H); renderer.setClearColor(0xe9eeef, 1); renderer.clear(); renderer.render(G.S, G.top);
+    renderer.setViewport(hw, 0, hw, H); renderer.setScissor(hw, 0, hw, H); renderer.setClearColor(0xeef2f3, 1); renderer.clear(); renderer.render(G.S, camera);
+    G.labT.place(G.top, hw, H, st.lbl); G.labS.place(camera, hw, H, st.lbl);
+    return;
+  }
+  G.labT.place(G.top, hw, H, false); G.labS.place(camera, hw, H, false);
+  [0, 1].forEach(i => {
+    renderer.setViewport(i * hw, 0, hw, H); renderer.setScissor(i * hw, 0, hw, H);
+    renderer.setClearColor(i ? 0xeef2f3 : 0xe9eeef, 1); renderer.clear(); renderer.render(V[i].S, camera);
+    V[i].lab.place(camera, hw, H, st.lbl);
+  });
+  updateReadings();
+}
+window.addEventListener('resize', resize);
+let last = performance.now();
+function tick(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (anim) anim(now); if (st.om) { st.omA += dt * 0.6; refresh(); } requestAnimationFrame(tick); }
+
+// ---------- start ----------
+camera.position.set(...CAMS.all[0]); controls.target.set(...CAMS.all[1]); controls.update();
+[0, 1].forEach(buildOrders); refresh(); resize(); requestAnimationFrame(tick);
+
+// test hook (not used by the interface)
+window.__OS = { st, L, V, applyOp, setMode, drawnClass, refresh, buildOrders, setU: u => { st.pu = u; [0, 1].forEach(buildOrders); refresh(); }, busy: () => !!anim,
+  parCount: i => V[i].par.length, parArrows: i => V[i].parG.children.reduce((n, g) => n + g.children.filter(c => c.geometry && c.geometry.type === 'ConeGeometry').length, 0),
+  // world-space direction of the ring arrow nearest the cusp from above, and of a parallel arrow, read from the scene
+  drawn: i => { const v = V[i]; const q = new THREE.Quaternion(), d = new THREE.Vector3(0, 1, 0); const ra = v.ringOrd.children[1]; ra.getWorldQuaternion(q); const rd = d.clone().applyQuaternion(q); const rp = new THREE.Vector3(); ra.getWorldPosition(rp);
+    let pr = null; if (v.par.length) { const ca = v.par[0].g.children.find(c => c.geometry.type === 'ConeGeometry'); const pq = new THREE.Quaternion(); ca.getWorldQuaternion(pq); const pd = d.clone().applyQuaternion(pq), pp = new THREE.Vector3(); ca.getWorldPosition(pp); const c0 = new THREE.Vector3(); v.par[0].g.getWorldPosition(c0); pr = { pos: pp.sub(c0).toArray(), dir: pd.toArray() }; }
+    return { ring: { pos: rp.toArray(), dir: rd.toArray() }, par: pr }; },
+  localOrder, setMode, readings: i => $('foot' + i).innerText, plaque: i => $('cls' + i).innerText, modeNote: () => $('modeNote').textContent,
+  hug: () => ({ HUG, addr: G.addr.map(m => m.position.toArray()), par: G.par.map(c => c.userData), gapLen: G.gap.map(g => g.geometry.parameters.height), gapPos: G.gap.map(g => g.position.toArray()) }),
+  camTo: (p, t) => { camera.position.set(...p); controls.target.set(...t); controls.update(); draw(); },
+  lit: i => ({ low: V[i].aLow.material === V[i].addrOn, up: V[i].aUp.material === V[i].addrOn, cusp: V[i].cuspOn.visible }) };
+</script>
+</body>
+</html>
