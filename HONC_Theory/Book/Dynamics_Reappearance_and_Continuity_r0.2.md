@@ -246,7 +246,7 @@ Q0 и Q1 устроены иначе: у них нет смещённой пар
 
 ### Первоисточники (прочитаны для этой редакции)
 
-1. [DS-E01](DS-E01_EDITOR_PARTIAL_DYNAMICS_CHAPTER_ORDER_2026-12-21.md) — поручение, §§1–5, в том числе дословное дополнение Автора 21.12 (§4).
+1. [DS-E01](Archive/DS-E01_EDITOR_PARTIAL_DYNAMICS_CHAPTER_ORDER_2026-12-21.md) — поручение, §§1–5, в том числе дословное дополнение Автора 21.12 (§4).
 2. [DS-C01, промежуточный итог](../Dynamics_Stage/DS-C01_INTERIM_RESULT_AND_STOP_POINT_2026-12-20.md), §§1–4, с поправками Dot.
 3. [DS-C01-A2](../Dynamics_Stage/DS-C01_A2_AUTHOR_NESTED_TIME_CARRY_2026-12-20.md) (реплики Автора) и [A2 / RESULT](../Dynamics_Stage/DS-C01-A2_CLAUDE_A_RESULT_2026-12-20.md); [A2 / R1](../Dynamics_Stage/DS-C01-A2-R1_CLAUDE_A_CORRECTION_2026-12-20.md).
 4. [DS-T01 / RESULT и контроль Интегратора](../Dynamics_Stage/DS-T01_TOPOLOGIST_RESULT_AND_INTEGRATOR_CONTROL_2026-12-20.md).
