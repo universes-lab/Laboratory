@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# BOOK-E02 · исполнимая карта перемещения (готовит Chief Scientific Editor, выполняет Интегратор одним изменением в main)
+# Предпосылка: Dynamics_Reappearance_and_Continuity_r0.2.md уже положен в HONC_Theory/Book/ в этом же изменении.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)/HONC_Theory/Book"
+test -f Dynamics_Reappearance_and_Continuity_r0.2.md
+mkdir -p Archive
+
+# 1. Перемещение (61 объект; имена не меняются)
+git mv -- "00_Introduction_Part2_v0.1.md" "Archive/00_Introduction_Part2_v0.1.md"
+git mv -- "00_Plan_Part2_v0.1.md" "Archive/00_Plan_Part2_v0.1.md"
+git mv -- "00_Plan_Part2_v0.2.md" "Archive/00_Plan_Part2_v0.2.md"
+git mv -- "01_Quantron_v0.1.md" "Archive/01_Quantron_v0.1.md"
+git mv -- "01_Quantron_v0.2.md" "Archive/01_Quantron_v0.2.md"
+git mv -- "02_Latcher_v0.1.md" "Archive/02_Latcher_v0.1.md"
+git mv -- "02_Latcher_v0.2.md" "Archive/02_Latcher_v0.2.md"
+git mv -- "03_Lambda_v0.1.md" "Archive/03_Lambda_v0.1.md"
+git mv -- "03_Lambda_v0.2.md" "Archive/03_Lambda_v0.2.md"
+git mv -- "08_Q3_Space_and_Time.md" "Archive/08_Q3_Space_and_Time.md"
+git mv -- "08_Q3_Space_and_Time_r0.2.md" "Archive/08_Q3_Space_and_Time_r0.2.md"
+git mv -- "CLAUDE_A_3D_W_PAIR_SCALE_INERTIA_POSITION_2026-11-25.md" "Archive/CLAUDE_A_3D_W_PAIR_SCALE_INERTIA_POSITION_2026-11-25.md"
+git mv -- "CLAUDE_A_3D_W_PAIR_SCALE_INERTIA_POSITION_R1.1_2026-11-25.md" "Archive/CLAUDE_A_3D_W_PAIR_SCALE_INERTIA_POSITION_R1.1_2026-11-25.md"
+git mv -- "CLAUDE_A_CRITIQUE_R1_MATTER_MEGACONTINUUM_2026-11-22.md" "Archive/CLAUDE_A_CRITIQUE_R1_MATTER_MEGACONTINUUM_2026-11-22.md"
+git mv -- "CLAUDE_A_CRITIQUE_R2_NESTING_AND_SUBSTANCE_2026-11-22.md" "Archive/CLAUDE_A_CRITIQUE_R2_NESTING_AND_SUBSTANCE_2026-11-22.md"
+git mv -- "CLAUDE_A_DRAFTS_VS_DECISIONS_2026-11-24.md" "Archive/CLAUDE_A_DRAFTS_VS_DECISIONS_2026-11-24.md"
+git mv -- "CLAUDE_A_ENERGY_AND_CONSEQUENCES_2026-11-24.md" "Archive/CLAUDE_A_ENERGY_AND_CONSEQUENCES_2026-11-24.md"
+git mv -- "CLAUDE_A_FINAL_POSITION_FUNDAMENTAL_DISPUTE_2026-11-26.md" "Archive/CLAUDE_A_FINAL_POSITION_FUNDAMENTAL_DISPUTE_2026-11-26.md"
+git mv -- "CLAUDE_A_FINAL_ROUND_FOUNDATIONS_GEOMETRY_2026-11-25.md" "Archive/CLAUDE_A_FINAL_ROUND_FOUNDATIONS_GEOMETRY_2026-11-25.md"
+git mv -- "CLAUDE_A_HONC_NEW_VIEWPOINT_2026-11-24.md" "Archive/CLAUDE_A_HONC_NEW_VIEWPOINT_2026-11-24.md"
+git mv -- "CLAUDE_A_Q3_REPLY_TO_AUTHOR_AND_KEEPER_2026-11-23.md" "Archive/CLAUDE_A_Q3_REPLY_TO_AUTHOR_AND_KEEPER_2026-11-23.md"
+git mv -- "CLAUDE_A_Q3_VACUUM_ROLE_2026-11-23.md" "Archive/CLAUDE_A_Q3_VACUUM_ROLE_2026-11-23.md"
+git mv -- "CLAUDE_A_REPLY_TOPOLOGIST_ROUND2_2026-11-25.md" "Archive/CLAUDE_A_REPLY_TOPOLOGIST_ROUND2_2026-11-25.md"
+git mv -- "CLAUDE_A_RESEARCH_ORDER_3D_W_PAIR_SCALE_AND_INERTIA_2026-11-25.md" "Archive/CLAUDE_A_RESEARCH_ORDER_3D_W_PAIR_SCALE_AND_INERTIA_2026-11-25.md"
+git mv -- "CLAUDE_A_REVIEW_ROUND2_KEEPER_TOPOLOGIST_2026-11-25.md" "Archive/CLAUDE_A_REVIEW_ROUND2_KEEPER_TOPOLOGIST_2026-11-25.md"
+git mv -- "CLAUDE_A_TASK_KEEPER_FOLLOWUP_DEFINITIONS_2026-11-25.md" "Archive/CLAUDE_A_TASK_KEEPER_FOLLOWUP_DEFINITIONS_2026-11-25.md"
+git mv -- "CLAUDE_A_TASK_KEEPER_SCALE_PROVENANCE_2026-11-25.md" "Archive/CLAUDE_A_TASK_KEEPER_SCALE_PROVENANCE_2026-11-25.md"
+git mv -- "CLAUDE_A_TASK_PART_2_AND_LAB_PLAN.md" "Archive/CLAUDE_A_TASK_PART_2_AND_LAB_PLAN.md"
+git mv -- "CLAUDE_A_TASK_TOPOLOGIST_FOLLOWUP_PROJECTION_DEFORMATION_2026-11-25.md" "Archive/CLAUDE_A_TASK_TOPOLOGIST_FOLLOWUP_PROJECTION_DEFORMATION_2026-11-25.md"
+git mv -- "CLAUDE_A_TASK_TOPOLOGIST_W_PAIR_3D_2026-11-25.md" "Archive/CLAUDE_A_TASK_TOPOLOGIST_W_PAIR_3D_2026-11-25.md"
+git mv -- "CLAUDE_A_TO_AUTHOR_SCALE_SIZE_OCTET_2026-11-25.md" "Archive/CLAUDE_A_TO_AUTHOR_SCALE_SIZE_OCTET_2026-11-25.md"
+git mv -- "CLAUDE_A_WHOLE_ARCHITECTURE_AFTER_BACKSTAGE_2026-11-24.md" "Archive/CLAUDE_A_WHOLE_ARCHITECTURE_AFTER_BACKSTAGE_2026-11-24.md"
+git mv -- "DS-E01_EDITOR_PARTIAL_DYNAMICS_CHAPTER_ORDER_2026-12-21.md" "Archive/DS-E01_EDITOR_PARTIAL_DYNAMICS_CHAPTER_ORDER_2026-12-21.md"
+git mv -- "Dynamics_Reappearance_and_Continuity_r0.1.md" "Archive/Dynamics_Reappearance_and_Continuity_r0.1.md"
+git mv -- "EDITOR_CH08_ENTRY_2026-12-16.md" "Archive/EDITOR_CH08_ENTRY_2026-12-16.md"
+git mv -- "EDITOR_CH08_r0.2_CHANGE_LIST_2026-12-16.md" "Archive/EDITOR_CH08_r0.2_CHANGE_LIST_2026-12-16.md"
+git mv -- "EDITOR_CH08_r0.3_CHANGE_LIST_2026-12-16.md" "Archive/EDITOR_CH08_r0.3_CHANGE_LIST_2026-12-16.md"
+git mv -- "HONC_01_Matter_Draft_0.2.md" "Archive/HONC_01_Matter_Draft_0.2.md"
+git mv -- "HONC_02_Megacontinuum_Draft_0.1.md" "Archive/HONC_02_Megacontinuum_Draft_0.1.md"
+git mv -- "HONC_03_Independent_Critique_2026-11-21.md" "Archive/HONC_03_Independent_Critique_2026-11-21.md"
+git mv -- "HONC_04_Topologist_Integrator_Note_2026-11-22.md" "Archive/HONC_04_Topologist_Integrator_Note_2026-11-22.md"
+git mv -- "HONC_AUTHOR_INTEGRATOR_BACKSTAGE_FOR_CLAUDE_A_2026-11-24.md" "Archive/HONC_AUTHOR_INTEGRATOR_BACKSTAGE_FOR_CLAUDE_A_2026-11-24.md"
+git mv -- "HONC_Discussion_Protocol_2026-11-22_R2.md" "Archive/HONC_Discussion_Protocol_2026-11-22_R2.md"
+git mv -- "HONC_FINAL_ROUND_FOUNDATIONS_GEOMETRY_AND_BOOK_PLAN_2026-11-25.md" "Archive/HONC_FINAL_ROUND_FOUNDATIONS_GEOMETRY_AND_BOOK_PLAN_2026-11-25.md"
+git mv -- "HONC_INTEGRATOR_WORKING_NOTES_L0_Q3_2026-12-13.md" "Archive/HONC_INTEGRATOR_WORKING_NOTES_L0_Q3_2026-12-13.md"
+git mv -- "HONC_LEVEL0_Q3_DISCUSSION_FINDINGS_2026-12-12.md" "Archive/HONC_LEVEL0_Q3_DISCUSSION_FINDINGS_2026-12-12.md"
+git mv -- "HONC_LEVEL0_Q3_DISCUSSION_FINDINGS_ADDENDUM_2026-12-12.md" "Archive/HONC_LEVEL0_Q3_DISCUSSION_FINDINGS_ADDENDUM_2026-12-12.md"
+git mv -- "HONC_Megacontinuum_Questions_2026-11-21.md" "Archive/HONC_Megacontinuum_Questions_2026-11-21.md"
+git mv -- "HONC_THESAURUS_EDITOR_DOT_ORDER_2026-12-19.md" "Archive/HONC_THESAURUS_EDITOR_DOT_ORDER_2026-12-19.md"
+git mv -- "HONC_THESAURUS_STAGE1_CONTROL_AND_SPECIALIST_ORDERS_2026-12-19.md" "Archive/HONC_THESAURUS_STAGE1_CONTROL_AND_SPECIALIST_ORDERS_2026-12-19.md"
+git mv -- "HONC_Two_Chapters_Critique_Package_2026-11-21.zip" "Archive/HONC_Two_Chapters_Critique_Package_2026-11-21.zip"
+git mv -- "HONC_W_3D_DIAGRAM_01_original.png" "Archive/HONC_W_3D_DIAGRAM_01_original.png"
+git mv -- "HONC_W_3D_DIAGRAM_02_overlay.png" "Archive/HONC_W_3D_DIAGRAM_02_overlay.png"
+git mv -- "INTEGRATOR_CLAUDE_A_NFSI_CONTRAST_ORDER_2026-12-17.md" "Archive/INTEGRATOR_CLAUDE_A_NFSI_CONTRAST_ORDER_2026-12-17.md"
+git mv -- "INTEGRATOR_DISCUSSION_CHECKPOINT_2026-11-23.md" "Archive/INTEGRATOR_DISCUSSION_CHECKPOINT_2026-11-23.md"
+git mv -- "INTEGRATOR_DISCUSSION_CHECKPOINT_CP-02.3_2026-11-23.md" "Archive/INTEGRATOR_DISCUSSION_CHECKPOINT_CP-02.3_2026-11-23.md"
+git mv -- "INTEGRATOR_DISCUSSION_CHECKPOINT_CP-02.4_2026-11-23.md" "Archive/INTEGRATOR_DISCUSSION_CHECKPOINT_CP-02.4_2026-11-23.md"
+git mv -- "INTEGRATOR_DISCUSSION_CHECKPOINT_CP-02.5_2026-11-24.md" "Archive/INTEGRATOR_DISCUSSION_CHECKPOINT_CP-02.5_2026-11-24.md"
+git mv -- "INTEGRATOR_DISCUSSION_CHECKPOINT_CP-02.6_2026-11-24.md" "Archive/INTEGRATOR_DISCUSSION_CHECKPOINT_CP-02.6_2026-11-24.md"
+git mv -- "INTEGRATOR_DISCUSSION_CHECKPOINT_CP-02.7_2026-11-24.md" "Archive/INTEGRATOR_DISCUSSION_CHECKPOINT_CP-02.7_2026-11-24.md"
+git mv -- "TH-K01_KEEPER_FINAL_AND_DOT_CONTROL_ORDER_2026-12-19.md" "Archive/TH-K01_KEEPER_FINAL_AND_DOT_CONTROL_ORDER_2026-12-19.md"
+
+# 2. Механическая правка активных ссылок (только префикс Archive/; текст не меняется)
+python3 - <<'PY'
+import re
+E = {
+  '05_Matter.md': ['CLAUDE_A_DRAFTS_VS_DECISIONS_2026-11-24.md', 'CLAUDE_A_ENERGY_AND_CONSEQUENCES_2026-11-24.md', 'CLAUDE_A_FINAL_POSITION_FUNDAMENTAL_DISPUTE_2026-11-26.md', 'CLAUDE_A_WHOLE_ARCHITECTURE_AFTER_BACKSTAGE_2026-11-24.md', 'HONC_AUTHOR_INTEGRATOR_BACKSTAGE_FOR_CLAUDE_A_2026-11-24.md'],
+  '06_Vacuum_and_Field.md': ['CLAUDE_A_DRAFTS_VS_DECISIONS_2026-11-24.md', 'CLAUDE_A_FINAL_POSITION_FUNDAMENTAL_DISPUTE_2026-11-26.md', 'CLAUDE_A_Q3_REPLY_TO_AUTHOR_AND_KEEPER_2026-11-23.md', 'CLAUDE_A_Q3_VACUUM_ROLE_2026-11-23.md', 'CLAUDE_A_REPLY_TOPOLOGIST_ROUND2_2026-11-25.md', 'CLAUDE_A_WHOLE_ARCHITECTURE_AFTER_BACKSTAGE_2026-11-24.md', 'HONC_AUTHOR_INTEGRATOR_BACKSTAGE_FOR_CLAUDE_A_2026-11-24.md'],
+  '07_Continuum_of_Continua.md': ['CLAUDE_A_3D_W_PAIR_SCALE_INERTIA_POSITION_R1.1_2026-11-25.md', 'CLAUDE_A_DRAFTS_VS_DECISIONS_2026-11-24.md', 'CLAUDE_A_FINAL_POSITION_FUNDAMENTAL_DISPUTE_2026-11-26.md', 'CLAUDE_A_HONC_NEW_VIEWPOINT_2026-11-24.md', 'CLAUDE_A_REPLY_TOPOLOGIST_ROUND2_2026-11-25.md', 'CLAUDE_A_WHOLE_ARCHITECTURE_AFTER_BACKSTAGE_2026-11-24.md', 'HONC_AUTHOR_INTEGRATOR_BACKSTAGE_FOR_CLAUDE_A_2026-11-24.md', 'HONC_FINAL_ROUND_FOUNDATIONS_GEOMETRY_AND_BOOK_PLAN_2026-11-25.md'],
+  'HONC_BOOK_RESEARCH_ROADMAP_r0.1_2026-12-19.md': ['HONC_THESAURUS_EDITOR_DOT_ORDER_2026-12-19.md', 'HONC_THESAURUS_STAGE1_CONTROL_AND_SPECIALIST_ORDERS_2026-12-19.md'],
+  'Dynamics_Reappearance_and_Continuity_r0.2.md': ['DS-E01_EDITOR_PARTIAL_DYNAMICS_CHAPTER_ORDER_2026-12-21.md'],
+  'HONC_THESAURUS_WORKING_v0.1.md': ['HONC_THESAURUS_EDITOR_DOT_ORDER_2026-12-19.md'],
+}
+for f, names in E.items():
+    s = open(f, encoding='utf-8').read(); n0 = 0
+    for n in names:
+        k = s.count('](' + n); n0 += k
+        s = s.replace('](' + n, '](Archive/' + n)
+    open(f, 'w', encoding='utf-8').write(s); print(f, n0)
+PY
+
+# 3. Необязательно, по решению Интегратора: активный паспорт r0.7 в Latcher_Stage (одна ссылка, якорь строки сохраняется)
+# sed -i 's#](../Book/HONC_Discussion_Protocol_2026-11-22_R2.md#](../Book/Archive/HONC_Discussion_Protocol_2026-11-22_R2.md#g' ../Latcher_Stage/LS-P01_Q0_Q1_Q2_WORKING_PASSPORTS_r0.7_2026-12-19.md
+
+# 4. README: положить подготовленные Book/README.md и Book/Archive/README.md (в Archive/README.md заменить <SHA_ДО_ПЕРЕНОСА> на родительский коммит переноса)
+git status --short | head -100
