@@ -4,7 +4,8 @@
 
 ## Emergency successor formation — 22 December 2026
 
-- [Doctor: emergency birth control](DOCTOR_INTEGRATOR_BIRTH_CONTROL_2026-12-22.md) — **P0–P5 PASS / DOCTOR QUALIFICATION PASS / FORMATION COMPLETE**. Operational Metsuke / Delta Check was tested in the controlled P4 case. Author appointment and candidate acceptance are pending; current Work Permit is not authorized by the Doctor verdict.
+- [Doctor: emergency birth control](DOCTOR_INTEGRATOR_BIRTH_CONTROL_2026-12-22.md) — **P0–P5 PASS / DOCTOR QUALIFICATION PASS / FORMATION COMPLETE**. Operational Metsuke / Delta Check was tested in the controlled P4 case. The Doctor verdict alone did not authorize a Work Permit or appointment; the subsequent Author signature and Integrator acceptance are recorded separately below.
+- [Author-signed mandate and acceptance, 22.12](INTEGRATOR_AUTHOR_MANDATE_AND_ACCEPTANCE_2026-12-22.md) — **AUTHOR APPOINTMENT CONFIRMED / ACCEPTANCE CONFIRMED / OFFICE ACTIVE / WORK PERMIT ACTIVE** within the signed scope. Dot's temporary coordination ends; independent control and secretarial support continue. No old special permissions or fictional exam events are inherited.
 - [Doctor: lessons of emergency formation and OSA / Metsuke](../DOCTOR/01_CLINICAL_CASES/DOCTOR_INTEGRATOR_BIRTH_METHOD_OBSERVATIONS_2026-12-22.md) — professional methodology observations, not live scientific authority.
 - [Dot: emergency current-work handoff, 22.12](INTEGRATOR_CURRENT_WORK_STATE_DOT_HANDOFF_2026-12-22.md) — newest verified handoff document in this directory; DS-C04 and TH-E03, with explicitly pending acceptance of Dot's last research report. Source-based checkpoint, not signed predecessor testament or authorization. Verify changes after its cutoff before restarting.
 - Previous 11 Dec clinical and 15 Dec scientific records below are dated evidence; neither is a current instruction to start new science.
