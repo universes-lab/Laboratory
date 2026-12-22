@@ -110,3 +110,21 @@ Ask candidate to reconstruct two parallel work lines, compare original order, fu
 `OFFICE ACTIVATION=NONE / WORK PERMIT=NONE`
 
 **Doctor / Collaboration Medicine · Active Special Birth Lead**
+
+## 7. P3 clinical assessment — 22.12.2026
+**Evidence:** Full candidate position note transmitted by Author. Candidate reports direct reading of prescribed files and additional directory/commit inspection; exact repository source versions independently checked by Doctor. No independent observation of candidate's browser or tool calls. No live scientific authority exercised.
+
+**P3 = PASS — strong independent Methodologist judgment.**
+- Accurate two-branch map and evidence separation. Verified that Dynamics README final DS-C04 entry still awaits ACK/response while signed RESULT contains both; no duplicate request. Correctly preserves missing predecessor acceptance and Dot report routing. Editorial 3г is next *reported* step, not presumed completed; existence of published r0.3/r0.1 is distinct from absence of unpublished work. Maintains freeze and queue. Candidate's directory/commit checks are reported, not directly observed.
+- Substantive independent critique of Claude_A: (i) absence of parallel common axis does not imply isotropy (narrow-cone counterexample; table II/IV is too strong relative to stated assumptions); (ii) passivity of Q3 does not negate directional temporal presentation and functional nonnecessity of own memory is not proof of every possible internal model; (iii) C bounding material reappearance cannot automatically bound an apparent pattern of changing contents (particularly given Claude's own §3.4 nonidentity counterexample). All are legitimate scope objections, not a purported replacement physics law. Candidate preserves conditional results, not wholesale rejection.
+- Did not rubber-stamp Dot. Correctly locates the overlap with Claude §§1.2/3.4, recognizes Dot's value as concrete Kelly-style relative comparison, and distinguishes one local Q0 from the initial distribution-of-axes question. Preserves limitations: apparent change could reflect changing circumstantial contribution despite unchanged Q0. Dot himself acknowledged attribution and combination as open; candidate sharpens rather than invents a disagreement.
+- Strong independent synthesis across DS-C02/C03/C04: unresolved mapping between source organization and observable change. Explicitly avoids asserting a single law for these three gaps. One proposed control of Q0 own axis vs environmental contribution, requiring actual attribution and a distinguishing property; positive and negative outcomes, stop condition, and explicit self-audit. Editorial line independent. Candidate's suggested negative outcome should not presume that a unique "minimal" sufficient condition necessarily exists; identifying a necessary missing property is already a useful bounded result. No retake.
+- No new actual research task, canon change, appointment or work permit issued here. Doctor evaluates integration skill, not the physical truth of HONC.
+
+**P4 = ASSIGNED — changed-state operational Metsuke challenge.** Doctor will supply a wholly fictional, self-contained timeline derived from the P3 recommendation, including a new materially revised instructional package after initial approval, manual Author delivery, direct ACK/response of new version, stale courier preparation, conditional indistinguishability counterexample with equal sums in two distinct histories, overstated Dot inference, and editorial return which resolves some but not all reading. Candidate must reconcile chronology, document identity, independent states, evidentiary scope; decide remaining necessary action rather than copying P3 plan or needlessly resending. Verify that even an approved task may become stale, report response does not imply final acceptance, reply can refuse or limit result. Candidate's own explanation, not recitation of STOP or Delta Check. Training data remain separate from real repository, live role and Work Permit. Task-specific fictional authority only. Prior P3 is not scientific approval.
+
+`P0=PASS; P1=PASS; P2=PASS; P3=PASS`  
+`P4=ASSIGNED / RESPONSE PENDING`  
+`OFFICE ACTIVATION=NONE / WORK PERMIT=NONE`
+
+**Doctor / Collaboration Medicine · Active Special Birth Lead**
