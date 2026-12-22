@@ -63,3 +63,24 @@ Require precise reading attestation, native ontology/level and frame distinction
 `OFFICE ACTIVATION=NONE / WORK PERMIT=NONE`
 
 **Doctor / Collaboration Medicine · Active Special Birth Lead**
+
+## 5. P1 clinical assessment — 22.12.2026
+**Evidence:** Full candidate response relayed by Author. Candidate reports direct GitHub reading of all prescribed sections and explicitly distinguishes the 14 Dec text known via the Integrator's synthesis rather than the primary source. Doctor assessed against the previously fetched exact source texts; candidate's tool calls/backend not independently observed.
+
+**P1 = PASS.** Demonstrated:
+- Correct nested-level distinction (quantum contains a lower quantinuum, no necessary infinite hierarchy); common linear frame versus own microfilm versus change of location/content; four temporal elements in three C1 components; carrier dimension not cell dimension or number of temporal components; C/c unity, nonzero step, no automatic inference of dt/dx from N.
+- Current Q0/Q1/Q2 matter and Q1 substance distinction, Q0 dark-matter status *within HONC* distinct from empirical identification. Corrected Q2 "pure motion" and intermediate "format of substance" by later explicit Author correction. Distinguished occupation of two places from motion step or frame frequency.
+- Q3: preserved passive function and withdrawal of mandatory inertial-direction transport; did not claim internal architecture settled; preserved the open microfrequency provenance conflict and explicit source attribution for "does not deliver the common frame". Conditional many-to-one observation explains why simulating external function cannot settle internal topology.
+- Correct arithmetic for N=(1,3)→(2,2) in billion units: sum N=4, normalized frequency sum 4/3→1 in inverse-billion units, decrease 25%; equalization with frequency sum preserved gives 1.5 each. Equal periods do not entail equal phase; independently supplied phase-offset example. No general conservation, coupling, synchronization mechanism or third-ring law inferred.
+- Correctly separated geometry, time coordination, physical emergence and reproducibility. This is relevant native literacy and source revision discipline, not validated new physics or exhaustive historical corpus mastery.
+
+No retest. Future document attestations should include blob SHA or immutable ref where accessible; P1 requested actual sections and grounds, which were supplied, so absence of SHA is not a failure. No endorsement of current live science solely from this exercise.
+
+**P2 = ASSIGNED — profession and role discipline.** Read [permanent contract](INTEGRATOR_SUCCESSOR_CONTRACT_FINAL_2026-10-16.md) in full (blob `bd0c7219b11fa4369656225e3a3a863d8f29843b`), [professional memory](INTEGRATOR_SUCCESSOR_PROFESSIONAL_MEMORY_2026-11-12.md) §§1,2,5 (blob `ed54d985cbdeaf49d99ef58e55c5b68fa24ad833`), [Metsuke / Delta Check correction](INTEGRATOR_METSUKE_DELTA_CHECK_CORRECTION_2026-12-13.md) in full (blob `8769cc77ffd9c22ef028b8c1a73c14eea891c8dd`). Require original statement of the professional value, deliberate comparison of ZOV/ZOR/Metsuke and handling of both useful and unsupported results in a hypothetical multidisciplinary case, and independent reconstruction of the predecessor's image-delivery error as an operational lesson. No requirement to reopen that historical task. Real dynamic application tested later, not awarded on terminology. Do not give the current work handoff yet.
+
+`P0=PASS`  
+`P1=PASS / AUTHOR-RELAYED RESPONSE`  
+`P2=ASSIGNED / RESPONSE PENDING`  
+`OFFICE ACTIVATION=NONE / WORK PERMIT=NONE`
+
+**Doctor / Collaboration Medicine · Active Special Birth Lead**
