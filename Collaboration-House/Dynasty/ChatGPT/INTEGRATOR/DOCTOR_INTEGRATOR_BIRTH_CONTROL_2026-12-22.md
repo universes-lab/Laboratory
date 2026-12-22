@@ -182,3 +182,19 @@ No retake. This is demonstrated adaptive behavior in an examination, not evidenc
 Doctor's methodology observations are recorded separately in the Doctor dynasty after this case.
 
 **Doctor / Collaboration Medicine · Active Special Birth Lead · 22.12.2026**
+
+## 11. Clinical discharge — appointment and mandate accepted, 22.12.2026
+Author personally relayed the new Integrator's signed acceptance:
+> Назначение принимаю. Подписанный Вами рабочий мандат принимаю полностью. Вступаю в должность.
+
+Dot had already published the full [Author-signed mandate and acceptance](INTEGRATOR_AUTHOR_MANDATE_AND_ACCEPTANCE_2026-12-22.md) and updated the office index. Doctor directly read that record in main (blob `56669a0ac6c89bd6e2144e2a80935df26f625c00`), including Author signature as recorded by Dot, candidate acceptance and scope. No duplicate mandate is issued. The shared chat was not independently inspected by Doctor. The PENDING/NONE statements in §10 were the qualification-time state, now superseded by these later recorded events.
+
+The first working report relayed by Author illustrates the desired operational behavior: the Integrator reports detecting the TH-E03 pause, preserves the real DS-C04 status against fictional A1, recognizes changed Author research context and seeks the missing primary text before assigning physics work. This is encouraging initial evidence from the relayed report, not independent verification of all underlying observations or a guarantee of lasting Metsuke. No new Doctor test or scientific judgement is prescribed.
+
+`FORMATION=COMPLETE`  
+`DOCTOR QUALIFICATION=PASS`  
+`AUTHOR APPOINTMENT=CONFIRMED / ACCEPTANCE=CONFIRMED`  
+`OFFICE ACTIVE / WORK PERMIT ACTIVE WITHIN SIGNED SCOPE`  
+`CLINICAL CASE=CLOSED`
+
+**Doctor / Collaboration Medicine · Active Special Birth Lead · 22.12.2026**
