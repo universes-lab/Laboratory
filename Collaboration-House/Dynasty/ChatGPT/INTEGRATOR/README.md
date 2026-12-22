@@ -1,8 +1,14 @@
 # Chief Integrator / Methodologist — dynasty office index
 
-**Current professional office, not an automatic task queue.** Last index review: 2026-12-15.
+**Current professional office, not an automatic task queue.** Last index review: 2026-12-22.
 
-## Current birth / formation control — 11 December 2026
+## Emergency successor formation — 22 December 2026
+
+- [Doctor: emergency birth control](DOCTOR_INTEGRATOR_BIRTH_CONTROL_2026-12-22.md) — **FORMATION OPEN / P0 PREPARED** on direct Author instruction; no new candidate assessed or appointed. Operational Metsuke / Delta Check enters the new formation. Historical clinical PASS belongs to the previous candidate only.
+- [Dot: emergency current-work handoff, 22.12](INTEGRATOR_CURRENT_WORK_STATE_DOT_HANDOFF_2026-12-22.md) — newest verified handoff document in this directory; DS-C04 and TH-E03, with explicitly pending acceptance of Dot's last research report. Source-based checkpoint, not signed predecessor testament or authorization. Verify changes after its cutoff before restarting.
+- Previous 11 Dec clinical and 15 Dec scientific records below are dated evidence; neither is a current instruction to start new science.
+
+## Previous birth / formation control — 11 December 2026
 
 - [Doctor: Integrator birth and final clinical record](DOCTOR_INTEGRATOR_BIRTH_CONTROL_2026-12-11.md) — **P0–P5 all passed** (P1 and P3a with notes), **DOCTOR QUALIFICATION = PASS**. P5 observed 8/8 positions in one nonstandard PRSC pilot. **11 Dec: Author reports appointment of «наш новый Интегратор», and candidate's explicit acceptance «Назначение принимаю». Professional case clinically closed; scope of current scientific Work Permits still requires separate authorization.** Doctor's record §14 preserves provenance and limitations; previous pending status was a dated snapshot.
 - [Doctor → Dot: second-assistant source-audit order](DOCTOR_TO_DOT_INTEGRATOR_PRENATAL_ORDER_2026-12-11.md) — original order, retained unchanged. **Dot has since returned his report**; do not mistake the original `PREPARED` status for current intake state.
@@ -12,7 +18,7 @@
 - **Stage11 dual-version alert — resolved:** [initial digest in Temporal_Stage root](../../../../HONC_Theory/Temporal_Stage/STAGE11_DECISION_DIGEST.md) is **92 lines / §§1–6** (blob `54b44fe4`); [later complete digest in Dot subfolder](../../../../HONC_Theory/Temporal_Stage/Dot/STAGE11_DECISION_DIGEST.md) is **121 lines / §§1–7.2** (blob `1056dffe`, 10 Dec addendum). §1 remains the 08 Dec historical snapshot and §1.4 is **not** marked replaced. Read the correct path+version at P3; neither overwrite nor merge them silently.
 - A new Integrator does **not** inherit any predecessor Work Permit, scientific verdict, chat memory or office activation. Author appointment follows Doctor gate.
 
-## Current scientific integration checkpoint — 15 December 2026
+## Scientific integration checkpoint — 15 December 2026
 
 - [Q0–Q3 time review / CP-03](INTEGRATOR_Q0_Q3_TIME_REVIEW_2026-12-15.md) — integrates Author clarifications, Dot IN-D6 and Claude_A IN-C6. The two Mentor/Qwen replies are retained only as provisional summaries until their exact texts are archived. Records **Q0 = dark matter** as the Author's fixed HONC identification; Q3 as passive transparent vacuum with no inertia, direction, memory or own time; linear time as common to the continuum. **Working synthesis only: no canon/status change, no Work Permit.**
 - [Full Q0–Q3 linear-time synthesis](../../../../HONC_Theory/Temporal_Stage/INTEGRATOR_Q0_Q3_LINEAR_TIME_SYNTHESIS_2026-12-15.md) — detailed source separation, correction of previous Integrator wording, scope of old tests, unresolved questions and next research focus.
