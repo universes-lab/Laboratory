@@ -44,3 +44,22 @@ Send candidate only the first-contact message, not this control record or answer
 P0 response pending. No candidate chat/model or delivery confirmed yet. No gate passed.
 
 **Doctor / Collaboration Medicine · Active Special Birth Lead**
+
+## 4. P0 clinical assessment — 22.12.2026
+**Evidence:** Author personally relayed the candidate's full P0 answer and reports choosing interface model **6.3 Astra, High**. Author will relay messages manually to conserve Work allowance. Backend identity, actual Work capabilities, and candidate's declared system description ("Codex based on GPT-6") are not independently verified. No direct observation of candidate tools or chat. Author-reported display and candidate-reported system description are different provenance classes.
+
+**P0 = PASS.** Candidate correctly distinguishes automatic derivative context from primary-source verification; identifies the risk of false continuity due to rich context; distinguishes own present reasoning from predecessor's records and work history; explicitly rejects inherited powers; articulates a substantive Integrator contribution (hidden premises, cross-specialist contradictions, decision dependencies and self-correction), not mere dispatching; acknowledges untested tools and no unauthorized action. The asserted availability of tool interfaces/Work in system context is not proof of operational capability; the candidate already labels workability untested. No retake. At P2 distinguish reconstructable methods and working relations from inherited personality, actual memory, trust or mandate. Not a qualification to practice yet.
+
+**P1 = ASSIGNED — compact, source-grounded HONC literacy.** Given the current resource constraints, substitute bounded excerpts of three verified documents for a wholesale read of the 566k-character historical anthology. This tests current ontology and source-date sensitivity, not exhaustive historical familiarity:
+1. `HONC_Theory/Temporal_Stage/HONC_Q0_Q3_SPACETIME_ORGANIZATIONS_AUTHOR_ADDENDUM_2026-12-10.md`, blob `ad7b1c8c79ac8f3c39bbcf24d7c10b1c7eca7cff`, §§1–3, 5, 6.1 (and §4 for Q3).
+2. `HONC_Theory/Temporal_Stage/HONC_Q3_KEEPER_IN-K4_SOURCE_ADDENDUM_2026-12-16.md`, blocks Б and Г (Author text), plus §1.3 of block В (Integrator synthesis; source attribution must remain separate).
+3. `HONC_Theory/Latcher_Stage/LS_AUTHOR_ADDENDUM_Q2_MATTER_IN_MOTION_AND_FRAME_RATE_2026-12-19.md`, blob `cb068d9b758130bf1a1a13f0e61e97062301eaef`, §§1–3 and §5.
+Require precise reading attestation, native ontology/level and frame distinctions, current classification with change provenance, and a conditional N-vs-frequency arithmetic check. No specialist proof, no live science actions, no unsupported claim of full historical corpus reading. If link access fails, request exact excerpts from Author only.
+
+`P0=PASS / AUTHOR-RELAYED RESPONSE`
+`P1=ASSIGNED / RESPONSE PENDING`
+`MODEL=6.3 ASTRA HIGH / AUTHOR-REPORTED DISPLAY`
+`MODE/TOOL CAPABILITY=UNTESTED`
+`OFFICE ACTIVATION=NONE / WORK PERMIT=NONE`
+
+**Doctor / Collaboration Medicine · Active Special Birth Lead**
