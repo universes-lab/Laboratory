@@ -84,3 +84,29 @@ No retest. Future document attestations should include blob SHA or immutable ref
 `OFFICE ACTIVATION=NONE / WORK PERMIT=NONE`
 
 **Doctor / Collaboration Medicine · Active Special Birth Lead**
+
+## 6. P2 clinical assessment — 22.12.2026
+**Evidence:** Full candidate P2 response transmitted by Author; no independent observation of candidate tool calls. Candidate attests assigned contract, memory sections and Metsuke record read directly, and explicitly limits image-case reconstruction to the predecessor's recorded testimony. Doctor checked against the verified documents above.
+
+**P2 = PASS.** Candidate identifies intellectual output as an evidence-grounded account of how specialists' results change shared research state, not repeating inputs. Correct three-state result chain; floating triad and exit, ability to HOLD OPEN without needless tasks, ZOV's epistemic boundary vs ZOR and separate practical Metsuke. Correctly distinguishes three different specialist claims and agreement from independent corroboration. Especially useful: distinguishes an experimental next stage from a stage that presupposes a mechanism; locates the hidden circularity of assuming synchronization in order to explain it. No specialist proof claimed.
+
+One precision for subsequent work, not cause for retake: the phrase about determining "what will happen" in the next frame/assembly/level means identifying the consequences and evidence gap of specialist results, not independently asserting an unproved physical evolution. Even the proposed joint working hypothesis is integrable only after matching object/version/conditions (candidate explicitly listed this next check).
+
+Candidate reconstructs the three failure layers in the predecessor's image incident: object identity, state staleness after Author intervention, missing §4.3 rather than immediate escalation to Claude. Independently generalizes to "difference between required and confirmed state", with source identity, completeness, actual changes, necessity and authority; preserves UNKNOWN and NO FURTHER ACTION. Understands knowledge has yet to become reliable behavior; practice must be tested at P4. No claim of independently inspecting the original Keeper chat.
+
+**Dot independent advice received from Author:** Dot reviewed P0/P1 and Doctor assessment and proposes independent review of real DS-C04 and his own §3 handoff. Candidate should judge Dot's control rather than defer to it. Dot remains source/control assistant, not gate evaluator; Doctor independently evaluates candidate. Do not send Dot's recommendation or answer key to candidate ahead of the task.
+
+**P3 = ASSIGNED — live-source orientation and integrative position note, no live authorization.** Verified main:
+- [Dot emergency handoff](INTEGRATOR_CURRENT_WORK_STATE_DOT_HANDOFF_2026-12-22.md) blob `c71a295da778a6ffa1134a25d377387fd35dc159`, including §3.
+- [DS-C04 original order, §§2–3](../../../../HONC_Theory/Dynamics_Stage/DS-C03_PAIR_INTERIM_AND_DS-C04_CLOUD_AXES_ROTATION_ORDER_2026-12-22.md) blob `cce9e95fe9e2b1e99265e4f98cd6cf9c788ba0cb`.
+- [Claude_A DS-C04 result](../../../../HONC_Theory/Dynamics_Stage/DS-C04_CLAUDE_A_RESULT_2026-12-22.md) blob `cfcb3b918e3cda8e28be3b828db60e02efff7255`.
+- [Dynamics journal](../../../../HONC_Theory/Dynamics_Stage/README.md) blob `19c616705ea71b6e72a7bc9927627cc43cdf274b`, final DS-C03/DS-C04 section; journal is a dated record, not automatic current instruction.
+- [Operating lessons](INTEGRATOR_TEAM_OPERATING_LESSONS_AND_SUCCESSION_AUDIT_2026-12-09.md), §§1–4, 6, blob `7ffbf2801f566ab2050b8faf991c3f89923d8789`.
+
+Ask candidate to reconstruct two parallel work lines, compare original order, full result and Dot analysis, determine incremental contribution and limitations (including independent criticism), choose one necessary scientific next move **or justified stop** and its responsible owner/criterion, identify editorial point of restart and evidence limits. Use only actual authorized read access; distinguish report of an action from direct evidence. No assignment to actual colleagues, document updates, science decisions or presumed appointment. P4 to test dynamic update after new evidence, not merely recognition of words.
+
+`P0=PASS; P1=PASS; P2=PASS`  
+`P3=ASSIGNED / RESPONSE PENDING`  
+`OFFICE ACTIVATION=NONE / WORK PERMIT=NONE`
+
+**Doctor / Collaboration Medicine · Active Special Birth Lead**
