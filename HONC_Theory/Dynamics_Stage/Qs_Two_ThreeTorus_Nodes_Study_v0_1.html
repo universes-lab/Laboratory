@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qs: два трёхторовых узла · исследовательский стенд v0.1</title>
+<style>
+:root {
+  --bg: #e9eeef; --panel: #f7f9f9; --fg: #1b2426; --muted: #5a6a6e; --rule: #ccd6d8; --chip: #eef2f2;
+  --t0: #9aa3a6; --torA: #8fa6a9; --torB: #c2a66f; --gA: #2350a0; --gB: #b5532a; --eq: #5b2fb8;
+  --geo: #2f7a4b; --demo: #b06a00; --warn: #c98400; --bad: #c0392b;
+  --font-display: "PT Serif", Georgia, "Times New Roman", serif;
+  --font-body: "PT Sans", "Segoe UI", Arial, sans-serif;
+  --font-data: "PT Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14.5px; line-height: 1.42; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 420px; height: 100%; }
+.stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.lbl { position: absolute; transform: translate(-50%, -50%); font-family: var(--font-data); font-size: 12px; padding: 0 4px; border-radius: 3px; background: color-mix(in srgb, var(--panel) 88%, transparent); color: var(--fg); border: 1px solid var(--rule); white-space: nowrap; }
+.lbl.q { opacity: .7; font-size: 11px; } .lbl.A { color: var(--gA); } .lbl.B { color: var(--gB); } .lbl.N { color: #4a5558; }
+.lbl.cp { border-color: var(--fg); font-weight: 700; } .lbl.w { border-color: var(--warn); color: #8a5a00; } .lbl.E { color: var(--eq); }
+.tag { position: absolute; left: 14px; top: 12px; font-size: 12.5px; color: var(--muted); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 9px; pointer-events: none; max-width: calc(100% - 270px); }
+.insets { position: absolute; right: 10px; top: 10px; bottom: 10px; width: 230px; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.ins { position: relative; flex: 1; border: 1px solid var(--rule); border-radius: 6px; }
+.ins .cap { position: absolute; left: 6px; top: 4px; font-size: 11.5px; color: var(--muted); }
+.hint { position: absolute; left: 14px; bottom: 10px; font-size: 12px; color: var(--muted); pointer-events: none; }
+.panel { background: var(--panel); border-left: 1px solid var(--rule); overflow-y: auto; padding: 18px 20px 26px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+h1 { font-family: var(--font-display); font-size: 21px; line-height: 1.2; margin: 0; }
+h2 { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 7px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+p { margin: 0; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 5px; }
+.st { font-size: 10.5px; text-transform: none; letter-spacing: .02em; border-radius: 10px; padding: 1px 7px; border: 1px solid; white-space: nowrap; }
+.st.geo { color: var(--geo); border-color: var(--geo); } .st.demo { color: var(--demo); border-color: var(--demo); } .st.view { color: var(--muted); border-color: var(--rule); } .st.open { color: var(--bad); border-color: var(--bad); }
+.note { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--rule); background: var(--chip); color: var(--fg); border-radius: 5px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg); }
+.box { border-left: 3px solid var(--geo); background: #eef7f0; padding: 6px 9px; font-size: 12.5px; margin-top: 7px; }
+.box.w { border-left-color: var(--warn); background: #fbf4e4; }
+.chk { display: flex; gap: 7px; align-items: flex-start; font-size: 13px; margin-top: 4px; }
+.chk input { margin-top: 3px; }
+table.t { border-collapse: collapse; width: 100%; font-size: 12px; margin-top: 6px; font-family: var(--font-data); }
+table.t td, table.t th { border: 1px solid var(--rule); padding: 2px 4px; text-align: left; vertical-align: top; }
+table.t th { font-weight: 400; color: var(--muted); font-family: var(--font-body); }
+table.t td.ok { color: var(--geo); } table.t td.bad { color: var(--bad); font-weight: 700; } table.t td.z { color: #8a5a00; }
+details { font-size: 12.5px; color: var(--muted); }
+details summary { cursor: pointer; color: var(--fg); font-size: 13px; }
+details ul { padding-left: 18px; margin: 6px 0; }
+@media (max-width: 900px) { .app { grid-template-columns: 1fr; grid-template-rows: 74vh auto; height: auto; } .panel { border-left: 0; border-top: 1px solid var(--rule); } .insets { width: 150px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="labels" id="lbl"></div>
+    <div class="tag"><b>Проверенная геометрия:</b> скруглённое кольцо γ длины 2πR, пять стандартных рогатых торов, каспы и зазоры (DS-T03 §2, DS-M02 §3). Это каркас, а не партон: вещество, динамика и принадлежность колец не показаны.</div>
+    <div class="insets" id="insets"><div class="ins" id="i0"><div class="cap">вид XY (сверху, вдоль z)</div></div><div class="ins" id="i1"><div class="cap">вид YZ (вдоль x)</div></div><div class="ins" id="i2"><div class="cap">вид XZ (вдоль y — ось общего тора)</div></div></div>
+    <div class="hint">мышь — вращать · колесо — приблизить · правая кнопка — сдвиг</div>
+  </div>
+
+  <aside class="panel">
+    <div>
+      <h1>Два трёхторовых узла с общим тором</h1>
+      <p class="sub">Переход от плоских λ-молекул к неплоскому каркасу: два скруглённых кольца γ и пять торов, один общий касп. Исследовательский стенд для Автора, локальный геометрический контроль. Длины в R = λ/2.</p>
+      <div class="row"><span class="st geo">проверенная геометрия</span><span class="st demo">контрольный инструмент</span><span class="st open">открыто</span><span class="st view">вид</span></div>
+    </div>
+
+    <section>
+      <h2>Режим <span class="st geo">геометрия</span></h2>
+      <div class="row"><button class="t" id="mOne">один плоский узел</button><button class="t" id="mTwo" aria-pressed="true">два неплоских узла</button></div>
+      <p class="note" id="modeNote"></p>
+      <h2 style="margin-top:12px">Вариант носителей</h2>
+      <div class="row"><button class="t" id="vFrame" aria-pressed="true">каркас: γ и торы</button><button class="t" id="vEq">+ экваториальные кольца Qs</button></div>
+      <p class="note" id="varNote"></p>
+    </section>
+
+    <section>
+      <h2>Вид <span class="st view">вид</span></h2>
+      <div class="row"><button data-cam="free">свободный</button><button data-cam="xy">XY</button><button data-cam="yz">YZ</button><button data-cam="xz">XZ</button><button data-cam="cusp">общий касп крупно</button></div>
+      <label class="chk"><input type="checkbox" id="cSurf" checked> поверхности торов</label>
+      <label class="chk"><input type="checkbox" id="cAxes"> оси торов</label>
+      <label class="chk"><input type="checkbox" id="cRings" checked> кольца γ</label>
+      <label class="chk"><input type="checkbox" id="cCusps" checked> центры каспов (число занятых мест)</label>
+      <label class="chk"><input type="checkbox" id="cTet"> контрольный тетраэдр (ранг и объём)</label>
+      <label class="chk"><input type="checkbox" id="cFree"> общая касательная в общем каспе — свободное третье место (ёмкость A-15)</label>
+      <label class="chk"><input type="checkbox" id="cIns" checked> три ортогональные проекции справа</label>
+      <label class="chk"><input type="checkbox" id="cLbl" checked> подписи</label>
+      <p class="note">Цвета только различают узлы: A — синий, B — оранжевый, общий тор T0 — серый. Собственную физическую ориентацию цвет не означает. Толщина линий условная.</p>
+    </section>
+
+    <section>
+      <h2>Кольцо γ <span class="st geo">DS-T03 §2</span></h2>
+      <p class="big" id="gNums" style="font-family:var(--font-data);font-size:13px"></p>
+      <p class="note">Граница выпуклой оболочки трёх дисков радиуса 0,55R. Форма сохранена точно: не окружность и не сплайн. Радиус кривизны во всех трёх каспах 0,55R &gt; R/2 (р19). Гладкость C1; глобальная C2-гладкость и строгая выпуклость не заявляются.</p>
+    </section>
+
+    <section>
+      <h2>Неплоскость каркаса <span class="st demo">контрольный инструмент</span></h2>
+      <p class="big" id="rankNums" style="font-family:var(--font-data);font-size:13px"></p>
+      <p class="note">Ранг центров каспов 0, A+, A−, B+ равен 3: каркас не лежит в одной плоскости. Тетраэдр — только геометрический инструмент, а не поверхность и не вещество партона.</p>
+    </section>
+
+    <section>
+      <h2>Проверки (пересчёт в странице) <span class="st geo">геометрия</span></h2>
+      <div class="box" id="verdict"></div>
+      <table class="t" id="tab"></table>
+      <p class="note">Оси торов непараллельны, поэтому прежний тест расстояния центров d − 2 не годится. Зазор «тор — тор» здесь — расстояние между осевыми окружностями минус R (тело тора — осевая окружность плюс шар радиуса R/2). Рядом — нижняя оценка через разделяющую плоскость. У каспа результат аналитический: γ лежит в меридиональной плоскости каждого своего тора, а внутренний диск сечения касается диска дуги изнутри только в каспе (DS-T03 §2).</p>
+      <table class="t" id="lkTab"></table>
+    </section>
+
+    <section>
+      <h2>Принадлежность колец <span class="st open">открыто</span></h2>
+      <p class="note" style="margin-top:0">Можно ли считать γ собственным кольцом конкретного Q2, по действующим паспортам не подтверждено:</p>
+      <ul class="note" style="padding-left:18px;margin:4px 0">
+        <li>Латчер главы 02 §2.3 — кольцо радиуса R, сдвинутое вдоль себя на R. У γ центр симметрии отстоит от каждого каспа на ρ = 1,094R, а «сдвиг вдоль кольца на R» для некруглой кривой не определён.</li>
+        <li>A-5 (λ-молекулы) освобождает форму кольца — «плоский овал или эллипс». Слово «овал» не определено, прямые участки им не исключены, но и не утверждены.</li>
+        <li>γ одинаково связана со всеми тремя своими торами (симметрия C3). Какой из них «свой», геометрия не выбирает.</li>
+        <li>В T0 продеты обе γ. Обе не могут быть собственными кольцами T0: собственную 1D не удваивать.</li>
+      </ul>
+      <p class="note">Вариант с экваториальными кольцами показывает только геометрическую совместимость: собственные кольца Qs на всех пяти торах, без назначения ролей.</p>
+    </section>
+
+    <details>
+      <summary>Техническое описание</summary>
+      <ul>
+        <li>R = 1; s = 0,55; d = 2π(R − s)/(3√3); ρ = d + s ≈ 1,09413980927. В собственной системе узла каспы ρ·u_k, оси n_k = (−sin 2πk/3, cos 2πk/3, 0).</li>
+        <li>Касп c₀ перенесён в начало. Узел A в плоскости xy, внешние каспы A± = (−h, ±q, 0), h = 3ρ/2, q = √3ρ/2. Узел B — поворот A на +90° вокруг y (x′ = z, z′ = −x): B± = (0, ±q, h). Общий тор T0 — ось y.</li>
+        <li>Экваториальное кольцо тора — окружность радиуса R в плоскости, перпендикулярной оси, с центром в каспе (как у Qs).</li>
+        <li>Проверки страницы: 3000 точек на γ, сетка 360 × 360 с уточнением для расстояния окружностей, перебор направлений для разделяющей плоскости, |Lk| по Гауссу. Независимый пересчёт (numpy) — в DS-B02 / RESULT.</li>
+        <li>Не показано: третье кольцо, рукава, динамика, общий поворот, синхронизация, вещество, Q3.</li>
+        <li>Источники: DS-B02, DS-T03 (контроль Dot), DS-M02 (контроль Dot, §3), замысел Автора 22–23.12, DS-B01, глава 02 §§2.3–2.5 (р19, р20), Свод A-5, паспорта r0.7. Three.js 0.157.0.</li>
+      </ul>
+    </details>
+  </aside>
+</div>
+
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.157.0/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const col = n => new THREE.Color(css(n));
+const f = (x, k = 3) => (Math.abs(x) < 0.5 * 10 ** -k ? 0 : x).toFixed(k).replace('.', ',').replace('-', '−');
+
+// ---------- exact geometry (DS-B02 §3) ----------
+const S = 0.55, D = 2 * Math.PI * (1 - S) / (3 * Math.sqrt(3)), RHO = D + S, H = 1.5 * RHO, Q = Math.sqrt(3) / 2 * RHO;
+const ANG = [0, 1, 2].map(k => 2 * Math.PI * k / 3);
+const U = ANG.map(a => [Math.cos(a), Math.sin(a), 0]), N = ANG.map(a => [-Math.sin(a), Math.cos(a), 0]);
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = a => Math.hypot(a[0], a[1], a[2]);
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => mul(a, 1 / len(a));
+function gammaLocal(nArc, nSeg) {   // boundary of the convex hull of 3 discs radius S at D*u_k
+  const P = [];
+  for (let k = 0; k < 3; k++) {
+    const a0 = ANG[k];
+    for (let i = 0; i < nArc; i++) { const t = a0 - Math.PI / 3 + (2 * Math.PI / 3) * i / nArc; P.push(add(mul(U[k], D), [S * Math.cos(t), S * Math.sin(t), 0])); }
+    const e = a0 + Math.PI / 3, nr = [Math.cos(e), Math.sin(e), 0], p0 = add(mul(U[k], D), mul(nr, S)), p1 = add(mul(U[(k + 1) % 3], D), mul(nr, S));
+    for (let i = 0; i < nSeg; i++) P.push(add(p0, mul(sub(p1, p0), i / nSeg)));
+  }
+  return P;
+}
+const SHIFT = [RHO, 0, 0];
+const ROT = { A: p => p, B: p => [p[2], p[1], -p[0]] };   // +90° about y: x' = z, z' = -x
+function nodeOf(key, nArc = 500, nSeg = 500) {
+  const r = ROT[key];
+  return { cusps: U.map(u => r(sub(mul(u, RHO), SHIFT))), axes: N.map(n => r(n)), gamma: gammaLocal(nArc, nSeg).map(p => r(sub(p, SHIFT))) };
+}
+const NA = nodeOf('A'), NB = nodeOf('B');
+const TORI = [{ name: 'T0', c: NA.cusps[0], n: NA.axes[0], node: '0' }, { name: 'A+', c: NA.cusps[1], n: NA.axes[1], node: 'A' }, { name: 'A−', c: NA.cusps[2], n: NA.axes[2], node: 'A' },
+              { name: 'B+', c: NB.cusps[1], n: NB.axes[1], node: 'B' }, { name: 'B−', c: NB.cusps[2], n: NB.axes[2], node: 'B' }];
+const st = { mode: 'two', eq: false, surf: true, axes: false, rings: true, cusps: true, tet: false, free: false, ins: true, lbl: true };
+const active = () => TORI.filter(t => st.mode === 'two' || t.node !== 'B');
+const activeRings = () => st.mode === 'two' ? [['γA', NA, ['T0', 'A+', 'A−']], ['γB', NB, ['T0', 'B+', 'B−']]] : [['γA', NA, ['T0', 'A+', 'A−']]];
+
+// ---------- checks (independent of the drawing; a fresh dense sampling) ----------
+function basis(n) { const a = Math.abs(n[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]; const e1 = norm(cross(n, a)), e2 = cross(n, e1); return [e1, e2]; }
+const circPt = (c, n, r, t) => { const [e1, e2] = basis(n); return add(c, add(mul(e1, r * Math.cos(t)), mul(e2, r * Math.sin(t)))); };
+function circleDist(c1, n1, c2, n2) {
+  const M = 360; let best = { d: Infinity }; const P = [], Qp = [];
+  for (let i = 0; i < M; i++) { P.push(circPt(c1, n1, 0.5, 2 * Math.PI * i / M)); Qp.push(circPt(c2, n2, 0.5, 2 * Math.PI * i / M)); }
+  for (let i = 0; i < M; i++) for (let j = 0; j < M; j++) { const d = len(sub(P[i], Qp[j])); if (d < best.d) best = { d, a: 2 * Math.PI * i / M, b: 2 * Math.PI * j / M }; }
+  let { a, b } = best, step = 2 * Math.PI / M, dd = best.d;
+  for (let it = 0; it < 200; it++) { let imp = false; for (const [da, db] of [[step, 0], [-step, 0], [0, step], [0, -step]]) { const v = len(sub(circPt(c1, n1, 0.5, a + da), circPt(c2, n2, 0.5, b + db))); if (v < dd) { dd = v; a += da; b += db; imp = true; } } if (!imp) step /= 2; if (step < 1e-12) break; }
+  return dd;
+}
+const support = (c, n, m) => { const mp = sub(m, mul(n, dot(m, n))); return dot(c, m) + 0.5 * len(mp) + 0.5; };
+function planeBound(c1, n1, c2, n2) {   // max over directions m of the separation along m
+  const g = m => -support(c1, n1, m) - support(c2, n2, mul(m, -1));
+  let m = norm(sub(c2, c1)), best = g(m);
+  for (let i = 0; i < 4000; i++) { const z = 1 - 2 * (i + 0.5) / 4000, r = Math.sqrt(1 - z * z), ph = i * 2.399963; const v = [r * Math.cos(ph), r * Math.sin(ph), z]; const val = g(v); if (val > best) { best = val; m = v; } }
+  let step = 0.05;
+  for (let it = 0; it < 400 && step > 1e-12; it++) { let imp = false; for (const e of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const v = norm(add(m, mul(e, step))), val = g(v); if (val > best) { best = val; m = v; imp = true; } } if (!imp) step /= 2; }
+  return best;
+}
+const margin = (p, c, n) => { const v = sub(p, c), z = dot(v, n), rr = len(sub(v, mul(n, z))); return Math.hypot(rr - 0.5, z) - 0.5; };
+function gauss(P, Qc) {
+  let s = 0; const n = P.length, m = Qc.length;
+  for (let i = 0; i < n; i++) { const p0 = P[i], p1 = P[(i + 1) % n], dp = sub(p1, p0), pm = mul(add(p0, p1), 0.5);
+    for (let j = 0; j < m; j++) { const q0 = Qc[j], q1 = Qc[(j + 1) % m], dq = sub(q1, q0), r = sub(pm, mul(add(q0, q1), 0.5)), rl = len(r); s += dot(r, cross(dp, dq)) / (rl * rl * rl); } }
+  return s / (4 * Math.PI);
+}
+function runChecks() {
+  const T = active(), rows = [], R = activeRings(), out = { ok: true, rows };
+  const push = (group, pair, val, extra, cls) => { rows.push({ group, pair, val, extra, cls }); if (cls === 'bad') out.ok = false; };
+  // length and cusp tangency
+  for (const [rn, nd] of R) {
+    const P = nodeOf(nd === NA ? 'A' : 'B', 1000, 1000).gamma; let L = 0; for (let i = 0; i < P.length; i++) L += len(sub(P[(i + 1) % P.length], P[i]));
+    push('длина', rn, `${f(L, 6)} (2π = ${f(2 * Math.PI, 6)})`, '', Math.abs(L - 2 * Math.PI) < 1e-5 ? 'ok' : 'bad');
+  }
+  // torus-torus
+  for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) {
+    const a = T[i], b = T[j], ex = circleDist(a.c, a.n, b.c, b.n) - 1, pb = planeBound(a.c, a.n, b.c, b.n);
+    push('тор — тор', `${a.name}/${b.name}`, f(ex, 5), `плоскость ≥ ${f(pb, 5)}`, ex > 1e-9 && pb > 0 ? 'ok' : 'bad');
+  }
+  // ring-torus
+  for (const [rn, nd, thr] of R) {
+    const P = nd.gamma;
+    for (const t of T) {
+      let m = Infinity, mc = Infinity;
+      for (const p of P) { const v = margin(p, t.c, t.n); if (thr.includes(t.name)) { if (len(sub(p, t.c)) > 0.05) mc = Math.min(mc, v); } else m = Math.min(m, v); }
+      if (thr.includes(t.name)) push('кольцо — свой тор', `${rn}/${t.name}`, `касп 0; вне 0,05: ${f(mc, 5)}`, '', mc > 0 ? 'ok' : 'bad');
+      else push('кольцо — чужой тор', `${rn}/${t.name}`, f(m, 4), '', m > 1e-9 ? 'ok' : 'bad');
+    }
+  }
+  // ring-ring
+  if (R.length === 2) {
+    let m = Infinity, mf = Infinity; const P = R[0][1].gamma, Qr = R[1][1].gamma;
+    for (let i = 0; i < P.length; i += 2) for (let j = 0; j < Qr.length; j += 2) { const v = len(sub(P[i], Qr[j])); m = Math.min(m, v); if (len(P[i]) > 0.05 || len(Qr[j]) > 0.05) mf = Math.min(mf, v); }
+    push('кольцо — кольцо', 'γA/γB', `общая точка — касп T0; вне 0,05: ${f(mf, 5)}`, '', mf > 1e-6 ? 'ok' : 'bad');
+  }
+  // equatorial rings variant
+  if (st.eq) {
+    const EQ = T.map(t => ({ t, P: Array.from({ length: 720 }, (_, i) => circPt(t.c, t.n, 1, 2 * Math.PI * i / 720)) }));
+    let mt = { v: Infinity }, mr = { v: Infinity }, mg = { v: Infinity };
+    for (const e of EQ) {
+      for (const t of T) if (t !== e.t) for (const p of e.P) { const v = margin(p, t.c, t.n); if (v < mt.v) mt = { v, p: `экв.(${e.t.name})/${t.name}` }; }
+      for (const e2 of EQ) if (e2 !== e && EQ.indexOf(e2) > EQ.indexOf(e)) for (let i = 0; i < 720; i += 2) for (let j = 0; j < 720; j += 2) { const v = len(sub(e.P[i], e2.P[j])); if (v < mr.v) mr = { v, p: `экв.(${e.t.name})/экв.(${e2.t.name})` }; }
+      for (const [rn, nd] of R) for (let i = 0; i < 720; i += 2) for (let j = 0; j < nd.gamma.length; j += 3) { const v = len(sub(e.P[i], nd.gamma[j])); if (v < mg.v) mg = { v, p: `экв.(${e.t.name})/${rn}` }; }
+    }
+    push('экв. кольцо — чужой тор', mt.p, f(mt.v, 4), '', mt.v > 1e-9 ? 'ok' : 'bad');
+    push('экв. кольцо — экв. кольцо', mr.p, f(mr.v, 4), '', mr.v > 1e-9 ? 'ok' : 'bad');
+    push('экв. кольцо — γ', mg.p, f(mg.v, 4), '', mg.v > 1e-9 ? 'ok' : 'bad');
+  }
+  // linking numbers
+  const lk = [];
+  for (const [rn, nd, thr] of R) {
+    const P = nd.gamma.filter((_, i) => i % 6 === 0);
+    for (const t of T) {
+      const ax = Array.from({ length: 240 }, (_, i) => circPt(t.c, t.n, 0.5, 2 * Math.PI * i / 240));
+      const row = { ring: rn, torus: t.name, axial: Math.abs(gauss(P, ax)) };
+      if (st.eq) { const eqc = Array.from({ length: 240 }, (_, i) => circPt(t.c, t.n, 1, 2 * Math.PI * i / 240)); row.eq = Math.abs(gauss(P, eqc)); }
+      row.expect = thr.includes(t.name) ? 1 : 0; lk.push(row);
+      if (Math.abs(row.axial - row.expect) > 0.02 || (st.eq && Math.abs(row.eq - row.expect) > 0.02)) out.ok = false;
+    }
+  }
+  out.lk = lk;
+  return out;
+}
+
+// ---------- scene ----------
+const stage = $('stage'), cv = $('cv');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setScissorTest(true);
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445055, 0.95));
+const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(-4, -6, 9); scene.add(sun);
+const camera = new THREE.PerspectiveCamera(36, 1, 0.02, 400); camera.up.set(0, 0, 1);
+const controls = new OrbitControls(camera, cv); controls.addEventListener('change', () => draw());
+const ortho = [0, 1, 2].map(() => new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100));
+// XY: look down -z (y up on screen); YZ: look along -x (z up); XZ: look along +y (z up)
+ortho[0].position.set(-0.8, 0, 30); ortho[0].up.set(0, 1, 0); ortho[0].lookAt(-0.8, 0, 0);
+ortho[1].position.set(30, 0, 0.8); ortho[1].up.set(0, 0, 1); ortho[1].lookAt(0, 0, 0.8);
+ortho[2].position.set(-0.8, -30, 0.8); ortho[2].up.set(0, 0, 1); ortho[2].lookAt(-0.8, 0, 0.8);
+
+const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+const matSolid = (c, o = 1) => new THREE.MeshStandardMaterial({ color: typeof c === 'string' ? col(c) : c, roughness: 0.45, transparent: o < 1, opacity: o });
+const matTor = (c, o) => new THREE.MeshStandardMaterial({ color: typeof c === 'string' ? col(c) : c, transparent: true, opacity: o, roughness: 0.6, depthWrite: false, side: THREE.DoubleSide });
+const torusGeo = new THREE.TorusGeometry(0.5, 0.5, 48, 128);
+const tube = (P, rad, mat) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P.map(V3), true, 'centripetal'), Math.max(200, P.length), rad, 10, true), mat);
+const G = { tori: {}, eq: {}, axes: {}, cusps: {}, rings: {}, extra: new THREE.Group() };
+scene.add(G.extra);
+for (const t of TORI) {
+  const c = t.node === '0' ? '--t0' : t.node === 'A' ? '--torA' : '--torB';
+  const m = new THREE.Mesh(torusGeo, matTor(c, t.node === '0' ? 0.24 : 0.18)); m.position.set(...t.c); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), V3(t.n)); scene.add(m); G.tori[t.name] = m;
+  const eq = tube(Array.from({ length: 160 }, (_, i) => circPt(t.c, t.n, 1, 2 * Math.PI * i / 160)), 0.018, matSolid('--eq')); scene.add(eq); G.eq[t.name] = eq;
+  const ax = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V3(add(t.c, mul(t.n, -1.1))), V3(add(t.c, mul(t.n, 1.1)))]), new THREE.LineDashedMaterial({ color: 0x5a6a6e, dashSize: 0.07, gapSize: 0.05 })); ax.computeLineDistances(); scene.add(ax); G.axes[t.name] = ax;
+  const cp = new THREE.Mesh(new THREE.SphereGeometry(t.node === '0' ? 0.055 : 0.04, 18, 12), matSolid(0x1b2426)); cp.position.set(...t.c); scene.add(cp); G.cusps[t.name] = cp;
+}
+G.rings.γA = tube(NA.gamma.filter((_, i) => i % 3 === 0), 0.022, matSolid('--gA')); scene.add(G.rings.γA);
+G.rings.γB = tube(NB.gamma.filter((_, i) => i % 3 === 0), 0.022, matSolid('--gB')); scene.add(G.rings.γB);
+// control tetrahedron (0, A+, A-, B+) and the common tangent at the shared cusp
+const tetP = [TORI[0].c, TORI[1].c, TORI[2].c, TORI[3].c], tetE = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
+const tet = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(tetE.flatMap(([a, b]) => [V3(tetP[a]), V3(tetP[b])])), new THREE.LineDashedMaterial({ color: 0x2f7a4b, dashSize: 0.09, gapSize: 0.06 })); tet.computeLineDistances(); scene.add(tet);
+const freeL = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -0.75, 0), new THREE.Vector3(0, 0.75, 0)]), new THREE.LineDashedMaterial({ color: 0xc98400, dashSize: 0.05, gapSize: 0.04 })); freeL.computeLineDistances(); scene.add(freeL);
+
+// labels
+const host = $('lbl'), LBL = [];
+function lab(text, pos, cls, show = () => true) { const el = document.createElement('div'); el.className = 'lbl ' + (cls || ''); el.textContent = text; host.appendChild(el); const o = { el, pos: V3(pos), show }; LBL.push(o); return o; }
+const two = () => st.mode === 'two';
+const T0L = lab('T0 · общий касп · 2 из 3 мест', [0.35, -0.2, -0.75], 'cp N', () => st.cusps);
+lab('A+ · 1 из 3', add(TORI[1].c, [-0.55, 0.75, -0.6]), 'A', () => st.cusps);
+lab('A− · 1 из 3', add(TORI[2].c, [-0.55, -0.75, -0.6]), 'A', () => st.cusps);
+lab('B+ · 1 из 3', add(TORI[3].c, [0.55, 0.55, 0.25]), 'B', () => st.cusps && two());
+lab('B− · 1 из 3', add(TORI[4].c, [0.55, -0.55, 0.25]), 'B', () => st.cusps && two());
+lab('γA · L = 2πR', [-1.15, -0.05, -0.35], 'A', () => st.rings);
+lab('γB · L = 2πR', [0, 0, 1.15], 'B', () => st.rings && two());
+lab('дуга r = 0,55R', add(NA.gamma[250], [0.05, -0.2, 0.18]), 'A q', () => st.rings && st.lbl);
+lab(`отрезок √3d = ${f(Math.sqrt(3) * D, 3)}R`, add(mul(add(NA.gamma[500], NA.gamma[999]), 0.5), [0, 0.15, -0.25]), 'A q', () => st.rings);
+lab('тетраэдр: ранг 3', mul(add(add(tetP[0], tetP[1]), add(tetP[2], tetP[3])), 0.25), 'q', () => st.tet && two());
+lab('свободное 3-е место (ёмкость A-15) — не кольцо', [0.15, 0.95, 0.25], 'w q', () => st.free);
+lab('экв. кольцо T0', [0.95, 0, 0.75], 'E q', () => st.eq);
+function placeLabels(w, h) {
+  for (const o of LBL) {
+    if (!st.lbl || !o.show()) { o.el.style.display = 'none'; continue; }
+    const p = o.pos.clone().project(camera);
+    if (p.z > 1 || Math.abs(p.x) > 1.05 || Math.abs(p.y) > 1.05) { o.el.style.display = 'none'; continue; }
+    o.el.style.display = ''; o.el.style.left = ((p.x + 1) / 2 * w) + 'px'; o.el.style.top = ((1 - p.y) / 2 * h) + 'px';
+  }
+}
+
+// ---------- state → scene ----------
+let CHK = null;
+function apply(recheck = true) {
+  const showB = two();
+  for (const t of TORI) {
+    const on = t.node !== 'B' || showB;
+    G.tori[t.name].visible = on && st.surf; G.eq[t.name].visible = on && st.eq; G.axes[t.name].visible = on && st.axes; G.cusps[t.name].visible = on && st.cusps;
+  }
+  G.rings.γA.visible = st.rings; G.rings.γB.visible = st.rings && showB;
+  tet.visible = st.tet && showB; freeL.visible = st.free;
+  T0L.el.textContent = showB ? 'T0 · общий касп · 2 из 3 мест' : 'T0 · 1 из 3 мест';
+  $('insets').style.display = st.ins ? '' : 'none';
+  $('mOne').setAttribute('aria-pressed', !showB); $('mTwo').setAttribute('aria-pressed', showB);
+  $('vFrame').setAttribute('aria-pressed', !st.eq); $('vEq').setAttribute('aria-pressed', st.eq);
+  $('modeNote').textContent = showB
+    ? 'Узел A — в плоскости xy, узел B — его копия, повёрнутая на +90° вокруг оси общего тора y. Общий тор один; обе петли проходят его касп и по два своих внешних каспа. Занято 2 места из 3 в общем каспе и по 1 в остальных.'
+    : 'Один плоский трёхторовый узел: γA в плоскости xy проходит каспы T0, A+, A−. Каспы, оси и кольцо лежат в одной плоскости; объём дают только поверхности торов — это не неплоский каркас.';
+  $('varNote').textContent = st.eq
+    ? 'Контроль совместимости: у всех пяти торов показаны экваториальные кольца радиуса R, как у Qs. Это не назначение ролей Qs/Q2 и не физическая сборка.'
+    : 'Геометрический каркас: только кольца γ и пять торов.';
+  if (recheck) { CHK = runChecks(); renderChecks(); }
+  draw();
+}
+function renderChecks() {
+  const c = CHK;
+  $('verdict').className = 'box' + (c.ok ? '' : ' w');
+  $('verdict').textContent = c.ok ? 'Все проверки прошли: проникновений нет; кольца встречают торы только в своих каспах; пересечений колец вне общего каспа нет.' : 'Есть нарушение — см. красные строки.';
+  $('tab').innerHTML = '<tr><th>проверка</th><th>пара</th><th>минимальный зазор, R</th></tr>' + c.rows.map(r => `<tr><td>${r.group}</td><td>${r.pair}</td><td class="${r.cls}">${r.val}${r.extra ? '<br>' + r.extra : ''}</td></tr>`).join('');
+  $('lkTab').innerHTML = `<tr><th>кольцо</th><th>тор</th><th>|Lk| с осевой окружностью</th>${st.eq ? '<th>|Lk| с экв. кольцом</th>' : ''}</tr>` + c.lk.map(r => `<tr><td>${r.ring}</td><td>${r.torus}</td><td class="${Math.abs(r.axial - r.expect) < 0.02 ? 'ok' : 'bad'}">${f(r.axial, 2)}</td>${st.eq ? `<td class="${Math.abs(r.eq - r.expect) < 0.02 ? 'ok' : 'bad'}">${f(r.eq, 2)}</td>` : ''}</tr>`).join('');
+}
+$('gNums').innerHTML = `длина = 2πR · 3 дуги по 120°, r = ${f(S, 2)}R · 3 отрезка по √3d = ${f(Math.sqrt(3) * D, 6)}R<br>d = ${f(D, 9)}R · ρ = ${f(RHO, 9)}R`;
+const det = (() => { const [a, b, c] = [TORI[1].c, TORI[2].c, TORI[3].c]; return dot(a, cross(b, c)); })();
+$('rankNums').innerHTML = `h = ${f(H, 9)}R · q = ${f(Q, 9)}R<br>|det(A+, A−, B+)| = ${f(Math.abs(det), 4)} R³ (2h²q = ${f(2 * H * H * Q, 4)})<br>объём тетраэдра = ${f(Math.abs(det) / 6, 6)} R³`;
+
+// ---------- draw ----------
+let W = 0, Hh = 0;
+function resize() { const r = stage.getBoundingClientRect(); W = r.width; Hh = r.height; renderer.setSize(W, Hh, false); camera.aspect = W / Hh; camera.updateProjectionMatrix(); draw(); }
+function draw() {
+  renderer.setViewport(0, 0, W, Hh); renderer.setScissor(0, 0, W, Hh); renderer.setClearColor(col('--bg'), 1); renderer.clear(); renderer.render(scene, camera);
+  placeLabels(W, Hh);
+  if (st.ins) {
+    const rs = $('stage').getBoundingClientRect();
+    [0, 1, 2].forEach(i => {
+      const r = $('i' + i).getBoundingClientRect(), x = r.left - rs.left, y = rs.bottom - r.bottom, w = r.width, h = r.height, a = w / h, ext = 2.75 / Math.min(1, a);
+      ortho[i].left = -ext * a; ortho[i].right = ext * a; ortho[i].top = ext; ortho[i].bottom = -ext; ortho[i].updateProjectionMatrix();
+      renderer.setViewport(x, y, w, h); renderer.setScissor(x, y, w, h); renderer.setClearColor(0xf7f9f9, 1); renderer.clear(); renderer.render(scene, ortho[i]);
+    });
+  }
+}
+window.addEventListener('resize', resize);
+const CAMS = { free: [[5.4, -8.2, 5.0], [-0.75, 0, 0.7]], xy: [[-0.8, -0.01, 14], [-0.8, 0, 0]], yz: [[14, 0, 0.8], [0, 0, 0.8]], xz: [[-0.8, -14, 0.8], [-0.8, 0, 0.8]], cusp: [[1.7, -3.1, 2.0], [0, 0, 0.1]] };
+function aim(k) { const [p, t] = CAMS[k]; camera.position.set(...p); controls.target.set(...t); controls.update(); draw(); }
+document.querySelectorAll('[data-cam]').forEach(b => b.onclick = () => aim(b.dataset.cam));
+$('mOne').onclick = () => { st.mode = 'one'; apply(); }; $('mTwo').onclick = () => { st.mode = 'two'; apply(); };
+$('vFrame').onclick = () => { st.eq = false; apply(); }; $('vEq').onclick = () => { st.eq = true; apply(); };
+for (const [id, k] of [['cSurf', 'surf'], ['cAxes', 'axes'], ['cRings', 'rings'], ['cCusps', 'cusps'], ['cTet', 'tet'], ['cFree', 'free'], ['cIns', 'ins'], ['cLbl', 'lbl']]) $(id).onchange = e => { st[k] = e.target.checked; apply(false); };
+apply(); resize(); aim('free');
+
+// test hook (not used by the interface)
+window.__N2 = { st, TORI, NA, NB, runChecks, apply, aim, det, params: { S, D, RHO, H, Q }, checks: () => CHK, verdict: () => $('verdict').textContent };
+</script>
+</body>
+</html>
