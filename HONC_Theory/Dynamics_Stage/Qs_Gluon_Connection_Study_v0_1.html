@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Два класса сопряжения целых латчеров · Qs и глюонный цикл · стенд v0.1</title>
+<style>
+:root {
+  --bg: #e9eeef; --panel: #f7f9f9; --fg: #1b2426; --muted: #5a6a6e; --rule: #ccd6d8; --chip: #eef2f2;
+  --qs: #7d6a9e; --geo: #2f7a4b; --demo: #b06a00; --warn: #c98400; --bad: #c0392b; --sel: #d0352b;
+  --font-display: "PT Serif", Georgia, "Times New Roman", serif;
+  --font-body: "PT Sans", "Segoe UI", Arial, sans-serif;
+  --font-data: "PT Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14.5px; line-height: 1.42; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 440px; height: 100%; }
+.stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.lbl { position: absolute; transform: translate(-50%, -50%); font-family: var(--font-data); font-size: 12px; padding: 0 4px; border-radius: 3px; background: color-mix(in srgb, var(--panel) 88%, transparent); color: var(--fg); border: 1px solid var(--rule); white-space: nowrap; }
+.lbl.s { border-color: var(--sel); color: var(--sel); font-weight: 700; } .lbl.p { color: #333; } .lbl.c { color: #355; font-size: 11px; } .lbl.q { color: var(--qs); font-weight: 700; }
+.tag { position: absolute; left: 14px; top: 12px; font-size: 12.5px; color: var(--muted); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 9px; pointer-events: none; max-width: calc(100% - 270px); }
+.insets { position: absolute; right: 10px; top: 10px; bottom: 10px; width: 230px; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+.ins { position: relative; flex: 1; border: 1px solid var(--rule); border-radius: 6px; }
+.ins .cap { position: absolute; left: 6px; top: 4px; font-size: 11.5px; color: var(--muted); }
+.hint { position: absolute; left: 14px; bottom: 10px; font-size: 12px; color: var(--muted); pointer-events: none; }
+.panel { background: var(--panel); border-left: 1px solid var(--rule); overflow-y: auto; padding: 18px 20px 26px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+h1 { font-family: var(--font-display); font-size: 21px; line-height: 1.2; margin: 0; }
+h2 { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 7px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+p { margin: 0; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 5px; }
+.st { font-size: 10.5px; text-transform: none; letter-spacing: .02em; border-radius: 10px; padding: 1px 7px; border: 1px solid; white-space: nowrap; }
+.st.geo { color: var(--geo); border-color: var(--geo); } .st.demo { color: var(--demo); border-color: var(--demo); } .st.view { color: var(--muted); border-color: var(--rule); } .st.open { color: var(--bad); border-color: var(--bad); }
+.note { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--rule); background: var(--chip); color: var(--fg); border-radius: 5px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg); }
+button:disabled { opacity: .45; cursor: default; }
+select { font: inherit; font-size: 13px; padding: 3px 4px; max-width: 100%; }
+input[type=range] { width: 100%; }
+.box { border-left: 3px solid var(--geo); background: #eef7f0; padding: 6px 9px; font-size: 12.5px; margin-top: 7px; }
+.box.w { border-left-color: var(--warn); background: #fbf4e4; }
+.box.b { border-left-color: var(--bad); background: #fbeceb; }
+.chk { display: flex; gap: 7px; align-items: flex-start; font-size: 13px; margin-top: 4px; }
+.chk input { margin-top: 3px; }
+table.t { border-collapse: collapse; width: 100%; font-size: 12px; margin-top: 6px; font-family: var(--font-data); }
+table.t td, table.t th { border: 1px solid var(--rule); padding: 2px 4px; text-align: left; vertical-align: top; }
+table.t th { font-weight: 400; color: var(--muted); font-family: var(--font-body); }
+table.t td.ok { color: var(--geo); } table.t td.bad { color: var(--bad); font-weight: 700; } table.t td.z { color: #8a5a00; }
+table.t tr.cur td { background: #fde9e7; }
+.inv { max-height: 260px; overflow-y: auto; border: 1px solid var(--rule); margin-top: 6px; }
+.inv table.t { margin-top: 0; } .inv tr { cursor: pointer; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 3px; }
+.big { font-family: var(--font-data); font-size: 13px; }
+details { font-size: 12.5px; color: var(--muted); }
+details summary { cursor: pointer; color: var(--fg); font-size: 13px; }
+details ul { padding-left: 18px; margin: 6px 0; }
+@media (max-width: 900px) { .app { grid-template-columns: 1fr; grid-template-rows: 74vh auto; height: auto; } .panel { border-left: 0; border-top: 1px solid var(--rule); } .insets { width: 150px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="labels" id="lbl"></div>
+    <div class="tag" id="tag"></div>
+    <div class="insets" id="insets"><div class="ins" id="i0"><div class="cap" id="c0">проекция 1</div></div><div class="ins" id="i1"><div class="cap" id="c1">проекция 2</div></div><div class="ins" id="i2"><div class="cap" id="c2">проекция 3</div></div></div>
+    <div class="hint">мышь — вращать · колесо — приблизить · правая кнопка — сдвиг · щелчок по строке «владельцев» — выделить латчер</div>
+  </div>
+  <aside class="panel">
+    <div>
+      <h1>Два класса сопряжения целых латчеров</h1>
+      <p class="sub">γ-защёлка (одно кольцо через три разных каспа) и зацепление колец Хопфа (без чужого каспа). Каждый Q2 — неразрывный тор со своим кольцом; голых колец нет. Затем попытка соединить короткую ветвь Qs с целым восьмизвенным глюонным циклом G. Режим осмотра, не процесс. Длины в R.</p>
+      <div class="row"><span class="st geo">проверенная геометрия</span><span class="st demo">кандидат / условно</span><span class="st open">открыто</span><span class="st view">вид</span></div>
+    </div>
+    <section>
+      <h2>Поза <span class="st view">вид</span></h2>
+      <div class="row" id="scBtns"></div>
+      <div class="box" id="scNote"></div>
+    </section>
+    <section>
+      <h2>Владельцы <span class="st geo">латчер = тор + своё кольцо</span></h2>
+      <table class="t" id="ownTab"></table>
+      <div class="row"><button id="selNone">снять выделение</button></div>
+    </section>
+    <section>
+      <h2>Контакты и условный счёт размерностей <span class="st demo">условно</span></h2>
+      <table class="t" id="conTab"></table>
+      <p class="note">Счёт — по оговорке Автора «в одной точке не более трёх измерений» и контролю DS-T04 §2. Он верен только если в общем геометрическом месте совпадают дочерние адреса и одновременно предъявляются независимые фракции; это не установлено. Отметка «условный конфликт» — не доказанная физическая ошибка. В каспе собственная 2D тора в каждом микрокадре не установлена, поэтому даны оба счёта: только 1D и с собственной 2D.</p>
+    </section>
+    <section>
+      <h2>Проверки (пересчёт в странице) <span class="st geo">геометрия</span></h2>
+      <div class="box" id="verdict"></div>
+      <table class="t" id="chkTab"></table>
+      <details style="margin-top:6px"><summary>все пары объектов</summary><div class="inv"><table class="t" id="pairTab"></table></div></details>
+    </section>
+    <section>
+      <h2>Показ <span class="st view">вид</span></h2>
+      <div class="row"><button data-cam="free">свободный</button><button data-cam="a">вид 1</button><button data-cam="b">вид 2</button><button data-cam="c">вид 3</button><button data-cam="near">к узлу связи</button></div>
+      <label class="chk">прозрачность торов <input type="range" id="op" min="0.05" max="0.9" step="0.05" value="0.32" style="width:140px"></label>
+      <label class="chk"><input type="checkbox" id="cSurf" checked> поверхности торов</label>
+      <label class="chk"><input type="checkbox" id="cRings" checked> кольца</label>
+      <label class="chk"><input type="checkbox" id="cCusp" checked> каспы (цвет = колец в каспе: 1 · 2 · 3)</label>
+      <label class="chk"><input type="checkbox" id="cCon" checked> точки касания регулярных поверхностей</label>
+      <label class="chk"><input type="checkbox" id="cAxes"> оси торов</label>
+      <label class="chk"><input type="checkbox" id="cDisk" checked> вспомогательный диск K1 (только поза B; не физическая поверхность)</label>
+      <label class="chk"><input type="checkbox" id="cCham" checked> камера G: ось и шар свободного радиуса (только позы с G)</label>
+      <label class="chk"><input type="checkbox" id="cIns" checked> три ортогональные проекции</label>
+      <label class="chk"><input type="checkbox" id="cLbl" checked> подписи</label>
+    </section>
+    <details>
+      <summary>Техническое описание и источники</summary>
+      <ul>
+        <li>Рогатые торы a = b = R/2, R = 1. Касп — центр тора; кольцо проходит касп по касательной к оси.</li>
+        <li>A: γ из DS-T03 (s = 0,55; три дуги и три отрезка; длина 2π; ρ = 1,094R), тот же узел, что ΓA30 в DS-B02-A1. Хозяин H и Σ — целые Q2 с окружностями R только через свой касп, плоскость кольца ⟂ плоскости γ.</li>
+        <li>B: DS-T04 §4, s = 1,5: K1: x² + y² = 1, z = 0; T1 касп (−1, 0, 0), ось y; K2: (x − 1,5)² + z² = 1, y = 0; T2 касп (2,5, 0, 0), ось z.</li>
+        <li>G: глюонная λ-молекула N = 8, β = 65° — представитель окна 63,49–66,54° (Свод §4.2, Stage A §8; `honc_ring_field.build(8, 65)`). Кольца — эллипсы ЛМ1 длины 2π (точный эллиптический интеграл; в источнике — приближение Рамануджана, расхождение полуосей ~4·10⁻¹³).</li>
+        <li>Ветвь Qs — ЛМ1-звено (Свод ЛМ1 [Д при A-5], паспорт H-Qs §7). Хорда к оси Qs наклонная, поэтому кольцо Qs не касается тора ветви.</li>
+        <li>Проверки страницы: 360 точек на кольцо, расстояния осевых окружностей (перебор + уточнение), оценка разделяющей плоскостью, |Lk| по Гауссу. Независимый пересчёт — numpy, 6000 точек на кольцо (JSON DS-B03).</li>
+        <li>Не показано: анимация проталкивания/пересечения, захват Q1, динамика, вращение, синхронизация, навесы, Q3, партон.</li>
+      </ul>
+    </details>
+  </aside>
+</div>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.157.0/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const DATA = {"G":{"beta":65.0},"B":{"s":1.5},"gam":{"psi":2.792526803190927,"sig":-1,"swap":true,"u":[-0.9920675603252705,-0.07617057010595213,-0.10000000000000009]},"hopf":{"x":[1.7031656849363457,-0.6529977111884602,1.982484293841335,2.1381162595390872,-1.3562530933668717,-1.0792542767809108,1.048554264904777],"ring":0}};
+const $ = id => document.getElementById(id);
+const f = (x, k = 3) => (Math.abs(x) < 0.5 * 10 ** -k ? 0 : x).toFixed(k).replace('.', ',').replace('-', '−');
+const fe = x => Math.abs(x) < 1e-3 && x !== 0 ? x.toExponential(1).replace('.', ',').replace('-', '−') : f(x, 4);
+// ---------- vector algebra ----------
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = a => Math.hypot(a[0], a[1], a[2]);
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => mul(a, 1 / len(a));
+
+// ---------- LM1 ellipse of length 2π ----------
+function ellE(m) {               // complete elliptic integral of the 2nd kind, parameter m = k², via AGM
+  let a = 1, b = Math.sqrt(1 - m), s = 0.5 * m, p = 0.5;
+  for (let i = 0; i < 60; i++) { const cn = (a - b) / 2, an = (a + b) / 2; b = Math.sqrt(a * b); a = an; p *= 2; s += p * cn * cn; if (Math.abs(cn) < 1e-17) break; }
+  return Math.PI / (2 * a) * (1 - s);
+}
+const perim = (p, q) => { const A = Math.max(p, q), B = Math.min(p, q); return 4 * A * ellE(1 - (B / A) ** 2); };
+function ringEllipse(c, cg) {
+  if (cg < 1e-12) { let lo = 1e-9, hi = 10; for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (perim(c, m) < 2 * Math.PI) lo = m; else hi = m; } return [c, (lo + hi) / 2, 0]; }
+  const tg = Math.sqrt(1 - cg * cg) / cg, qof = pp => tg * pp * Math.sqrt(Math.max(pp * pp / (c * c) - 1, 0));
+  let lo = c * (1 + 1e-13), hi = c * 60;
+  for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (perim(m, qof(m)) < 2 * Math.PI) lo = m; else hi = m; }
+  const p = (lo + hi) / 2, q = qof(p); return [p, q, c * q * q / (tg * p * p)];
+}
+function lm1Child(A, T, u) {
+  u = norm(u); const cgs = dot(T, u), cg = Math.abs(cgs);
+  if (cg > 0.985) return null;
+  const d = 2 * (0.5 * Math.sqrt(1 - cg * cg) + 0.5), c = d / 2;
+  const A2 = add(A, mul(u, d)), T2 = sub(T, mul(u, 2 * cgs));
+  const [p, q, y0] = ringEllipse(c, cg);
+  const M = add(A, mul(u, c)); const Tp = sub(T, mul(u, cgs));
+  let W = len(Tp) > 1e-9 ? norm(Tp) : norm(cross(u, Math.abs(u[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]));
+  for (const Ws of [W, mul(W, -1)]) {
+    const C = sub(M, mul(Ws, y0)), tA = Math.atan2(dot(sub(A, C), Ws) / q, dot(sub(A, C), u) / p);
+    const tang = norm(add(mul(u, -p * Math.sin(tA)), mul(Ws, q * Math.cos(tA))));
+    const back = add(C, add(mul(u, p * Math.cos(tA)), mul(Ws, q * Math.sin(tA))));
+    if (Math.abs(Math.abs(dot(tang, T)) - 1) < 1e-6 && len(sub(back, A)) < 1e-6) {
+      const kap = p * q / (p * p * Math.sin(tA) ** 2 + q * q * Math.cos(tA) ** 2) ** 1.5;
+      return { A2, T2, ring: { kind: 'ellipse', C, u, W: Ws, p, q }, rc: 1 / kap, d };
+    }
+  }
+  return null;
+}
+// ---------- γ (DS-T03) ----------
+const GS = 0.55, GD = 2 * Math.PI * (1 - GS) / (3 * Math.sqrt(3)), GRHO = GD + GS, GLEN = 3 * Math.sqrt(3) * GD + 2 * Math.PI * GS;
+function gammaLocal(nArc, nSeg) {
+  const P = [];
+  for (let k = 0; k < 3; k++) {
+    const ph = 2 * Math.PI * k / 3, ck = [GD * Math.cos(ph), GD * Math.sin(ph)];
+    for (let i = 0; i < nArc; i++) { const th = ph - Math.PI / 3 + (2 * Math.PI / 3) * i / nArc; P.push([ck[0] + GS * Math.cos(th), ck[1] + GS * Math.sin(th)]); }
+    const th2 = ph + Math.PI / 3, ph1 = 2 * Math.PI * (k + 1) / 3;
+    const P0 = [ck[0] + GS * Math.cos(th2), ck[1] + GS * Math.sin(th2)], P1 = [GD * Math.cos(ph1) + GS * Math.cos(th2), GD * Math.sin(ph1) + GS * Math.sin(th2)];
+    for (let i = 0; i < nSeg; i++) { const t = i / nSeg; P.push([P0[0] + (P1[0] - P0[0]) * t, P0[1] + (P1[1] - P0[1]) * t]); }
+  }
+  return P;
+}
+function gammaPlace(AH, TH, eh, sig) {
+  eh = norm(sub(eh, mul(TH, dot(eh, TH)))); const ey = mul(TH, sig), O = sub(AH, mul(eh, GRHO));
+  const V = [], X = [];
+  for (let k = 0; k < 3; k++) { const ph = 2 * Math.PI * k / 3; V.push(add(O, mul(add(mul(eh, Math.cos(ph)), mul(ey, Math.sin(ph))), GRHO))); X.push(add(mul(eh, -Math.sin(ph)), mul(ey, Math.cos(ph)))); }
+  return { ring: { kind: 'gamma', O, ex: eh, ey }, V, X };
+}
+function ringPts(r, n) {
+  if (r.kind === 'gamma') { const m = Math.round(n / 6); return gammaLocal(m, m).map(([x, y]) => add(r.O, add(mul(r.ex, x), mul(r.ey, y)))); }
+  const P = []; for (let i = 0; i < n; i++) { const t = 2 * Math.PI * i / n; P.push(add(r.C, add(mul(r.u, r.p * Math.cos(t)), mul(r.W, r.q * Math.sin(t))))); } return P;
+}
+
+// ---------- assembly ----------
+// ---------- distances ----------
+function basis(n) { const a = Math.abs(n[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]; const e1 = norm(cross(n, a)), e2 = cross(n, e1); return [e1, e2]; }
+const ptCirc = (p, c, n, r = 0.5) => { const v = sub(p, c), z = dot(v, n), rr = len(sub(v, mul(n, z))); return Math.hypot(rr - r, z); };
+const bodySD = (p, t) => ptCirc(p, t.A, t.T) - 0.5;
+function circleDist(c1, n1, c2, n2) {
+  const [e1, e2] = basis(n1), g = t => ptCirc(add(c1, add(mul(e1, 0.5 * Math.cos(t)), mul(e2, 0.5 * Math.sin(t)))), c2, n2);
+  const N = 360; let best = Infinity, bt = 0; const vals = [];
+  for (let i = 0; i < N; i++) { const t = 2 * Math.PI * i / N, v = g(t); vals.push([v, t]); if (v < best) { best = v; bt = t; } }
+  vals.sort((a, b) => a[0] - b[0]);
+  for (const [, t0] of vals.slice(0, 4)) { let lo = t0 - 2 * Math.PI / N, hi = t0 + 2 * Math.PI / N; for (let k = 0; k < 80; k++) { const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3; if (g(m1) < g(m2)) hi = m2; else lo = m1; } best = Math.min(best, g((lo + hi) / 2)); }
+  return best;
+}
+const support = (c, n, m) => { const mp = sub(m, mul(n, dot(m, n))); return dot(c, m) + 0.5 * len(mp) + 0.5; };
+function planeBound(c1, n1, c2, n2) {
+  const F = m => { m = norm(m); return -(support(c1, n1, m) + support(c2, n2, mul(m, -1))); };
+  let best = -Infinity, bm = norm(sub(c2, c1));
+  const tryM = m => { const v = F(m); if (v > best) { best = v; bm = norm(m); } };
+  tryM(sub(c2, c1)); for (let i = 0; i < 400; i++) { const z = 2 * ((i + 0.5) / 400) - 1, ph = i * 2.39996; tryM([Math.sqrt(1 - z * z) * Math.cos(ph), Math.sqrt(1 - z * z) * Math.sin(ph), z]); }
+  let st = 0.3; for (let k = 0; k < 600; k++) { const [e1, e2] = basis(bm); let imp = false; for (const dv of [e1, e2, mul(e1, -1), mul(e2, -1)]) { const m = add(bm, mul(dv, st)), v = F(m); if (v > best) { best = v; bm = norm(m); imp = true; } } if (!imp) st *= 0.6; if (st < 1e-12) break; }
+  return best;
+}
+function gauss(P, Q) {
+  let s = 0; const nP = P.length, nQ = Q.length;
+  for (let i = 0; i < nP; i++) { const a = P[i], b = P[(i + 1) % nP], dp = sub(b, a), pm = mul(add(a, b), 0.5);
+    for (let j = 0; j < nQ; j++) { const c = Q[j], d = Q[(j + 1) % nQ], dq = sub(d, c), r = sub(pm, mul(add(c, d), 0.5)), L = len(r); s += dot(r, cross(dp, dq)) / (L * L * L); } }
+  return s / (4 * Math.PI);
+}
+const axialPts = (t, n) => { const [e1, e2] = basis(t.T); const P = []; for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / n; P.push(add(t.A, add(mul(e1, 0.5 * Math.cos(a)), mul(e2, 0.5 * Math.sin(a))))); } return P; };
+
+// ---------- checks ----------
+
+function frameU(T, uin) { let e = sub(uin, mul(T, dot(uin, T))); if (len(e) < 1e-9) e = cross(T, Math.abs(T[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0]); e = norm(e); return [e, cross(T, e)]; }
+function rotvec(v) { const th = len(v); if (th < 1e-15) return [[1, 0, 0], [0, 1, 0], [0, 0, 1]]; const k = mul(v, 1 / th), c = Math.cos(th), s = Math.sin(th), C = 1 - c, [x, y, z] = k;
+  return [[c + x * x * C, x * y * C - z * s, x * z * C + y * s], [y * x * C + z * s, c + y * y * C, y * z * C - x * s], [z * x * C - y * s, z * y * C + x * s, c + z * z * C]]; }
+const mv = (M, v) => [dot(M[0], v), dot(M[1], v), dot(M[2], v)];
+// ---------- G (N = 8) ----------
+function buildG(betaDeg) {
+  const N = 8, dl = Math.PI / N, beta = betaDeg * Math.PI / 180, cg = Math.sin(beta) * Math.cos(dl);
+  const d = 2 * (0.5 * Math.sqrt(1 - cg * cg) + 0.5), c = d / 2, Rc = c / Math.sin(dl), [p, q, y0] = ringEllipse(c, cg);
+  const A = [], T = [], R = [];
+  for (let i = 0; i < N; i++) { const ph = 2 * dl * i, s = i % 2 === 0 ? 1 : -1; A.push([Rc * Math.cos(ph), 0, Rc * Math.sin(ph)]); T.push(add([0, Math.cos(beta), 0], mul([-Math.sin(ph), 0, Math.cos(ph)], s * Math.sin(beta)))); }
+  for (let i = 0; i < N; i++) { const ps = 2 * dl * i + dl, M = mul([Math.cos(ps), 0, Math.sin(ps)], Rc * Math.cos(dl)), u = [-Math.sin(ps), 0, Math.cos(ps)];
+    const w = norm(add(T[i], T[(i + 1) % N])), W = Math.sign(dot(T[i], u)) === Math.sign(cg) ? w : mul(w, -1); R.push({ kind: 'ellipse', C: sub(M, mul(W, y0)), u, W, p, q }); }
+  return { A, T, R, Rc, d, p, q };
+}
+// ---------- scenes ----------
+const SC = {};
+function mkScene() { return { tori: [], rings: [], touch: new Set(), G: false, extras: {} }; }
+function addT(S, n, A, T, grp, col) { S.tori.push({ n, A, T: norm(T), grp, col, i: S.tori.length }); return S.tori.length - 1; }
+function addR(S, n, owner, r, threads, rc, eq) { S.rings.push({ ...r, n, owner, threads, rc, eq: eq ?? null, i: S.rings.length }); return S.rings.length - 1; }
+const circ = (C, u, W) => ({ kind: 'ellipse', C, u: norm(u), W: norm(W), p: 1, q: 1 });
+function sceneA() {
+  const S = mkScene(), V = [], X = [];
+  for (let k = 0; k < 3; k++) { const ph = 2 * Math.PI * k / 3; V.push([GRHO * Math.cos(ph), GRHO * Math.sin(ph), 0]); X.push([-Math.sin(ph), Math.cos(ph), 0]); }
+  const iH = addT(S, 'H', V[0], X[0], 'A', '#2a5fb0'), iG = addT(S, 'Γ', V[1], X[1], 'A', '#c0392b'), iS = addT(S, 'Σ', V[2], X[2], 'A', '#2f8a5b');
+  addR(S, 'γ_Γ', 'Γ', { kind: 'gamma', O: [0, 0, 0], ex: [1, 0, 0], ey: [0, 1, 0] }, [iG, iH, iS], GS);
+  addR(S, 'K_H', 'H', circ(add(V[0], [0, 0, 1]), [0, 0, 1], X[0]), [iH], 1);
+  addR(S, 'K_Σ', 'Σ', circ(add(V[2], [0, 0, 1]), [0, 0, 1], X[2]), [iS], 1);
+  S.focus = [0, 0, 0]; S.ext = 2.4; S.cams = { free: [[3.3, -6.6, 5.0], [0.45, 0, 0.2]], a: [[0, 0, 7], [0, 0, 0]], b: [[7, 0, 0.3], [0, 0, 0.3]], c: [[0, -7, 0.3], [0, 0, 0.3]], near: [[2.4, -1.6, 1.6], [GRHO, 0, 0]] };
+  S.caps = ['вид сверху (плоскость γ)', 'вид вдоль x', 'вид вдоль y']; S.dirs = [[[0, 0, 40], [0, 1, 0]], [[40, 0, 0], [0, 0, 1]], [[0, -40, 0], [0, 0, 1]]];
+  return S;
+}
+function sceneB() {
+  const s = DATA.B.s, S = mkScene();
+  const i1 = addT(S, 'T1', [-1, 0, 0], [0, 1, 0], 'B', '#2a5fb0'), i2 = addT(S, 'T2', [s + 1, 0, 0], [0, 0, 1], 'B', '#c0612b');
+  addR(S, 'K1', 'T1', circ([0, 0, 0], [-1, 0, 0], [0, 1, 0]), [i1], 1);
+  addR(S, 'K2', 'T2', circ([s, 0, 0], [1, 0, 0], [0, 0, 1]), [i2], 1);
+  S.disk = true; S.focus = [s / 2, 0, 0]; S.ext = 2.6;
+  S.cams = { free: [[3.6, -7.4, 4.4], [1.25, 0, 0]], a: [[0.75, 0, 8], [0.75, 0, 0]], b: [[0.75, -8, 0], [0.75, 0, 0]], c: [[8, 0, 0], [0.75, 0, 0]], near: [[1.6, -2.2, 1.6], [0.5, 0, 0]] };
+  S.caps = ['вид сверху (плоскость K1)', 'вид вдоль y (плоскость K2)', 'вид вдоль x']; S.dirs = [[[0, 0, 40], [0, 1, 0]], [[0, -40, 0], [0, 0, 1]], [[40, 0, 0], [0, 0, 1]]];
+  return S;
+}
+function addG(S) {
+  const g = buildG(DATA.G.beta), ids = [];
+  const pal = ['#3d7f8a', '#5a8f6a', '#3d7f8a', '#5a8f6a', '#3d7f8a', '#5a8f6a', '#3d7f8a', '#5a8f6a'];
+  for (let i = 0; i < 8; i++) ids.push(addT(S, 'G' + (i + 1), g.A[i], g.T[i], 'G', pal[i]));
+  for (let i = 0; i < 8; i++) addR(S, 'K_G' + (i + 1), 'G' + (i + 1), g.R[i], [ids[i], ids[(i + 1) % 8]], 0);
+  for (let i = 0; i < 8; i++) { S.touch.add(i + ':' + ((i + 1) % 8)); S.touch.add(((i + 1) % 8) + ':' + i); }
+  S.rings.forEach(r => { if (r.rc === 0) r.rc = curvAt(r, S.tori[r.threads[0]].A); });
+  S.G = true; S.g = g; return g;
+}
+function curvAt(r, X) { const v = sub(X, r.C), t = Math.atan2(dot(v, r.W) / r.q, dot(v, r.u) / r.p); return (r.p ** 2 * Math.sin(t) ** 2 + r.q ** 2 * Math.cos(t) ** 2) ** 1.5 / (r.p * r.q); }
+function addBranch(S, QsA, QsT, u, HA, HT) {
+  const iq = addT(S, 'Qs', QsA, QsT, 'branch', '#7d6a9e'), ih = addT(S, 'H', HA, HT, 'branch', '#2a5fb0');
+  const [e, fq] = frameU(QsT, [1, 0.2, 0.1]);
+  addR(S, 'K_Qs', 'Qs', circ(QsA, e, fq), [], 1, iq);
+  const ch = lm1Child(QsA, QsT, u); addR(S, 'K_H', 'H', ch.ring, [ih, iq], ch.rc);
+  S.touch.add(iq + ':' + ih); S.touch.add(ih + ':' + iq); S.branchCheck = len(sub(ch.A2, HA)) + len(sub(ch.T2, HT)) * 0;
+  return [iq, ih];
+}
+function fitG(S, foc) { let c = [0, 0, 0]; for (const t of S.tori) c = add(c, t.A); c = mul(c, 1 / S.tori.length); let e = 0; for (const t of S.tori) e = Math.max(e, len(sub(t.A, c)) + 1.3);
+  S.focus = c; S.ext = e; const vd = norm([0.5, 0.62, 0.62]), pos = add(c, mul(vd, e * 3.5)), right = norm(cross(mul(vd, -1), [0, 1, 0])), tgt = add(c, mul(right, e * 0.3));
+  const rad = norm([foc[0], 0, foc[2]]), npos = add(foc, add(mul(rad, 4.2), [0, 1.6, 0])), nright = norm(cross(norm(sub(foc, npos)), [0, 1, 0]));
+  S.cams = { free: [add(pos, mul(right, e * 0.3)), tgt], a: [add(c, [0, e * 4, 0.001]), c], b: [add(c, [e * 4, 0, 0]), c], c: [add(c, [0, 0, e * 4]), c], near: [add(npos, mul(nright, 0.9)), add(foc, mul(nright, 0.9))] }; }
+function sceneG() { const S = mkScene(); addG(S); fitG(S, [2.02, 0, 0]); S.caps = ['вдоль оси G (y)', 'вдоль x', 'вдоль z']; S.dirs = [[[0, 40, 0], [0, 0, 1]], [[40, 0, 0], [0, 1, 0]], [[0, 0, 40], [0, 1, 0]]]; return S; }
+function sceneGgam() {
+  const S = sceneG(), b = DATA.gam, G1 = S.tori[0];
+  const [e1, e2] = frameU(G1.T, [0.3, 0.5, 0.7]); const eh = add(mul(e1, Math.cos(b.psi)), mul(e2, Math.sin(b.psi)));
+  const P = gammaPlace(G1.A, G1.T, eh, b.sig), iM = b.swap ? 2 : 1, iH = b.swap ? 1 : 2;
+  const ch = lm1Child(P.V[iH], P.X[iH], mul(b.u, -1));
+  const [iq, ih] = addBranch(S, ch.A2, ch.T2, b.u, P.V[iH], P.X[iH]);
+  const im = addT(S, 'M', P.V[iM], P.X[iM], 'bridge', '#c0392b');
+  addR(S, 'γ_M', 'M', P.ring, [im, 0, ih], GS);
+  S.node = G1.A; fitG(S, G1.A); { const r = P.ring; let n = cross(r.ex, r.ey); if (dot(n, r.O) < 0) n = mul(n, -1); const p0 = add(r.O, add(mul(n, 7.2), [0, 0.6, 0])), rt = norm(cross(norm(sub(r.O, p0)), [0, 1, 0])); S.cams.near = [add(p0, mul(rt, 1.1)), add(r.O, mul(rt, 1.1))]; } return S;
+}
+function sceneGhopf() {
+  const S = sceneG(), h = DATA.hopf, Rm = rotvec(h.x.slice(0, 3)), t = h.x.slice(3, 6), al = h.x[6];
+  const u0 = [Math.sin(al), 0, Math.cos(al)], ch = lm1Child([0, 0, 0], [0, 0, 1], u0);
+  const QsA = t, QsT = mv(Rm, [0, 0, 1]), HA = add(t, mv(Rm, ch.A2)), HT = mv(Rm, ch.T2), u = mv(Rm, u0);
+  addBranch(S, QsA, QsT, u, HA, HT);
+  S.node = S.g.R[h.ring].C; fitG(S, S.node); { const KH = S.rings.find(r => r.n === 'K_H'), m = mul(add(KH.C, S.g.R[h.ring].C), 0.5); let n = cross(KH.u, KH.W); if (dot(n, m) < 0) n = mul(n, -1); const p0 = add(m, mul(n, 7.8)), rt = norm(cross(norm(sub(m, p0)), [0, 1, 0])); S.cams.near = [add(p0, mul(rt, 1.2)), add(m, mul(rt, 1.2))]; } S.hopfPair = ['K_H', 'K_G' + (h.ring + 1)]; return S;
+}
+SC.A = { name: 'A · γ-защёлка', build: sceneA, note: '<b>A — три целых Q2.</b> Собственное кольцо γ латчера Γ (длина ровно 2πR) проходит три <b>разных</b> каспа: свой, хозяина H и Σ. Кольца H и Σ — их собственные окружности R, каждая только через свой касп. Тела торов разнесены на 0,02908R, регулярных касаний нет. <b>Три разных каспа одного кольца ≠ три кольца в одном каспе</b>: здесь в каждом каспе 1–2 кольца. Форма γ исследовательская (DS-T03, A-5 «овал» не определён), не утверждённая.', cls: 'w' };
+SC.B = { name: 'B · Хопф', build: sceneB, note: '<b>B — два целых Q2 по DS-T04 §4</b> (R = 1, s = 1,5). Каждое кольцо проходит только свой касп; общих мест между латчерами нет. Полупрозрачный диск K1 — вспомогательная поверхность, не физическая: K2 пересекает его один раз в (0,5; 0; 0), вторая точка плоскости (2,5; 0; 0) вне диска, |Lk| = 1. Отсутствие защёлки в чужом каспе не означает установленной физической устойчивости.', cls: '' };
+SC.G = { name: 'G отдельно', build: sceneG, note: '<b>G — глюонная λ-молекула</b>, 8 целых Qf (Свод §4.2, β = 65°): каждое кольцо продето через свой касп и касп соседа; соседние торы касаются по ЛМ1 (8 регулярных касаний); в каждом каспе 2 кольца, третье место свободно (Stage 10 §7). Шар — свободный радиус камеры в центре (1,021R), геометрическая мера объёма, не удержание.', cls: '' };
+SC.Gg = { name: 'G + ветвь Qs + γ-мост', build: sceneGgam, note: '', cls: 'w' };
+SC.Gh = { name: 'G + ветвь Qs + Хопф', build: sceneGhopf, note: '', cls: 'w' };
+const st = { sc: 'A', sel: -1, op: 0.32, surf: true, rings: true, cusp: true, con: true, axes: false, disk: true, cham: true, ins: true, lbl: true };
+const CACHE = {};
+const getS = () => { if (!CACHE[st.sc]) { const S = SC[st.sc].build(); S.chk = runChecks(S); CACHE[st.sc] = S; } return CACHE[st.sc]; };
+
+// ---------- checks ----------
+function contactPointTT(a, b) {
+  const [e1, e2] = basis(a.T); let best = Infinity, bp = null;
+  for (let i = 0; i < 720; i++) { const t = 2 * Math.PI * i / 720, p = add(a.A, add(mul(e1, 0.5 * Math.cos(t)), mul(e2, 0.5 * Math.sin(t)))), d = ptCirc(p, b.A, b.T); if (d < best) { best = d; bp = p; } }
+  // nearest point of b's axial circle to bp, contact point = midway
+  const v = sub(bp, b.A), z = dot(v, b.T), rr = sub(v, mul(b.T, z)), q = add(b.A, mul(norm(rr), 0.5));
+  return add(bp, mul(sub(q, bp), 0.5));
+}
+function runChecks(S) {
+  const { tori: T, rings: R } = S, out = { pairs: [], contacts: [], own: [] }, NP = 360;
+  const P = R.map(r => ringPts(r, NP));
+  out.len = R.map(r => r.kind === 'gamma' ? GLEN : perim(r.p, r.q)); out.ldev = Math.max(...out.len.map(L => Math.abs(L - 2 * Math.PI)));
+  out.rcmin = Math.min(...R.filter(r => r.eq === null).map(r => r.rc));
+  // tori
+  out.ttMin = { g: Infinity }; out.ttTouchMax = 0; out.ttTouchN = 0;
+  for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) {
+    const a = T[i], b = T[j], dc = len(sub(a.A, b.A)); const g = dc < 3.2 ? circleDist(a.A, a.T, b.A, b.T) - 1 : dc - 2;
+    const allowed = S.touch.has(i + ':' + j);
+    out.pairs.push(['тор—тор', a.n, b.n, g, allowed ? 'касание по ЛМ1' : '']);
+    if (allowed) { out.ttTouchN++; out.ttTouchMax = Math.max(out.ttTouchMax, Math.abs(g)); }
+    else if (g < out.ttMin.g) out.ttMin = { g, a: a.n, b: b.n, pb: dc < 3.2 ? planeBound(a.A, a.T, b.A, b.T) : g };
+    if (Math.abs(g) < 1e-6) out.contacts.push({ kind: 'T–T, регулярные поверхности', obj: `${a.n} · ${b.n}`, cnt: '2D + 2D = 4', conf: true, pt: contactPointTT(a, b) });
+  }
+  // ring vs tori
+  out.rtMin = { g: Infinity }; out.rOwnMin = { g: Infinity }; out.rNeg = 0;
+  R.forEach((r, k) => T.forEach((t, j) => {
+    if (r.eq === j) { out.pairs.push(['кольцо—тор', r.n, t.n, 0, 'на собственном экваторе (паспорт H-Qs)']); return; }
+    let g = Infinity, gp = null;
+    if (r.threads.includes(j)) { for (const p of P[k]) if (len(sub(p, t.A)) > 0.05) { const v = bodySD(p, t); if (v < g) g = v; } out.pairs.push(['кольцо—тор', r.n, t.n, g, 'продет (вне 0,05R)']); if (g < out.rOwnMin.g) out.rOwnMin = { g, r: r.n, t: t.n }; if (g < 0) out.rNeg++; }
+    else { for (const p of P[k]) { const v = bodySD(p, t); if (v < g) { g = v; gp = p; } } out.pairs.push(['кольцо—тор', r.n, t.n, g, '']); if (g < out.rtMin.g) out.rtMin = { g, r: r.n, t: t.n }; if (g < -1e-9) out.rNeg++;
+      if (Math.abs(g) < 1e-3) { const ow = T.find(x => x.n === r.owner); out.contacts.push({ kind: 'кольцо — чужой тор', obj: `${r.n} · ${t.n}`, cnt: r.eq !== null ? '2D (тор-владелец) + 1D + 2D = 5' : '1D + 2D = 3', conf: r.eq !== null, pt: gp }); } }
+  }));
+  // ring-ring
+  out.rrMin = { g: Infinity }; out.rrShMin = { g: Infinity }; out.links = [];
+  for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) {
+    const a = R[i], b = R[j], sh = a.threads.filter(k => b.threads.includes(k)); let Pa = P[i], Pb = P[j];
+    for (const k of sh) { Pa = Pa.filter(p => len(sub(p, T[k].A)) > 0.05); Pb = Pb.filter(p => len(sub(p, T[k].A)) > 0.05); }
+    let g = Infinity; for (const p of Pa) for (const q of Pb) { const d = len(sub(p, q)); if (d < g) g = d; }
+    let lk = null; if (!sh.length && g < 3) { lk = gauss(ringPts(a, 240), ringPts(b, 240)); if (Math.abs(lk) > 0.5) out.links.push({ a: a.n, b: b.n, lk, g, viaCusp: (a.eq !== null && b.threads.includes(a.eq)) || (b.eq !== null && a.threads.includes(b.eq)) }); }
+    out.pairs.push(['кольцо—кольцо', a.n, b.n, g, sh.length ? 'общий касп ' + sh.map(k => T[k].n).join(',') + ' (вне 0,05R)' : (lk !== null ? '|Lk| = ' + f(Math.abs(lk), 3) : '')]);
+    if (sh.length) { if (g < out.rrShMin.g) out.rrShMin = { g, a: a.n, b: b.n }; } else if (g < out.rrMin.g) out.rrMin = { g, a: a.n, b: b.n };
+  }
+  // cusps
+  out.cusp = T.map((t, j) => R.filter(r => r.threads.includes(j)).map(r => r.n));
+  out.cuspMax = Math.max(...out.cusp.map(c => c.length));
+  T.forEach((t, j) => { const c = out.cusp[j]; if (c.length) out.contacts.push({ kind: 'касп', obj: `${t.n}: ${c.join(', ')}`, cnt: `${c.length}×1D = ${c.length}; с собств. 2D: ${c.length + 2}`, conf: c.length + 2 > 3, cuspOnly: true, pt: t.A, n: c.length }); });
+  // own Lk
+  out.lkOwn = []; R.forEach(r => r.threads.forEach(j => out.lkOwn.push(Math.abs(gauss(ringPts(r, 240), axialPts(T[j], 96))))));
+  // graph (latcher-merged): vertices = tori, edges = foreign threadings
+  const par = T.map((_, i) => i), fd = a => { while (par[a] !== a) a = par[a] = par[par[a]]; return a; }; let E = 0;
+  R.forEach(r => { const o = T.findIndex(t => t.n === r.owner); r.threads.forEach(j => { if (j !== o) { E++; par[fd(j)] = fd(o); } }); });
+  const comps = new Set(T.map((_, i) => fd(i))).size; out.graph = { V: T.length, E, comps, b1: E - T.length + comps };
+  // chamber
+  if (S.G) {
+    const ys = []; for (let i = 0; i <= 44; i++) ys.push(-2.2 + 4.4 * i / 44);
+    let marg = Infinity, centre = Infinity;
+    for (const y of ys) { const x = [0, y, 0]; let dG = Infinity, dN = Infinity;
+      T.forEach(t => { const v = bodySD(x, t); if (t.grp === 'G') dG = Math.min(dG, v); else dN = Math.min(dN, v); });
+      R.forEach((r, k) => { let v = Infinity; for (const p of P[k]) v = Math.min(v, len(sub(p, x))); if (T[S.tori.findIndex(t => t.n === r.owner)].grp === 'G') dG = Math.min(dG, v); else dN = Math.min(dN, v); });
+      if (Math.abs(y) < 1e-9) centre = dG; marg = Math.min(marg, dN - dG); }
+    out.cham = { centre, marg: isFinite(marg) ? marg : null };
+    // all G latchers intact
+    out.gIntact = S.tori.filter(t => t.grp === 'G').length === 8 && S.rings.filter(r => r.n.startsWith('K_G')).length === 8 && out.cusp.slice(0, 8).every((c, i) => c.includes('K_G' + (i + 1)) && c.includes('K_G' + (i === 0 ? 8 : i)));
+  }
+  out.ok = out.rNeg === 0 && out.ttMin.g > 0 && out.ttTouchMax < 1e-9 && out.rOwnMin.g > 0 && out.rrMin.g > 0 && out.rrShMin.g > 0 && out.cuspMax <= 3 && out.ldev < 1e-9 && out.rcmin >= 0.5 && out.lkOwn.every(v => Math.abs(v - 1) < 0.02) && (!S.G || out.cham.marg === null || out.cham.marg > 0);
+  return out;
+}
+
+// ---------- scene graphics ----------
+const stage = $('stage'), cv = $('cv');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setScissorTest(true);
+const scene = new THREE.Scene(); scene.add(new THREE.AmbientLight(0xffffff, 0.75)); const sun = new THREE.DirectionalLight(0xffffff, 0.7); sun.position.set(-6, 9, 14); scene.add(sun);
+const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 600); camera.up.set(0, 0, 1);
+const controls = new OrbitControls(camera, cv); controls.addEventListener('change', () => draw());
+const ortho = [0, 1, 2].map(() => new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 400));
+const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+const torusGeo = new THREE.TorusGeometry(0.5, 0.5, 30, 72);
+let group = new THREE.Group(); scene.add(group); let MESH = {};
+function rebuild() {
+  scene.remove(group); group.traverse(o => { if (o.geometry && o.geometry !== torusGeo) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+  group = new THREE.Group(); scene.add(group); MESH = { tori: [], rings: [], axes: [], cusps: [], cons: [], disk: [], cham: [] };
+  const S = getS();
+  camera.up.set(...(S.G ? [0, 1, 0] : [0, 0, 1]));
+  for (const t of S.tori) {
+    const m = new THREE.Mesh(torusGeo, new THREE.MeshStandardMaterial({ color: t.col, transparent: true, opacity: st.op, roughness: 0.6, depthWrite: false, side: THREE.DoubleSide }));
+    m.position.set(...t.A); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), V3(t.T)); group.add(m); MESH.tori.push(m);
+    const ax = new THREE.Line(new THREE.BufferGeometry().setFromPoints([V3(add(t.A, mul(t.T, -0.9))), V3(add(t.A, mul(t.T, 0.9)))]), new THREE.LineBasicMaterial({ color: 0x333333 })); group.add(ax); MESH.axes.push(ax);
+  }
+  for (const r of S.rings) {
+    const P = ringPts(r, r.kind === 'gamma' ? 600 : 300).map(V3), col = r.eq !== null ? '#4a2f86' : S.tori.find(t => t.n === r.owner).col;
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P, true, 'centripetal'), P.length, 0.028, 8, true), new THREE.MeshStandardMaterial({ color: col, roughness: 0.4, transparent: true }));
+    group.add(m); MESH.rings.push(m);
+  }
+  const occCol = ['#888', '#2f8a5b', '#c98400', '#c0392b'];
+  for (const c of S.chk.contacts) {
+    if (c.cuspOnly) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), new THREE.MeshStandardMaterial({ color: occCol[Math.min(c.n, 3)] })); s.position.set(...c.pt); group.add(s); MESH.cusps.push(s); }
+    else if (c.pt) { const s = new THREE.Mesh(new THREE.OctahedronGeometry(0.09), new THREE.MeshStandardMaterial({ color: 0x111111 })); s.position.set(...c.pt); group.add(s); MESH.cons.push(s); }
+  }
+  if (S.disk) {
+    const d = new THREE.Mesh(new THREE.CircleGeometry(1, 96), new THREE.MeshBasicMaterial({ color: 0x2a5fb0, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false })); group.add(d); MESH.disk.push(d);
+    for (const [p, c] of [[[0.5, 0, 0], 0xc0392b], [[DATA.B.s + 1, 0, 0], 0x888888]]) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), new THREE.MeshStandardMaterial({ color: c })); s.position.set(...p); group.add(s); MESH.disk.push(s); }
+  }
+  if (S.G) {
+    const L = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -2.6, 0), new THREE.Vector3(0, 2.6, 0)]), new THREE.LineDashedMaterial({ color: 0x8a5a00, dashSize: 0.1, gapSize: 0.07 })); L.computeLineDistances(); group.add(L); MESH.cham.push(L);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(S.chk.cham.centre, 40, 24), new THREE.MeshBasicMaterial({ color: 0xd9a400, transparent: true, opacity: 0.16, depthWrite: false })); group.add(b); MESH.cham.push(b);
+  }
+  styleScene();
+}
+function styleScene() {
+  const S = getS(), sel = st.sel >= 0 ? S.tori[st.sel] : null;
+  S.tori.forEach((t, i) => { const m = MESH.tori[i]; m.visible = st.surf; m.material.opacity = sel ? (i === st.sel ? Math.min(0.85, st.op + 0.35) : st.op * 0.25) : st.op; m.material.emissive = new THREE.Color(sel && i === st.sel ? 0x401010 : 0); MESH.axes[i].visible = st.axes; });
+  S.rings.forEach((r, i) => { const m = MESH.rings[i]; m.visible = st.rings; m.material.opacity = sel ? (r.owner === sel.n ? 1 : r.threads.includes(sel.i) ? 0.75 : 0.12) : 1; });
+  MESH.cusps.forEach(m => m.visible = st.cusp); MESH.cons.forEach(m => m.visible = st.con); MESH.disk.forEach(m => m.visible = st.disk); MESH.cham.forEach(m => m.visible = st.cham);
+}
+// labels
+let LBL = [];
+function setLabels() { const host = $('lbl'); host.innerHTML = ''; LBL = []; const S = getS();
+  for (const t of S.tori) { const el = document.createElement('div'); el.className = 'lbl ' + (st.sel === t.i ? 's' : t.grp === 'G' ? 'c' : 'p'); el.textContent = t.n; host.appendChild(el); LBL.push({ el, pos: V3(add(t.A, mul(S.G ? [0, 1, 0] : [0, 0, 1], 1.0))) }); }
+  if (S.disk) for (const [txt, p] of [['(0,5; 0; 0) — внутри диска', [0.5, 0, -0.35]], ['(2,5; 0; 0) — вне диска', [DATA.B.s + 1, 0, -0.35]]]) { const el = document.createElement('div'); el.className = 'lbl c'; el.textContent = txt; host.appendChild(el); LBL.push({ el, pos: V3(p) }); }
+}
+function placeLabels(w, h) { for (const L of LBL) { const v = L.pos.clone().project(camera), px = (v.x + 1) / 2 * w; const ok = st.lbl && v.z < 1 && Math.abs(v.y) < 1.05 && px > 0 && px < w - (st.ins ? 250 : 0); L.el.style.display = ok ? '' : 'none'; if (ok) { L.el.style.left = px + 'px'; L.el.style.top = ((1 - v.y) / 2 * h) + 'px'; } } }
+
+// ---------- panel ----------
+function apply() {
+  const S = getS(), c = S.chk;
+  for (const b of $('scBtns').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.sc === st.sc);
+  $('scNote').innerHTML = SC[st.sc].note; $('scNote').className = 'box' + (SC[st.sc].cls ? ' ' + SC[st.sc].cls : '');
+  $('tag').innerHTML = '<b>' + SC[st.sc].name + '.</b> ' + ({ A: 'Одно кольцо — три разных каспа. Не три кольца в одном каспе.', B: 'Два кольца сцеплены (|Lk| = 1) без общих мест; диск — вспомогательный.', G: 'Целый глюонный цикл: 8 Qf, 8 колец, камера в центре.', Gg: 'Мост M: собственное γ через свой касп, касп ветви H и свободное место касп G1.', Gh: 'Кольцо ветви K_H сцеплено с кольцом G без общих мест.' })[st.sc];
+  // owners
+  let h = '<tr><th>латчер</th><th>собств. кольцо</th><th>длина</th><th>продето через</th><th>касп</th></tr>';
+  S.tori.forEach((t, j) => { const r = S.rings.find(x => x.owner === t.n), k = r.i;
+    const thr = r.eq !== null ? '— (на экваторе Qs)' : r.threads.map((x, m) => (S.tori[x].n === t.n ? 'свой ' : 'чужой ') + S.tori[x].n).join(', ');
+    h += `<tr data-i="${j}" class="${st.sel === j ? 'cur' : ''}" style="cursor:pointer"><td><span class="sw" style="background:${t.col}"></span>${t.n}</td><td>${r.n} · ${r.kind === 'gamma' ? 'γ' : Math.abs(r.p - r.q) < 1e-9 ? 'окр. R' : 'эллипс'}</td><td>${f(c.len[k], 6)}</td><td>${thr}</td><td>${c.cusp[j].length}/3</td></tr>`; });
+  $('ownTab').innerHTML = h; for (const tr of $('ownTab').querySelectorAll('tr[data-i]')) tr.onclick = () => { st.sel = +tr.dataset.i; apply(); styleScene(); setLabels(); draw(); };
+  // contacts
+  $('conTab').innerHTML = '<tr><th>вид</th><th>объекты</th><th>счёт (условно)</th></tr>' + c.contacts.map(x => `<tr><td>${x.kind}</td><td>${x.obj}</td><td class="${x.conf ? 'z' : 'ok'}">${x.cnt}${x.conf && !x.cuspOnly ? ' — условный конфликт' : x.conf ? ' (условно)' : ''}</td></tr>`).join('') + (c.links.length ? c.links.map(l => `<tr><td>${l.viaCusp ? 'кольцо через касп = центр экваториального кольца' : 'сцепление колец без каспа'}</td><td>${l.a} · ${l.b}</td><td class="ok">общих точек нет (мин. ${f(l.g, 4)}R), |Lk| = ${f(Math.abs(l.lk), 3)}${l.viaCusp ? ' — следствие продевания, не отдельная связь' : ''}</td></tr>`).join('') : '');
+  const rows = [
+    ['все кольца: длина 2πR, max отклонение', fe(c.ldev), c.ldev < 1e-9],
+    ['мин. радиус кривизны в каспах (≥ R/2)', f(c.rcmin), c.rcmin >= 0.5],
+    ['тор—тор: касания по ЛМ1, пар / max |зазор|', `${c.ttTouchN} / ${fe(c.ttTouchMax)}`, c.ttTouchMax < 1e-9],
+    ['тор—тор прочие, мин. (оценка плоскостью)', isFinite(c.ttMin.g) ? `${f(c.ttMin.g, 5)} (${f(c.ttMin.pb, 5)}) ${c.ttMin.a}/${c.ttMin.b}` : '—', c.ttMin.g > 0],
+    ['кольцо—продетые торы: только касп; мин. вне 0,05R', `${f(c.rOwnMin.g, 5)} ${c.rOwnMin.r}/${c.rOwnMin.t}`, c.rOwnMin.g > 0],
+    ['кольцо—чужие торы, мин.', isFinite(c.rtMin.g) ? `${f(c.rtMin.g, 4)} ${c.rtMin.r}/${c.rtMin.t}` : '—', c.rNeg === 0],
+    ['кольцо—кольцо без общего каспа, мин.', isFinite(c.rrMin.g) ? `${f(c.rrMin.g, 4)} ${c.rrMin.a}/${c.rrMin.b}` : '—', c.rrMin.g > 0],
+    ['кольцо—кольцо в общем каспе, мин. вне 0,05R', isFinite(c.rrShMin.g) ? `${f(c.rrShMin.g, 5)} ${c.rrShMin.a}/${c.rrShMin.b}` : 'нет общих каспов', c.rrShMin.g > 0],
+    ['колец в каспе, max (≤ 3)', c.cuspMax, c.cuspMax <= 3],
+    ['|Lk| кольца с продетыми торами', `${f(Math.min(...c.lkOwn), 4)}…${f(Math.max(...c.lkOwn), 4)} (${c.lkOwn.length})`, c.lkOwn.every(v => Math.abs(v - 1) < 0.02)],
+    ['граф продеваний: латчеров / чужих продеваний / компонент / b₁', `${c.graph.V} / ${c.graph.E} / ${c.graph.comps} / ${c.graph.b1}`, true, 'z'],
+    ['сцеплений колец без каспа (|Lk| = 1)', c.links.filter(l => !l.viaCusp).length ? c.links.filter(l => !l.viaCusp).map(l => l.a + '·' + l.b).join(', ') : 'нет', true, 'z'],
+  ];
+  if (S.G) { rows.push(['G цел: 8 торов, 8 колец, каждое касповое продевание на месте', c.gIntact ? 'да' : 'нет', c.gIntact]); rows.push(['камера G: свободный радиус в центре', f(c.cham.centre, 4), true, 'z']); rows.push(['камера: добавленное дальше от оси G, чем сама G (мин. запас по |y| ≤ 2,2)', c.cham.marg === null ? 'добавленных объектов нет' : f(c.cham.marg, 4), c.cham.marg === null || c.cham.marg > 0]); }
+  $('chkTab').innerHTML = '<tr><th>проверка</th><th>значение</th></tr>' + rows.map(([a, b, ok, z]) => `<tr><td>${a}</td><td class="${z ? 'z' : ok ? 'ok' : 'bad'}">${b}</td></tr>`).join('');
+  $('verdict').className = 'box' + (c.ok ? '' : ' b'); $('verdict').innerHTML = c.ok ? '<b>Поза допустима геометрически:</b> проникновений нет, все кольца целые и принадлежат своим Q2, в каждом каспе ≤ 3 кольца.' : '<b>Нарушение — см. красные строки.</b>';
+  $('pairTab').innerHTML = '<tr><th>тип</th><th>объект</th><th>объект</th><th>мин. расстояние</th><th></th></tr>' + c.pairs.map(p => `<tr><td>${p[0]}</td><td>${p[1]}</td><td>${p[2]}</td><td class="${p[3] < -1e-9 ? 'bad' : Math.abs(p[3]) < 1e-6 ? 'z' : ''}">${fe(p[3])}</td><td>${p[4]}</td></tr>`).join('');
+  $('cDisk').disabled = !S.disk; $('cCham').disabled = !S.G;
+}
+// ---------- draw ----------
+let W = 0, Hh = 0;
+function resize() { const r = stage.getBoundingClientRect(); W = r.width; Hh = r.height; renderer.setSize(W, Hh, false); camera.aspect = W / Hh; camera.updateProjectionMatrix(); draw(); }
+function draw() {
+  const S = getS(); renderer.setViewport(0, 0, W, Hh); renderer.setScissor(0, 0, W, Hh); renderer.setClearColor(0xe9eeef, 1); renderer.clear(); renderer.render(scene, camera);
+  $('insets').style.display = st.ins ? '' : 'none';
+  if (st.ins) { const sr = stage.getBoundingClientRect();
+    for (let k = 0; k < 3; k++) { $('c' + k).textContent = S.caps[k]; const el = $('i' + k).getBoundingClientRect(), x = el.left - sr.left, y = sr.bottom - el.bottom, w = el.width, h = el.height, a = w / h, oc = ortho[k], e = S.ext / Math.min(1, a);
+      oc.left = -e * a; oc.right = e * a; oc.top = e; oc.bottom = -e; oc.position.set(...add(S.dirs[k][0], S.focus)); oc.up.set(...S.dirs[k][1]); oc.lookAt(...S.focus); oc.updateProjectionMatrix();
+      renderer.setViewport(x, y, w, h); renderer.setScissor(x, y, w, h); renderer.setClearColor(0xf4f7f7, 1); renderer.clear(); renderer.render(scene, oc); } }
+  placeLabels(W, Hh);
+}
+function aim(k) { const S = getS(), [p, t] = S.cams[k]; camera.up.set(...(S.G ? [0, 1, 0] : [0, 0, 1])); camera.position.set(...p); controls.target.set(...t); controls.update(); draw(); }
+function setScene(k) { st.sc = k; st.sel = -1; rebuild(); apply(); setLabels(); aim('free'); }
+// ---------- events ----------
+for (const k of Object.keys(SC)) { if (k === 'Gh' && !DATA.hopf) continue; if (k === 'Gg' && !DATA.gam) continue; const b = document.createElement('button'); b.textContent = SC[k].name; b.dataset.sc = k; b.onclick = () => setScene(k); $('scBtns').appendChild(b); }
+$('selNone').onclick = () => { st.sel = -1; apply(); styleScene(); setLabels(); draw(); };
+$('op').oninput = e => { st.op = +e.target.value; styleScene(); draw(); };
+for (const [id, key] of [['cSurf', 'surf'], ['cRings', 'rings'], ['cCusp', 'cusp'], ['cCon', 'con'], ['cAxes', 'axes'], ['cDisk', 'disk'], ['cCham', 'cham'], ['cIns', 'ins'], ['cLbl', 'lbl']]) $(id).onchange = e => { st[key] = e.target.checked; styleScene(); draw(); };
+for (const b of document.querySelectorAll('[data-cam]')) b.onclick = () => aim(b.dataset.cam);
+window.addEventListener('resize', resize);
+window.__DS3 = { st, DATA, SC, getS, CACHE, setScene, buildG, runChecks, aim };
+SC.Gg.note = '<b>γ-мост (кандидат).</b> Целый G (8 Qf, 8 колец, все продевания на месте), короткая ветвь Qs → H (одно звено ЛМ1, хорда наклонна, кольцо Qs ничего не касается) и один добавленный целый Q2 <b>M</b>. Его собственное γ длины 2πR проходит свой касп, касп H и свободное третье место каспа G1. Граф продеваний становится связным: одна компонента, b₁ = 1 (это собственный цикл G). Тела M, H и G1 разнесены на 0,02908R, как в узле DS-T03. Касп G1 теперь занят полностью (3 кольца), его свободное место для ТМ-1 исчезло (ревизия §5). Форма γ — исследовательская.';
+SC.Gh.note = '<b>Хопф (кандидат связи без каспа).</b> Целый G, ветвь Qs → H (одно звено ЛМ1). Собственное кольцо ветви K_H сцеплено с кольцом K_G1 (|Lk| = 1) без общих точек: ближе всего 0,1003R. Новых каспов не занято: в каждом каспе G по-прежнему 2 кольца. В графе продеваний остаются две компоненты (ветвь и G): связь кольцо—кольцо в лемму ГП не входит. Сцепление K_H с K_Qs — не новая связь: K_H проходит касп Qs, центр диска K_Qs. Устойчивость между кадрами не установлена.';
+
+setScene('A'); resize();
+</script>
+</body>
+</html>
