@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qs и две латчерные нити · исследовательский стенд v0.1</title>
+<style>
+:root {
+  --bg: #e9eeef; --panel: #f7f9f9; --fg: #1b2426; --muted: #5a6a6e; --rule: #ccd6d8; --chip: #eef2f2;
+  --qs: #9a8fb0; --qsring: #5b2fb8; --torA: #8fa6a9; --torB: #c2a66f; --ringA: #2350a0; --ringA2: #5f86c9; --ringB: #b5532a; --ringB2: #d4875c;
+  --geo: #2f7a4b; --demo: #b06a00; --warn: #c98400; --bad: #c0392b;
+  --font-display: "PT Serif", Georgia, "Times New Roman", serif;
+  --font-body: "PT Sans", "Segoe UI", Arial, sans-serif;
+  --font-data: "PT Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14.5px; line-height: 1.42; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 410px; height: 100%; }
+.stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.lbl { position: absolute; transform: translate(-50%, -50%); font-family: var(--font-data); font-size: 12px; padding: 0 4px; border-radius: 3px; background: color-mix(in srgb, var(--panel) 88%, transparent); color: var(--fg); border: 1px solid var(--rule); white-space: nowrap; }
+.lbl.q { opacity: .65; font-size: 11px; }
+.lbl.A { color: var(--ringA); } .lbl.B { color: var(--ringB); } .lbl.S { color: var(--qsring); font-weight: 700; }
+.lbl.cp { border-color: var(--fg); font-weight: 700; }
+.lbl.w { border-color: var(--warn); color: #8a5a00; }
+.tag { position: absolute; left: 14px; top: 12px; font-size: 12.5px; color: var(--muted); background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 9px; pointer-events: none; max-width: calc(100% - 330px); }
+.inset { position: absolute; right: 12px; bottom: 12px; border: 1px solid var(--rule); border-radius: 6px; background: transparent; pointer-events: none; }
+.inset .cap { position: absolute; left: 6px; top: 4px; font-size: 11.5px; color: var(--muted); }
+.hint { position: absolute; right: 14px; top: 12px; font-size: 12px; color: var(--muted); pointer-events: none; text-align: right; }
+.panel { background: var(--panel); border-left: 1px solid var(--rule); overflow-y: auto; padding: 18px 20px 26px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+h1 { font-family: var(--font-display); font-size: 21px; line-height: 1.2; margin: 0; }
+h2 { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 7px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+p { margin: 0; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 5px; }
+.st { font-size: 10.5px; text-transform: none; letter-spacing: .02em; border-radius: 10px; padding: 1px 7px; border: 1px solid; white-space: nowrap; }
+.st.geo { color: var(--geo); border-color: var(--geo); } .st.demo { color: var(--demo); border-color: var(--demo); } .st.view { color: var(--muted); border-color: var(--rule); }
+.note { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+button, select { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--rule); background: var(--chip); color: var(--fg); border-radius: 5px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+input[type=range] { width: 100%; }
+.big { font-family: var(--font-data); font-size: 14px; }
+.box { border-left: 3px solid var(--warn); background: #fbf4e4; padding: 6px 9px; font-size: 12.5px; margin-top: 7px; }
+.box.ok { border-left-color: var(--geo); background: #eef7f0; }
+.guard { font-family: var(--font-data); font-size: 12px; margin-top: 6px; color: var(--muted); }
+.guard b { color: var(--geo); font-weight: 400; } .guard b.z { color: #8a5a00; } .guard b.bad { color: var(--bad); }
+.chk { display: flex; gap: 7px; align-items: flex-start; font-size: 13px; margin-top: 4px; }
+.chk input { margin-top: 3px; }
+table.t { border-collapse: collapse; width: 100%; font-size: 12.5px; margin-top: 6px; }
+table.t td, table.t th { border: 1px solid var(--rule); padding: 2px 5px; text-align: left; }
+table.t th { font-weight: 400; color: var(--muted); }
+details { font-size: 12.5px; color: var(--muted); }
+details summary { cursor: pointer; color: var(--fg); font-size: 13px; }
+details ul { padding-left: 18px; margin: 6px 0; }
+@media (max-width: 860px) { .app { grid-template-columns: 1fr; grid-template-rows: 72vh auto; height: auto; } .panel { border-left: 0; border-top: 1px solid var(--rule); } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="labels" id="lbl"></div>
+    <div class="tag"><b>Проверенная геометрия:</b> Qs, торы и кольца ветвей, каспы, касания (паспорт H-Qs §7.1, ЛМ1). <b>Условные режимы:</b> общий поворот рисунка. Механизм партона и синхронизация не показаны.</div>
+    <div class="hint">мышь — вращать · колесо — приблизить<br>правая кнопка — сдвиг</div>
+    <div class="inset" id="inset"><div class="cap">вид вдоль оси Qs</div></div>
+  </div>
+
+  <aside class="panel">
+    <div>
+      <h1>Qs и две симметричные латчерные нити</h1>
+      <p class="sub">В центре Qs; через его касп независимо продеты две открытые цепочки обычных латчеров («фотонные» нити). Исследовательский стенд для Автора: только геометрия HONC. Длины в R = λ/2.</p>
+      <div class="row"><span class="st geo">проверенная геометрия</span><span class="st demo">условный режим</span><span class="st view">вид</span></div>
+    </div>
+
+    <section>
+      <h2>Длина каждой ветви <span class="st geo">геометрия</span></h2>
+      <div class="row" id="nBtns"></div>
+      <p class="note">Число звеньев «тор + кольцо» в каждой ветви. Первичная сцена — 3 звена, как в проверенной H2 паспорта.</p>
+    </section>
+
+    <section>
+      <h2>Поза <span class="st geo">геометрия</span></h2>
+      <div class="row"><button class="t" id="pStraight" aria-pressed="true">прямая H2</button><button class="t" id="pBend">симметричный изгиб</button></div>
+      <p class="note" id="poseNote"></p>
+      <div id="bendBox">
+        <input type="range" id="th" min="-90" max="90" step="1" value="0">
+        <div class="row"><button id="thMin"></button><button id="th0">0°</button><button id="thMax"></button><span class="big" id="thR"></span></div>
+        <p class="note">Изгиб в каждом каспе внутри ветви на один угол θ в одну сторону; вторая ветвь — поворот первой на 180° вокруг оси Qs. У Qs ветви остаются встречными (u₂ = −u₁). Семейство поз, не движение во времени. Диапазон ограничен проверенной границей непроникновения; дальше поза недопустима и не рисуется.</p>
+      </div>
+      <div class="box ok" id="verdict"></div>
+      <div class="guard" id="guard"></div>
+    </section>
+
+    <section>
+      <h2>Показ <span class="st view">вид</span></h2>
+      <div class="row"><button data-cam="axis">вдоль оси Qs</button><button data-cam="side">сбоку</button><button data-cam="cusp">касп Qs крупно</button><button data-cam="all">общий</button></div>
+      <label class="chk"><input type="checkbox" id="cSurf" checked> полупрозрачная поверхность тора Qs</label>
+      <label class="chk"><input type="checkbox" id="cBranchSurf" checked> поверхности торов ветвей</label>
+      <label class="chk"><input type="checkbox" id="cOwn" checked> собственное экваториальное кольцо Qs</label>
+      <label class="chk"><input type="checkbox" id="cInset" checked> врезка «вид вдоль оси Qs»</label>
+      <label class="chk"><input type="checkbox" id="cLbl" checked> подписи</label>
+      <div class="row"><span class="note" style="margin:0">выделить латчер:</span><select id="selL"></select></div>
+      <p class="note">Латчер — тор и его кольцо одного оттенка с общим номером. Толщина линий условная, не геометрический радиус.</p>
+    </section>
+
+    <section>
+      <h2>Общий поворот рисунка <span class="st demo">условный визуальный режим</span></h2>
+      <div class="row"><button class="t" id="bRot" aria-pressed="false">▶ поворот</button><button id="bStep">шаг 15°</button><button id="bRot0">сброс</button><span class="big" id="rotR"></span></div>
+      <p class="note">Жёсткий поворот всей сборки вокруг оси Qs — только визуальный режим. Закон удержания, общий темп, компенсация и инерция не выведены. Это не поворот камеры.</p>
+    </section>
+
+    <section>
+      <h2>Зацепления <span class="st geo">геометрия</span></h2>
+      <table class="t" id="lkTab"></table>
+      <p class="note">|Lk| по интегралу Гаусса на построенных контурах. Знаки не назначены: направления кадровых порядков здесь не заданы, и оси геометрии с ними не смешиваются.</p>
+    </section>
+
+    <section>
+      <h2>Чего на стенде нет</h2>
+      <p class="note" style="margin-top:0">Навесов, Z, W, глюонных колец, Q3-заполнения; подгонки размеров под частицы; знака XYZ/YXZ, момента, спина или нейтральности по одной симметрии; механизма синхронизации или удержания. Стенд можно расширить после исследования.</p>
+    </section>
+
+    <details>
+      <summary>Техническое описание</summary>
+      <ul>
+        <li>Qs (паспорт H-Qs §§1, 3): рогатый тор a = b = R/2 в начале координат, ось z; собственное кольцо радиуса R лежит на внешнем экваторе (z = 0) и через касп не проходит.</li>
+        <li>Ветвь (qs_branches.py, docking.py, правило ЛМ1): прямая цепочка; звено — тор, зеркальный предыдущему в биссекторной плоскости, и кольцо через центры двух соседних торов, касательное к их осям. При угле хорды к оси Qs α = 90° это окружность радиуса R в вертикальной плоскости; торы ветви соосны Qs, шаг 2R. Вторая ветвь: u₂ = −u₁.</li>
+        <li>Латчер звена k — тор k и кольцо, центр которого отстоит от центра тора на R в сторону предыдущего тора; кольцо проходит касп своего тора и касп предыдущего (у первого звена — касп Qs).</li>
+        <li>Изгиб: жёсткий поворот остатка ветви вокруг вертикали через касп звена (как в LS-T02 для цепочки Qν), один угол θ в каждом внутреннем каспе; вторая ветвь — образ первой при повороте на 180° вокруг оси Qs.</li>
+        <li>Критерии (без новых ограничений): торы не проникают друг в друга (касание допустимо); кольцо не входит в открытое тело тора; кольцо и тор, через касп которого оно продето, имеют только общую точку каспа; кольца не пересекаются вне общих каспов; два кольца в общем каспе имеют только эту точку. Точечное касание кольца с регулярной поверхностью чужого тора отмечено отдельно — это не проникновение.</li>
+        <li>Живой сторож страницы: 720 точек на кольцо; зазоры торов — точно, как d − 2. Независимый пересчёт (numpy, 1500–20000 точек на кольцо) — в записке DS-B01 / RESULT.</li>
+        <li>Источники: DS-B01, авторская постановка 22–23.12, паспорт H-Qs 22.10, qs_branches.py, docking.py, LS-P02, LS-D15, глава 02 §§2.3, 2.5, глава 03 §§3.3, 3.5, 3.10, паспорта r0.7, LS-T02. Three.js 0.157.0.</li>
+      </ul>
+    </details>
+  </aside>
+</div>
+
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.157.0/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// verified boundary of the C2-symmetric bend per arm length (independent numpy check, DS-B01 / RESULT)
+const THETA_MAX = {"2": 120, "3": 90, "4": 72, "5": 60, "6": 50.179227072};
+const N_MAX = 6;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const col = n => new THREE.Color(css(n));
+const $ = id => document.getElementById(id);
+const D2R = Math.PI / 180;
+
+const st = { n: 3, bend: false, th: 0, rot: false, rotA: 0, surf: true, bsurf: true, own: true, inset: true, lbl: true, sel: '' };
+
+// ---------- geometry (shared with the independent check) ----------
+function arm(n, thDeg, sign) {
+  const th = thDeg * D2R, tori = [], rings = []; let A = [0, 0, 0];
+  for (let k = 1; k <= n; k++) {
+    const ph = (k - 1) * th, e = [sign * Math.cos(ph), sign * Math.sin(ph), 0];
+    rings.push({ C: [A[0] + e[0], A[1] + e[1], 0], e, prev: A.slice(), own: [A[0] + 2 * e[0], A[1] + 2 * e[1], 0] });
+    A = [A[0] + 2 * e[0], A[1] + 2 * e[1], 0]; tori.push(A.slice());
+  }
+  return { tori, rings };
+}
+function pose(n, th) {
+  const a = arm(n, th, +1), b = arm(n, th, -1);
+  const tori = [{ name: 'Qs', c: [0, 0, 0] }].concat(a.tori.map((c, k) => ({ name: 'A' + (k + 1), c })), b.tori.map((c, k) => ({ name: 'B' + (k + 1), c })));
+  const rings = a.rings.map((r, k) => ({ name: 'A' + (k + 1), ...r })).concat(b.rings.map((r, k) => ({ name: 'B' + (k + 1), ...r })));
+  return { tori, rings };
+}
+const ringPt = (r, t) => [r.C[0] + r.e[0] * Math.cos(t), r.C[1] + r.e[1] * Math.cos(t), Math.sin(t)];
+const dist = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+const margin = (p, c) => { const rho = Math.hypot(p[0] - c[0], p[1] - c[1]); return Math.hypot(rho - 0.5, p[2] - c[2]) - 0.5; };
+const threaded = (rn, tn) => { const arm = rn[0], k = +rn.slice(1); if (tn === 'Qs') return k === 1; return tn[0] === arm && (+tn.slice(1) === k || +tn.slice(1) === k - 1); };
+
+function guard(n, th) {
+  const P = pose(n, th), N = 720, EPS = 0.05;
+  const T = P.tori, R = P.rings, pts = {};
+  R.forEach(r => { pts[r.name] = []; for (let i = 0; i < N; i++) pts[r.name].push(ringPt(r, 2 * Math.PI * i / N)); });
+  const own = []; for (let i = 0; i < N; i++) { const t = 2 * Math.PI * i / N; own.push([Math.cos(t), Math.sin(t), 0]); }
+  const out = { touch: [], ownTouch: [] };
+  let tt = { g: Infinity };
+  for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) { const g = dist(T[i].c, T[j].c) - 2; if (Math.abs(g) < 1e-9) out.touch.push(T[i].name + '–' + T[j].name); else if (g < tt.g) tt = { g, p: T[i].name + '–' + T[j].name }; }
+  out.tt = tt;
+  let rt = { g: Infinity }, thr = { g: Infinity };
+  for (const r of R) for (const t of T) {
+    const thd = threaded(r.name, t.name);
+    for (const p of pts[r.name]) { const m = margin(p, t.c); if (thd) { if (dist(p, t.c) > EPS && m < thr.g) thr = { g: m, p: `K${r.name}/T${t.name}` }; } else if (m < rt.g) rt = { g: m, p: `K${r.name}/T${t.name}` }; }
+  }
+  out.rt = rt; out.thr = thr;
+  let ot = { g: Infinity };
+  for (const t of T.slice(1)) { let m = Infinity; for (const p of own) m = Math.min(m, margin(p, t.c)); if (m < 1e-6) out.ownTouch.push(t.name); if (m < ot.g) ot = { g: m, p: 'T' + t.name }; }
+  out.ot = ot;
+  let rr = { g: Infinity }, rs = { g: Infinity }, ro = { g: Infinity };
+  for (let i = 0; i < R.length; i++) {
+    for (let a = 0; a < N; a += 3) for (let b = 0; b < N; b += 3) { const d = dist(pts[R[i].name][a], own[b]); if (d < ro.g) ro = { g: d, p: 'K' + R[i].name }; }
+    for (let j = i + 1; j < R.length; j++) {
+      const sh = T.find(t => threaded(R[i].name, t.name) && threaded(R[j].name, t.name));
+      for (let a = 0; a < N; a += 2) for (let b = 0; b < N; b += 2) {
+        const p = pts[R[i].name][a], q = pts[R[j].name][b], d = dist(p, q);
+        if (sh) { if ((dist(p, sh.c) > EPS || dist(q, sh.c) > EPS) && d < rs.g) rs = { g: d, p: `K${R[i].name}/K${R[j].name}` }; }
+        else if (d < rr.g) rr = { g: d, p: `K${R[i].name}/K${R[j].name}` };
+      }
+    }
+  }
+  out.rr = rr; out.rs = rs; out.ro = ro;
+  out.ok = tt.g > -1e-9 && rt.g > -1e-9 && thr.g > 0 && ot.g > -1e-9 && rr.g > 1e-4 && rs.g > 1e-4 && ro.g > 1e-4;
+  return out;
+}
+function gaussLk(P, Q) {
+  let s = 0; const n = P.length, m = Q.length;
+  for (let i = 0; i < n; i++) { const p0 = P[i], p1 = P[(i + 1) % n], dp = [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]], pm = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2];
+    for (let j = 0; j < m; j++) { const q0 = Q[j], q1 = Q[(j + 1) % m], dq = [q1[0] - q0[0], q1[1] - q0[1], q1[2] - q0[2]], r = [pm[0] - (q0[0] + q1[0]) / 2, pm[1] - (q0[1] + q1[1]) / 2, pm[2] - (q0[2] + q1[2]) / 2];
+      const cx = dp[1] * dq[2] - dp[2] * dq[1], cy = dp[2] * dq[0] - dp[0] * dq[2], cz = dp[0] * dq[1] - dp[1] * dq[0], rl = Math.hypot(r[0], r[1], r[2]);
+      s += (r[0] * cx + r[1] * cy + r[2] * cz) / (rl * rl * rl); } }
+  return s / (4 * Math.PI);
+}
+
+// ---------- scene ----------
+const stage = $('stage'), cv = $('cv');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.setScissorTest(true);
+const scene = new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445055, 0.95));
+const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(4, -6, 9); scene.add(sun);
+const camera = new THREE.PerspectiveCamera(36, 1, 0.02, 400); camera.up.set(0, 0, 1);
+const controls = new OrbitControls(camera, cv); controls.addEventListener('change', () => draw());
+const topCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 100); topCam.up.set(0, 1, 0); topCam.position.set(0, 0, 40); topCam.lookAt(0, 0, 0);
+
+const matSolid = (c, o = 1) => new THREE.MeshStandardMaterial({ color: typeof c === 'string' ? col(c) : c, roughness: 0.45, transparent: o < 1, opacity: o });
+const matTor = (c, o) => new THREE.MeshStandardMaterial({ color: typeof c === 'string' ? col(c) : c, transparent: true, opacity: o, roughness: 0.6, depthWrite: false, side: THREE.DoubleSide });
+const torusGeo = new THREE.TorusGeometry(0.5, 0.5, 48, 128);
+const tube = (P, rad, mat) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P, true), Math.max(64, P.length), rad, 10, true), mat);
+const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
+
+const asm = new THREE.Group(); scene.add(asm);   // conditional general rotation acts on this group only
+const qsTorus = new THREE.Mesh(torusGeo, matTor('--qs', 0.3)); asm.add(qsTorus);
+const ownP = []; for (let i = 0; i < 240; i++) { const t = 2 * Math.PI * i / 240; ownP.push(new THREE.Vector3(Math.cos(t), Math.sin(t), 0)); }
+const ownRing = tube(ownP, 0.024, matSolid('--qsring')); asm.add(ownRing);
+const qsAxis = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, -1.6), new THREE.Vector3(0, 0, 1.6)]), new THREE.LineDashedMaterial({ color: 0x5a6a6e, dashSize: 0.08, gapSize: 0.06 })); qsAxis.computeLineDistances(); asm.add(qsAxis);
+const qsCusp = new THREE.Mesh(new THREE.SphereGeometry(0.06, 20, 14), matSolid(0x1b2426)); asm.add(qsCusp);
+const branch = new THREE.Group(); asm.add(branch);
+const marks = new THREE.Group(); asm.add(marks);
+
+// labels
+const host = $('lbl'), LBL = [];
+function lab(text, pos, cls) { const el = document.createElement('div'); el.className = 'lbl ' + (cls || ''); el.textContent = text; host.appendChild(el); const o = { el, pos: V3(pos) }; LBL.push(o); return o; }
+function clearLabels() { LBL.splice(0).forEach(o => o.el.remove()); }
+function placeLabels(w, h) {
+  for (const o of LBL) {
+    if (!st.lbl) { o.el.style.display = 'none'; continue; }
+    const p = o.pos.clone().applyMatrix4(asm.matrixWorld).project(camera);
+    if (p.z > 1 || Math.abs(p.x) > 1.05 || Math.abs(p.y) > 1.05) { o.el.style.display = 'none'; continue; }
+    o.el.style.display = ''; o.el.style.left = ((p.x + 1) / 2 * w) + 'px'; o.el.style.top = ((1 - p.y) / 2 * h) + 'px';
+  }
+}
+
+const LAT = {};   // latcher name -> meshes
+function shade(name) {
+  const k = +name.slice(1), a = name[0] === 'A';
+  return { tor: a ? (k % 2 ? 0x8fa6a9 : 0x7d989c) : (k % 2 ? 0xc2a66f : 0xb39558), ring: a ? (k % 2 ? 0x2350a0 : 0x5f86c9) : (k % 2 ? 0xb5532a : 0xd4875c) };
+}
+function build() {
+  branch.clear(); marks.clear(); clearLabels(); for (const k in LAT) delete LAT[k];
+  const P = pose(st.n, st.bend ? st.th : 0);
+  for (const t of P.tori.slice(1)) {
+    const s = shade(t.name), m = new THREE.Mesh(torusGeo, matTor(s.tor, 0.24)); m.position.set(...t.c); branch.add(m);
+    const cp = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), matSolid(0x5a6a6e)); cp.position.set(...t.c); marks.add(cp);
+    LAT[t.name] = { torus: m };
+  }
+  for (const r of P.rings) {
+    const s = shade(r.name), pts = []; for (let i = 0; i < 240; i++) pts.push(V3(ringPt(r, 2 * Math.PI * i / 240)));
+    const m = tube(pts, 0.022, matSolid(s.ring)); branch.add(m); LAT[r.name].ring = m;
+    // label the latcher: torus and its ring carry the same number
+    const tc = r.own, out = [tc[0] - r.C[0], tc[1] - r.C[1]];
+    lab(r.name, [tc[0] + 0.55 * out[0], tc[1] + 0.55 * out[1], -0.72], r.name[0] + ' q');
+    lab(r.name, [r.C[0], r.C[1], 1.16], r.name[0]);
+  }
+  // contacts: torus-torus side contacts (diamonds) and point contacts of the Qs own ring with branch tori (amber)
+  const G = guard(st.n, st.bend ? st.th : 0); st.G = G;
+  st.ext = Math.max(...P.tori.map(t => Math.hypot(t.c[0], t.c[1]))) + 1.35;
+  for (let i = 0; i < P.tori.length; i++) for (let j = i + 1; j < P.tori.length; j++) {
+    const a = P.tori[i].c, b = P.tori[j].c;
+    if (Math.abs(dist(a, b) - 2) < 1e-9) { const m = new THREE.Mesh(new THREE.OctahedronGeometry(0.05), matSolid(0x5b2fb8)); m.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0); marks.add(m); }
+  }
+  for (const t of P.tori.slice(1)) {
+    const d = Math.hypot(t.c[0], t.c[1]);
+    if (Math.abs(d - 2) < 1e-9) { const p = [t.c[0] / 2, t.c[1] / 2, 0]; const m = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), matSolid(0xc98400)); m.position.set(...p); marks.add(m);
+      lab(`касание · T${t.name}`, [p[0] * 1.2, p[1] * 1.2, -0.55], 'w q'); }
+  }
+  lab('Qs', [-0.55, 0.55, 0.7], 'S');
+  lab('касп Qs · кольца A1 и B1', [0, 0, 0.42], 'cp');
+  lab('собственное кольцо Qs', [0.35, -1.25, -0.3], 'S');
+  applyStyle(); showGuard(G); linkTable(P); draw();
+}
+function applyStyle() {
+  qsTorus.visible = st.surf; ownRing.visible = st.own;
+  for (const k in LAT) { const L = LAT[k], hi = !st.sel || st.sel === k; L.torus.visible = st.bsurf || st.sel === k; L.torus.material.opacity = st.sel === k ? 0.5 : 0.24; if (L.ring) { L.ring.material.transparent = !hi; L.ring.material.opacity = hi ? 1 : 0.25; } }
+  $('inset').style.display = st.inset ? '' : 'none';
+  draw();
+}
+const f3 = x => (Math.abs(x) < 5e-10 ? 0 : x).toFixed(3).replace('.', ',').replace('-', '−');
+function showGuard(G) {
+  const b = (v, z) => `<b class="${v < -1e-9 ? 'bad' : z ? 'z' : ''}">${f3(v)}</b>`;
+  $('guard').innerHTML =
+    `касания торов (зазор 0, допустимы): ${G.touch.join(', ')}<br>` +
+    `прочие торы: наименьший зазор ${b(G.tt.g)} (${G.tt.p})<br>` +
+    `кольцо — чужой тор: ${b(G.rt.g)} (${G.rt.p})<br>` +
+    `кольцо — свой и предыдущий тор вне каспа (> 0,05): ${b(G.thr.g)} (${G.thr.p})<br>` +
+    `кольца без общего каспа: ${b(G.rr.g)} (${G.rr.p})<br>` +
+    `кольца с общим каспом, вне 0,05 от него: ${b(G.rs.g)} (${G.rs.p})<br>` +
+    `кольца ветвей — кольцо Qs: ${b(G.ro.g)} (${G.ro.p})<br>` +
+    `кольцо Qs — торы ветвей: ${b(G.ot.g, G.ownTouch.length)} ${G.ownTouch.length ? '(точечное касание с ' + G.ownTouch.join(', ') + ')' : '(' + G.ot.p + ')'}`;
+  const v = $('verdict');
+  const edge = st.bend && Math.abs(Math.abs(st.th) - (THETA_MAX[st.n] || 0)) < 1e-6;
+  v.className = 'box' + (G.ok && !edge ? ' ok' : '');
+  const adj = x => { const [p, q] = x.split('–'); if (p === 'Qs') return +q.slice(1) === 1; return p[0] === q[0] && Math.abs(+p.slice(1) - +q.slice(1)) === 1; };
+  const fresh = G.touch.filter(x => !adj(x)).concat(G.ownTouch.filter(x => +x.slice(1) !== 1).map(x => 'кольцо Qs–T' + x));
+  v.textContent = !G.ok ? 'Поза недопустима по критериям стенда.' : edge ? `Граница проверенного семейства: новое касание (зазор 0) — ${fresh.join(', ')}; проникновения нет. Дальше — проникновение.` : 'Поза допустима: проникновений и пересечений вне каспов нет.';
+}
+function linkTable(P) {
+  const N = 180, poly = r => { const a = []; for (let i = 0; i < N; i++) a.push(ringPt(r, 2 * Math.PI * i / N)); return a; };
+  const circ = (c) => { const a = []; for (let i = 0; i < N; i++) { const t = 2 * Math.PI * i / N; a.push([c[0] + 0.5 * Math.cos(t), c[1] + 0.5 * Math.sin(t), 0]); } return a; };
+  const own = []; for (let i = 0; i < N; i++) { const t = 2 * Math.PI * i / N; own.push([Math.cos(t), Math.sin(t), 0]); }
+  const rows = [];
+  for (const r of P.rings) {
+    const R = poly(r), l1 = Math.abs(gaussLk(R, circ(r.own))), l0 = Math.abs(gaussLk(R, circ(r.prev))), lo = Math.abs(gaussLk(R, own));
+    rows.push(`<tr><td>K${r.name}</td><td>${l1.toFixed(2).replace('.', ',')}</td><td>${l0.toFixed(2).replace('.', ',')}</td><td>${lo.toFixed(2).replace('.', ',')}</td></tr>`);
+  }
+  $('lkTab').innerHTML = '<tr><th>кольцо</th><th>со своим тором</th><th>с предыдущим тором</th><th>с кольцом Qs</th></tr>' + rows.join('');
+}
+
+// ---------- layout / draw ----------
+let W = 0, H = 0;
+function resize() { const r = stage.getBoundingClientRect(); W = r.width; H = r.height; renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); draw(); }
+function draw() {
+  asm.updateMatrixWorld(true);
+  renderer.setViewport(0, 0, W, H); renderer.setScissor(0, 0, W, H); renderer.setClearColor(col('--bg'), 1); renderer.clear(); renderer.render(scene, camera);
+  placeLabels(W, H);
+  if (st.inset) {
+    const s = Math.round(Math.min(280, Math.max(170, Math.min(W, H) * 0.3))), el = $('inset'); el.style.width = s + 'px'; el.style.height = s + 'px';
+    const ext = st.ext || (2 * st.n + 1.4); topCam.left = -ext; topCam.right = ext; topCam.top = ext; topCam.bottom = -ext; topCam.updateProjectionMatrix();
+    renderer.setViewport(W - s - 12, 12, s, s); renderer.setScissor(W - s - 12, 12, s, s); renderer.setClearColor(0xf7f9f9, 1); renderer.clear(); renderer.render(scene, topCam);
+  }
+}
+window.addEventListener('resize', resize);
+
+// ---------- controls ----------
+function setN(n) { st.n = n; document.querySelectorAll('#nBtns button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n)); fillSel(); setBendRange(); build(); }
+function fillSel() { const s = $('selL'), opts = ['<option value="">— нет —</option>']; for (const a of ['A', 'B']) for (let k = 1; k <= st.n; k++) opts.push(`<option value="${a}${k}">${a}${k}: тор + кольцо</option>`); s.innerHTML = opts.join(''); if (st.sel && +st.sel.slice(1) > st.n) st.sel = ''; s.value = st.sel; }
+function setBendRange() {
+  const m = THETA_MAX[st.n], can = st.n >= 2 && m !== undefined;
+  $('pBend').disabled = !can; if (!can && st.bend) st.bend = false;
+  const mi = can ? Math.floor(m + 1e-9) : 0; $('th').min = -mi; $('th').max = mi;
+  if (Math.abs(st.th) > m || !can) st.th = 0;
+  $('thMin').textContent = can ? `−${fmtDeg(m)}° граница` : '—'; $('thMax').textContent = can ? `+${fmtDeg(m)}° граница` : '—';
+  $('pStraight').setAttribute('aria-pressed', !st.bend); $('pBend').setAttribute('aria-pressed', st.bend);
+  $('bendBox').style.display = st.bend ? '' : 'none';
+  $('poseNote').textContent = st.bend
+    ? `Исследуемая поза. Проверенная граница для ${st.n} звеньев: |θ| ≤ ${fmtDeg(m)}°.`
+    : (st.n >= 2 ? 'Начальная сцена: ветви встречны в экваториальной плоскости Qs (u₂ = −u₁, α = 90°).' : 'Начальная сцена: ветви встречны в экваториальной плоскости Qs (u₂ = −u₁, α = 90°). Для одного звена изгибать негде.');
+  $('thR').textContent = `θ = ${st.th > 0 ? '+' : st.th < 0 ? '−' : ''}${fmtDeg(Math.abs(st.th))}°`; $('th').value = st.th;
+}
+const fmtDeg = x => (Math.abs(x - Math.round(x)) < 1e-6 ? String(Math.round(x)) : x.toFixed(2)).replace('.', ',');
+$('nBtns').innerHTML = Array.from({ length: N_MAX }, (_, i) => `<button class="t" data-n="${i + 1}">${i + 1}</button>`).join('');
+document.querySelectorAll('#nBtns button').forEach(b => b.onclick = () => setN(+b.dataset.n));
+$('pStraight').onclick = () => { st.bend = false; st.th = 0; setBendRange(); build(); };
+$('pBend').onclick = () => { st.bend = true; setBendRange(); build(); };
+$('th').oninput = e => { st.th = +e.target.value; setBendRange(); build(); };
+$('th0').onclick = () => { st.th = 0; setBendRange(); build(); };
+$('thMin').onclick = () => { st.th = -THETA_MAX[st.n]; setBendRange(); build(); };
+$('thMax').onclick = () => { st.th = THETA_MAX[st.n]; setBendRange(); build(); };
+$('cSurf').onchange = e => { st.surf = e.target.checked; applyStyle(); };
+$('cBranchSurf').onchange = e => { st.bsurf = e.target.checked; applyStyle(); };
+$('cOwn').onchange = e => { st.own = e.target.checked; applyStyle(); };
+$('cInset').onchange = e => { st.inset = e.target.checked; applyStyle(); };
+$('cLbl').onchange = e => { st.lbl = e.target.checked; draw(); };
+$('selL').onchange = e => { st.sel = e.target.value; applyStyle(); };
+const setRotUI = () => { $('bRot').setAttribute('aria-pressed', st.rot); $('bRot').textContent = st.rot ? '⏸ пауза' : '▶ поворот'; $('rotR').textContent = `${Math.round(((st.rotA / D2R) % 360 + 360) % 360)}°`; };
+$('bRot').onclick = () => { st.rot = !st.rot; setRotUI(); };
+$('bStep').onclick = () => { st.rot = false; st.rotA += 15 * D2R; asm.rotation.z = st.rotA; setRotUI(); draw(); };
+$('bRot0').onclick = () => { st.rot = false; st.rotA = 0; asm.rotation.z = 0; setRotUI(); draw(); };
+function aim(k) {
+  const ext = 2 * st.n + 1;
+  const C = { axis: [[0, -0.01, 3.2 * ext + 4], [0, 0, 0]], side: [[0, -(3.1 * ext + 4), 0.6], [0, 0, 0]], cusp: [[1.1, -3.6, 1.7], [0, 0, 0]], all: [[0.75 * ext, -2.5 * ext - 3, 1.25 * ext + 1.5], [0, 0, -0.3]] }[k];
+  camera.position.set(...C[0]); controls.target.set(...C[1]); controls.update(); draw();
+}
+document.querySelectorAll('[data-cam]').forEach(b => b.onclick = () => aim(b.dataset.cam));
+
+let last = performance.now();
+function tick(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; if (st.rot) { st.rotA += dt * 0.35; asm.rotation.z = st.rotA; setRotUI(); draw(); } requestAnimationFrame(tick); }
+
+// ---------- start ----------
+setN(3); resize(); aim('all'); setRotUI(); requestAnimationFrame(tick);
+
+// test hook (not used by the interface)
+window.__QS = { st, pose, guard, setN, THETA_MAX, setPose: (bend, th) => { st.bend = bend; st.th = th; setBendRange(); build(); }, verdict: () => $('verdict').textContent,
+  lk: () => [...$('lkTab').querySelectorAll('tr')].slice(1).map(r => [...r.children].map(c => c.textContent)), aim, rotZ: () => asm.rotation.z, camPos: () => camera.position.toArray(),
+  thRange: () => [+$('th').min, +$('th').max], bendDisabled: () => $('pBend').disabled };
+</script>
+</body>
+</html>
