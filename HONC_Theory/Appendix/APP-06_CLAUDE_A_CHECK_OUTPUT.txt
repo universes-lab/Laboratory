@@ -1,0 +1,46 @@
+К15. Правило N (n2=n1=N, фаза рождения), без сдвигов
+   (4, 8, 1, 1) {'P': 32, 'T': 32, 'Tf': 4, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.25, 'true': 32, 'false': 0, 'false_same_cohort': 0, 'cov': 1.0, 'first': [32], 'max_cohort': 8, 'max_rec_per_mf': 8}
+   (6, 12, 1, 3) {'P': 24, 'T': 24, 'Tf': 2, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.333, 'true': 24, 'false': 0, 'false_same_cohort': 0, 'cov': 1.0, 'first': [72], 'max_cohort': 12, 'max_rec_per_mf': 12}
+   (6, 12, 3, 1) {'P': 24, 'T': 72, 'Tf': 2, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.167, 'true': 24, 'false': 0, 'false_same_cohort': 0, 'cov': 1.0, 'first': [72], 'max_cohort': 12, 'max_rec_per_mf': 12}
+   (3, 4, 1, 3) {'P': 12, 'T': 4, 'Tf': 2, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.667, 'true': 12, 'false': 0, 'false_same_cohort': 0, 'cov': 1.0, 'first': [12], 'max_cohort': 6, 'max_rec_per_mf': 6}
+   (5, 20, 1, 3) {'P': 100, 'T': 100, 'Tf': 10, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.2, 'true': 100, 'false': 0, 'false_same_cohort': 0, 'cov': 1.0, 'first': [100], 'max_cohort': 10, 'max_rec_per_mf': 10}
+   (2, 12, 3, 8) {'P': 8, 'T': 12, 'Tf': 2, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.25, 'true': 8, 'false': 0, 'false_same_cohort': 0, 'cov': 1.0, 'first': [24], 'max_cohort': 4, 'max_rec_per_mf': 4}
+   (6, 12, 5, 7) {'P': 72, 'T': 72, 'Tf': 6, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.167, 'true': 72, 'false': 0, 'false_same_cohort': 0, 'cov': 1.0, 'first': [72], 'max_cohort': 12, 'max_rec_per_mf': 12}
+К16. Нарушение (i): n2=n1=4 при T∤4
+   (4,8,1,1): {'P': 32, 'T': 32, 'Tf': 4, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.25, 'true': 64, 'false': 192, 'false_same_cohort': 192, 'cov': 1.0, 'first': [4, 12, 20, 28], 'max_cohort': 8, 'max_rec_per_mf': 8}
+К17. Нарушение (ii): n2=4, n1=3 (НОД 1 < Tf=2)
+   (2,12,3,8): {'P': 8, 'T': 12, 'Tf': 2, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.25, 'true': 8, 'false': 8, 'false_same_cohort': 0, 'cov': 1.0, 'first': [12], 'max_cohort': 4, 'max_rec_per_mf': 4}
+К17-перебор. Правило «смена = завершение собственного обхода» (n2=K/НОД(a,K), n1=N/НОД(b,N))
+   случаев с ложными: 28  из них при выполненном (ii): 0
+К18. Сдвиг собственных смен без сдвига мест
+   (4, 8, 1, 1) 1D на 1: {'P': 32, 'T': 32, 'Tf': 4, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.25, 'true': 0, 'false': 0, 'false_same_cohort': 0, 'cov': 0.0, 'first': [], 'max_cohort': 8, 'max_rec_per_mf': 0}
+   (4, 8, 1, 1) обе на 1: {'P': 32, 'T': 32, 'Tf': 4, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.25, 'true': 0, 'false': 0, 'false_same_cohort': 0, 'cov': 0.0, 'first': [], 'max_cohort': 8, 'max_rec_per_mf': 0}
+   (6, 12, 1, 3) 1D на 1: {'P': 24, 'T': 24, 'Tf': 2, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.333, 'true': 0, 'false': 0, 'false_same_cohort': 0, 'cov': 0.0, 'first': [], 'max_cohort': 12, 'max_rec_per_mf': 0}
+   (6, 12, 1, 3) обе на 1: {'P': 24, 'T': 24, 'Tf': 2, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.333, 'true': 0, 'false': 0, 'false_same_cohort': 0, 'cov': 0.0, 'first': [], 'max_cohort': 12, 'max_rec_per_mf': 0}
+К19. Сдвиг мест без сдвига собственных смен
+   (3, 4, 1, 3) {'dr': 4} {'P': 12, 'T': 4, 'Tf': 2, 'TdivN': True, 'E_cov': 0.333, 'E_prec': 0.167, 'true': 0, 'false': 12, 'false_same_cohort': 12, 'cov': 0.0, 'first': [], 'max_cohort': 6, 'max_rec_per_mf': 0}
+   (2, 4, 0, 1) {'ds': 2} {'P': 4, 'T': 8, 'Tf': 1, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.25, 'true': 0, 'false': 4, 'false_same_cohort': 4, 'cov': 0.0, 'first': [], 'max_cohort': 4, 'max_rec_per_mf': 0}
+   (4, 8, 1, 1) {'ds': 4} {'P': 32, 'T': 32, 'Tf': 4, 'TdivN': True, 'E_cov': 0.0, 'E_prec': 0.0, 'true': 0, 'false': 32, 'false_same_cohort': 32, 'cov': 0.0, 'first': [], 'max_cohort': 8, 'max_rec_per_mf': 0}
+   (6, 12, 1, 3) {'dr': 6} {'P': 24, 'T': 24, 'Tf': 2, 'TdivN': True, 'E_cov': 0.0, 'E_prec': 0.0, 'true': 0, 'false': 24, 'false_same_cohort': 24, 'cov': 0.0, 'first': [], 'max_cohort': 12, 'max_rec_per_mf': 0}
+   (5, 20, 1, 3) {'ds': 10} {'P': 100, 'T': 100, 'Tf': 10, 'TdivN': True, 'E_cov': 0.0, 'E_prec': 0.0, 'true': 0, 'false': 100, 'false_same_cohort': 100, 'cov': 0.0, 'first': [], 'max_cohort': 10, 'max_rec_per_mf': 0}
+   (4, 8, 1, 1) {'ds': 1, 'dr': 1} {'P': 32, 'T': 32, 'Tf': 4, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.25, 'true': 0, 'false': 0, 'false_same_cohort': 0, 'cov': 0.0, 'first': [], 'max_cohort': 8, 'max_rec_per_mf': 0}
+   (4, 8, 1, 1) {'ds': 4, 'dr': 28} {'P': 32, 'T': 32, 'Tf': 4, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.25, 'true': 8, 'false': 24, 'false_same_cohort': 24, 'cov': 0.25, 'first': [32], 'max_cohort': 8, 'max_rec_per_mf': 2}
+К20. Разные собственные ритмы при выполненных (i),(ii)
+   (4, 8, 1, 1) n1=2N: {'P': 32, 'T': 32, 'Tf': 4, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.25, 'true': 32, 'false': 0, 'false_same_cohort': 0, 'cov': 1.0, 'first': [64], 'max_cohort': 8, 'max_rec_per_mf': 8}
+   (4, 8, 1, 1) n1=N/2: {'P': 32, 'T': 32, 'Tf': 4, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.25, 'true': 32, 'false': 0, 'false_same_cohort': 0, 'cov': 1.0, 'first': [32], 'max_cohort': 8, 'max_rec_per_mf': 8}
+   (6, 12, 1, 3) n1=2N: {'P': 24, 'T': 24, 'Tf': 2, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.333, 'true': 24, 'false': 0, 'false_same_cohort': 0, 'cov': 1.0, 'first': [144], 'max_cohort': 12, 'max_rec_per_mf': 12}
+   (6, 12, 1, 3) n1=N/2: {'P': 24, 'T': 24, 'Tf': 2, 'TdivN': True, 'E_cov': 1.0, 'E_prec': 0.333, 'true': 24, 'false': 0, 'false_same_cohort': 0, 'cov': 1.0, 'first': [72], 'max_cohort': 12, 'max_rec_per_mf': 12}
+К14. Опоры: только встреча (n=1) и общий час для всех (пары по Ф, фаза смен 0, n=N)
+   (4, 8, 1, 1) n=1: (64, 192, 1.0)  общий час: (8, 0, 0.25)
+   (6, 12, 1, 3) n=1: (32, 64, 1.0)  общий час: (12, 0, 0.5)
+   (5, 20, 1, 3) n=1: (200, 800, 1.0)  общий час: (10, 0, 0.1)
+К21. Одна когорта: априорная биекция, общая фаза 0
+   (4, 8, 1, 1) [(0, 8, 0.0), (0, 8, 0.0), (0, 8, 0.0)]
+   (6, 12, 1, 3) [(0, 12, 0.0), (0, 12, 0.0), (1, 11, 0.014)]
+   (5, 20, 1, 3) [(0, 10, 0.0), (0, 10, 0.0), (1, 9, 0.01)]
+К22. Полный перебор правила N без переворотов
+   случаев 2032 нарушений 0
+К23. Переворот E0 каждые F = 2,4,8,16
+   T|N: 3680 из них без ложных и с полным охватом: 3680
+   T∤N: 2208 из них с ложными или неполным охватом: 1936
+   пример (6,12,1,3) F=8: {'P': 24, 'T': 48, 'Tf': 2, 'TdivN': False, 'E_cov': 1.0, 'E_prec': 0.188, 'true': 26, 'false': 22, 'false_same_cohort': 22, 'cov': 1.0, 'first': [72, 144], 'max_cohort': 12, 'max_rec_per_mf': 12}
