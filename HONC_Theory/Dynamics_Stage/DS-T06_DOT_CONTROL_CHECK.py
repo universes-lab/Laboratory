@@ -119,3 +119,9 @@ for P,owners in rings:
 for i,j,x in [(0,1,[.42375,0,.8475]),(0,2,[-.42375,0,-.8475]),(1,3,[1.2,.4,.8])]:
  x=np.array(x);p=np.sum((S-x)**2,axis=1)-w;rest=[k for k in range(len(S)) if k not in [i,j]]
  print('face',i,j,'tie',p[i]-p[j],'third gap',min(p[rest])-p[i], 'box max distance',max(np.max(np.abs(x-A[i])),np.max(np.abs(x-A[j]))))
+# Verify that adding more background sites does not change the four cell volumes.
+S2=np.vstack((A,np.array([p for p in product(range(-10,11,5),repeat=3) if p!=(0,0,0)]))); w2=np.r_[.19,np.zeros(len(S2)-1)]
+for i in range(4):
+ d=S2-A[i];keep=np.linalg.norm(d,axis=1)>1e-10;d=d[keep];b=(np.sum(d*d,axis=1)+w2[i]-w2[keep])/2
+ vv=HalfspaceIntersection(np.c_[d,-b],np.zeros(3)).intersections
+ print('extended',i,ConvexHull(vv).volume,'max |x|',np.linalg.norm(vv+A[i],axis=1).max(),'max |x-A|',np.linalg.norm(vv,axis=1).max())
