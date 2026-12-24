@@ -79,3 +79,23 @@ for i in range(4):
 px=((SS[:len(SS),None,:]-SS[None,:,:])**2).sum(axis=2)-WW[None,:]
 np.fill_diagonal(px,np.inf)
 print('all sites own at center min gap',np.min(px.min(1)+WW))
+
+# Shared-face areas for the expanded construction (re-initialize its parameters).
+exec(BASE.read_text().split("print('--- clipped cells ---')")[0])
+B=np.array([p for p in product(range(-15,16,5),repeat=3) if p!=(0,0,0)])
+S=np.vstack((A,B));w=np.r_[.19,np.zeros(len(S)-1)]
+def ineq(i,t):
+ d=S-A[i];keep=np.linalg.norm(d,axis=1)>1e-10
+ d=d[keep];norm=np.linalg.norm(d,axis=1);b=(norm**2+w[i]-w[keep])/2
+ b[np.arange(len(S))[keep]>=4]+=t*norm[np.arange(len(S))[keep]>=4]
+ return d,b+d@A[i]
+def area(i,j,x,ti,tj):
+ n=(A[j]-A[i]);n=n/np.linalg.norm(n)
+ v=np.cross(n,[1.,0,0]);v=v/np.linalg.norm(v); W=np.column_stack([v,np.cross(n,v)])
+ d1,b1=ineq(i,ti);d2,b2=ineq(j,tj)
+ d=np.vstack([d1,d2]);b=np.r_[b1,b2];D=d@W;B=b-d@x;mask=np.linalg.norm(D,axis=1)>1e-10
+ vs=HalfspaceIntersection(np.c_[D[mask],-B[mask]],np.zeros(2)).intersections
+ return ConvexHull(vs).volume
+t=[1.010619831686055,.11133234695119151,0,.25013706000260544]
+for i,j,x in [(0,1,[.42375,0,.8475]),(0,2,[-.42375,0,-.8475]),(1,3,[1.2,.4,.8])]:
+ print('face area',i,j,area(i,j,np.array(x),0,0),area(i,j,np.array(x),t[i],t[j]))
