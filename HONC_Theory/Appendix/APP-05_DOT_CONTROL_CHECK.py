@@ -31,6 +31,9 @@ for L,K in [(4,8),(5,20),(6,12)]:
  for a,b in [(1,1),(1,3),(3,1)]:print(L,K,a,b,model(L,K,a,b))
 for F in [4,8,16]:print("E0",F,model(4,8,1,1,F=F))
 for dr in [1,2,4,8,16]:print("shift",dr,model(4,8,1,1,dr=dr))
+# Explicit nondegenerate full-formation counterexample and degenerate one:
+print("full formation outside H, partial return",model(3,4,1,3,ds=0,dr=4))
+print("partial formation outside H, all formed return",model(2,4,0,1,ds=2,dr=0))
 # test broad L3 necessity using grid residue checks
 for L,K in [(2,4),(2,8),(3,8),(4,8),(3,12)]:
  N=L*K
