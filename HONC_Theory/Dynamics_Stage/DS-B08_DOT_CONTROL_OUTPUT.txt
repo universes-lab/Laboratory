@@ -1,0 +1,6 @@
+coaxial overlap (integral): 6.662599774155623
+T0, K0 strictly in F(L1), sample fraction: 0.4986111111111111 0.44583333333333336
+sign 1 968 export poses & 9 frames, max error: 1.2560739669470201e-15
+sign -1 968 export poses & 9 frames, max error: 1.2560739669470201e-15
+all 1601 profile samples, both sign orders, fixed camera in 3 views: PASS
+shell and interpolation controls and warning present in source; live rendering not replayed.
