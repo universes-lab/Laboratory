@@ -1,0 +1,23 @@
+Dot analytic area: 34.07625794555571
+M1 area 33.232416 vols [8. 4. 4.] containment margin 0.005122828831941373
+M1 neck 1.5325000000000002
+M1 overlap shift 2R 6.66259975287351
+M2 area 32.12726 vols [6.465186 5.534814 4.      ] containment margin 0.0007240771598797657
+M3 area 30.706572 vols [15.920836  0.079164] containment margin 0.03581341393073334
+M5 area 35.050666 vols [2. 6. 6. 2.] containment margin 0.10104542387977722
+M6 area 32.939709 vols [8. 4. 4.] containment margin 0.004515762761419628
+Initial names [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6]]
+Local 0 O coincident (T,K) (False, False) named link retained False
+Local 0 T coincident (T,K) (False, True) named link retained False
+Local 3 O coincident (T,K) (True, False) named link retained False
+Local 3 T coincident (T,K) (False, True) named link retained False
+Local 6 O coincident (T,K) (True, False) named link retained False
+Local 6 T coincident (T,K) (False, False) named link retained False
+OT shift 2 mid names [[0], [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]] end restored True
+TO shift -2 mid names [[0], [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]] end restored True
+OO shift 0 mid names [[0], [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]] end restored True
+TT shift 0 mid names [[0], [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]] end restored True
+Compact axisymmetric mandatory volume 7.0685834705770345 vs 6.283185307179586
+Head T threshold from far ring point in equator 151.04497562814015
+C1 triangle area 22.981897 slab volumes [4.192119 2.093919 2.093501]
+C2 triangle area 22.885163 slab volumes [2.093616 2.09402  4.18926 ]
