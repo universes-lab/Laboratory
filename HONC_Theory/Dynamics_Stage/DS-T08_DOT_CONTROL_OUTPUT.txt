@@ -1,0 +1,21 @@
+angle 60 T0-T2 3.4641016151377544 tor gap 1.4641016151377544
+angle 119 T0-T2 2.030153451842817 tor gap 0.030153451842816814
+angle 120 T0-T2 2.0 tor gap 0.0
+angle 121 T0-T2 1.9696942404138684 tor gap -0.030305759586131575
+head-side act with tail fixed 60 head [-1.          1.73205081] tail [-4.  0.]
+head-side act with tail fixed -60 head [-1.         -1.73205081] tail [-4.  0.]
+sign 1 pivot 0 moving [0] min gap 2.0 head [0. 0.]
+sign 1 pivot 0 moving [1, 2] min gap 1.9999999999999996 head [0. 0.]
+sign 1 pivot 1 moving [2] min gap 1.4641016151377544 head [0. 0.]
+sign 1 pivot 1 moving [0, 1] min gap 1.4641016151377544 head [ 1.         -1.73205081]
+net displacements after four acts [[ 1.         -1.73205081]
+ [ 1.         -1.73205081]
+ [ 1.         -1.73205081]]
+sign -1 pivot 0 moving [0] min gap 2.0 head [ 1.         -1.73205081]
+sign -1 pivot 0 moving [1, 2] min gap 1.9999999999999996 head [ 1.         -1.73205081]
+sign -1 pivot 1 moving [2] min gap 1.4641016151377544 head [ 1.         -1.73205081]
+sign -1 pivot 1 moving [0, 1] min gap 1.4641016151377544 head [2. 0.]
+net displacements after four acts [[2. 0.]
+ [2. 0.]
+ [2. 0.]]
+All 968 test poses: named incidences preserved; final translation +2R.
