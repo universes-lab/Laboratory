@@ -1,0 +1,1859 @@
+{
+ "R": 1,
+ "addresses": {
+  "A": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "B": [
+   2.0,
+   0.0,
+   0.0
+  ],
+  "C": [
+   4.0,
+   0.0,
+   0.0
+  ],
+  "D": [
+   6.0,
+   0.0,
+   0.0
+  ],
+  "E": [
+   8.0,
+   0.0,
+   0.0
+  ],
+  "F": [
+   10.0,
+   0.0,
+   0.0
+  ]
+ },
+ "torus": "horn torus, axis z, major = minor = R/2, cusp at the address centre",
+ "thread": [
+  {
+   "frame": "F0",
+   "tori": {
+    "T_H": "C",
+    "T_S": "B",
+    "T_P": "A"
+   },
+   "rings": {
+    "K_H": {
+     "kind": "circle",
+     "centre": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "C",
+      "D"
+     ]
+    },
+    "K_S": {
+     "kind": "circle",
+     "centre": [
+      3.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "B",
+      "C"
+     ]
+    },
+    "K_P": {
+     "kind": "circle",
+     "centre": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   "named_cusps": {
+    "K_H": [
+     "T_H"
+    ],
+    "K_S": [
+     "T_S",
+     "T_H"
+    ],
+    "K_P": [
+     "T_P",
+     "T_S"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_H": 6.28318530711499,
+     "K_S": 6.28318530711499,
+     "K_P": 6.28318530711499
+    },
+    "cusp_pass": {
+     "K_H": {
+      "T_H": 5.66553889764798e-16
+     },
+     "K_S": {
+      "T_S": 5.66553889764798e-16,
+      "T_H": 0.0
+     },
+     "K_P": {
+      "T_P": 5.66553889764798e-16,
+      "T_S": 0.0
+     }
+    },
+    "tangent_at_cusp": {
+     "K_H": {
+      "T_H": 0.0
+     },
+     "K_S": {
+      "T_S": 0.0,
+      "T_H": 0.0
+     },
+     "K_P": {
+      "T_P": 0.0,
+      "T_S": 0.0
+     }
+    },
+    "ring_torus": [
+     {
+      "ring": "K_H",
+      "torus": "T_H",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.001250447162488425,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     },
+     {
+      "ring": "K_H",
+      "torus": "T_S",
+      "named_cusp": false,
+      "min_implicit_all": 2.0,
+      "min_implicit_outside_cusp_ball": 2.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 1.0
+     },
+     {
+      "ring": "K_H",
+      "torus": "T_P",
+      "named_cusp": false,
+      "min_implicit_all": 12.0,
+      "min_implicit_outside_cusp_ball": 12.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 3.0
+     },
+     {
+      "ring": "K_S",
+      "torus": "T_H",
+      "named_cusp": true,
+      "min_implicit_all": 0.0,
+      "min_implicit_outside_cusp_ball": 0.001250447162488471,
+      "excluded_radius": 0.05,
+      "ball_gap": -1.0
+     },
+     {
+      "ring": "K_S",
+      "torus": "T_S",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.001250447162488494,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     },
+     {
+      "ring": "K_S",
+      "torus": "T_P",
+      "named_cusp": false,
+      "min_implicit_all": 2.0,
+      "min_implicit_outside_cusp_ball": 2.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 1.0
+     },
+     {
+      "ring": "K_P",
+      "torus": "T_H",
+      "named_cusp": false,
+      "min_implicit_all": 2.0,
+      "min_implicit_outside_cusp_ball": 2.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 1.0
+     },
+     {
+      "ring": "K_P",
+      "torus": "T_S",
+      "named_cusp": true,
+      "min_implicit_all": 0.0,
+      "min_implicit_outside_cusp_ball": 0.0012504471624886922,
+      "excluded_radius": 0.05,
+      "ball_gap": -1.0
+     },
+     {
+      "ring": "K_P",
+      "torus": "T_P",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.0012504471624887152,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     }
+    ],
+    "ring_ring": [
+     {
+      "a": "K_H",
+      "b": "K_S",
+      "shared_cusps": [
+       "T_H"
+      ],
+      "min_dist_outside": 0.002526086787964843,
+      "excluded_radius": 0.05
+     },
+     {
+      "a": "K_H",
+      "b": "K_P",
+      "shared_cusps": [],
+      "min_dist_outside": 2.0,
+      "excluded_radius": 0.05
+     },
+     {
+      "a": "K_S",
+      "b": "K_P",
+      "shared_cusps": [
+       "T_S"
+      ],
+      "min_dist_outside": 0.002526086787964843,
+      "excluded_radius": 0.05
+     }
+    ],
+    "torus_torus": [
+     {
+      "a": "T_H",
+      "b": "T_S",
+      "centre_distance": 2.0,
+      "relation": "boundary point contact at equator"
+     },
+     {
+      "a": "T_H",
+      "b": "T_P",
+      "centre_distance": 4.0,
+      "relation": "gap 2.000000"
+     },
+     {
+      "a": "T_S",
+      "b": "T_P",
+      "centre_distance": 2.0,
+      "relation": "boundary point contact at equator"
+     }
+    ],
+    "address_reading": {
+     "K_H": {
+      "balls_met": [
+       "C",
+       "D"
+      ],
+      "length_outside_standard_balls": 2.0944055743471743
+     },
+     "K_S": {
+      "balls_met": [
+       "B",
+       "C"
+      ],
+      "length_outside_standard_balls": 2.094405574347174
+     },
+     "K_P": {
+      "balls_met": [
+       "A",
+       "B"
+      ],
+      "length_outside_standard_balls": 2.0944055743471743
+     }
+    },
+    "front_absence": null,
+    "unique_longitudinal": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   }
+  },
+  {
+   "frame": "F1",
+   "tori": {
+    "T_H": "D",
+    "T_S": "C",
+    "T_P": "B"
+   },
+   "rings": {
+    "K_H": {
+     "kind": "surface",
+     "O": [
+      6.0,
+      0.0,
+      0.0
+     ],
+     "k": 1.578247006584918,
+     "status": "Dot DS-B09-A1 geometric witness on the own torus surface; not a law of form"
+    },
+    "K_S": {
+     "kind": "circle",
+     "centre": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "C",
+      "D"
+     ]
+    },
+    "K_P": {
+     "kind": "circle",
+     "centre": [
+      3.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "B",
+      "C"
+     ]
+    }
+   },
+   "named_cusps": {
+    "K_H": [
+     "T_H"
+    ],
+    "K_S": [
+     "T_S",
+     "T_H"
+    ],
+    "K_P": [
+     "T_P",
+     "T_S"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_H": 6.283185306945708,
+     "K_S": 6.28318530711499,
+     "K_P": 6.28318530711499
+    },
+    "cusp_pass": {
+     "K_H": {
+      "T_H": 6.123233995736766e-17
+     },
+     "K_S": {
+      "T_S": 5.66553889764798e-16,
+      "T_H": 0.0
+     },
+     "K_P": {
+      "T_P": 5.66553889764798e-16,
+      "T_S": 0.0
+     }
+    },
+    "tangent_at_cusp": {
+     "K_H": {
+      "T_H": 2.9016566926998166e-11
+     },
+     "K_S": {
+      "T_S": 0.0,
+      "T_H": 0.0
+     },
+     "K_P": {
+      "T_P": 0.0,
+      "T_S": 0.0
+     }
+    },
+    "ring_torus": [
+     {
+      "ring": "K_H",
+      "torus": "T_H",
+      "named_cusp": true,
+      "min_implicit_all": -4.653395724307785e-16,
+      "min_implicit_outside_cusp_ball": -4.653395724307785e-16,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999999
+     },
+     {
+      "ring": "K_H",
+      "torus": "T_S",
+      "named_cusp": false,
+      "min_implicit_all": 0.39019345062687427,
+      "min_implicit_outside_cusp_ball": 0.39019345062687427,
+      "excluded_radius": 0.0,
+      "ball_gap": 0.26348022191573306
+     },
+     {
+      "ring": "K_H",
+      "torus": "T_P",
+      "named_cusp": false,
+      "min_implicit_all": 7.165584657165157,
+      "min_implicit_outside_cusp_ball": 7.165584657165157,
+      "excluded_radius": 0.0,
+      "ball_gap": 2.2191828734033736
+     },
+     {
+      "ring": "K_S",
+      "torus": "T_H",
+      "named_cusp": true,
+      "min_implicit_all": 0.0,
+      "min_implicit_outside_cusp_ball": 0.001250447162488471,
+      "excluded_radius": 0.05,
+      "ball_gap": -1.0
+     },
+     {
+      "ring": "K_S",
+      "torus": "T_S",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.001250447162488425,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     },
+     {
+      "ring": "K_S",
+      "torus": "T_P",
+      "named_cusp": false,
+      "min_implicit_all": 2.0,
+      "min_implicit_outside_cusp_ball": 2.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 1.0
+     },
+     {
+      "ring": "K_P",
+      "torus": "T_H",
+      "named_cusp": false,
+      "min_implicit_all": 2.0,
+      "min_implicit_outside_cusp_ball": 2.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 1.0
+     },
+     {
+      "ring": "K_P",
+      "torus": "T_S",
+      "named_cusp": true,
+      "min_implicit_all": 0.0,
+      "min_implicit_outside_cusp_ball": 0.001250447162488471,
+      "excluded_radius": 0.05,
+      "ball_gap": -1.0
+     },
+     {
+      "ring": "K_P",
+      "torus": "T_P",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.001250447162488494,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     }
+    ],
+    "ring_ring": [
+     {
+      "a": "K_H",
+      "b": "K_S",
+      "shared_cusps": [
+       "T_H"
+      ],
+      "min_dist_outside": 0.0012725898155267056,
+      "excluded_radius": 0.05
+     },
+     {
+      "a": "K_H",
+      "b": "K_P",
+      "shared_cusps": [],
+      "min_dist_outside": 1.237241477825481,
+      "excluded_radius": 0.05
+     },
+     {
+      "a": "K_S",
+      "b": "K_P",
+      "shared_cusps": [
+       "T_S"
+      ],
+      "min_dist_outside": 0.002526086787964843,
+      "excluded_radius": 0.05
+     }
+    ],
+    "torus_torus": [
+     {
+      "a": "T_H",
+      "b": "T_S",
+      "centre_distance": 2.0,
+      "relation": "boundary point contact at equator"
+     },
+     {
+      "a": "T_H",
+      "b": "T_P",
+      "centre_distance": 4.0,
+      "relation": "gap 2.000000"
+     },
+     {
+      "a": "T_S",
+      "b": "T_P",
+      "centre_distance": 2.0,
+      "relation": "boundary point contact at equator"
+     }
+    ],
+    "address_reading": {
+     "K_H": {
+      "balls_met": [
+       "D"
+      ],
+      "length_outside_standard_balls": 0.0
+     },
+     "K_S": {
+      "balls_met": [
+       "C",
+       "D"
+      ],
+      "length_outside_standard_balls": 2.0944055743471743
+     },
+     "K_P": {
+      "balls_met": [
+       "B",
+       "C"
+      ],
+      "length_outside_standard_balls": 2.094405574347174
+     }
+    },
+    "front_absence": {
+     "ring": "K_H",
+     "kind": "surface witness",
+     "max_R": 1.0,
+     "argmax_theta": -4.440892098500626e-16,
+     "argmax_point": [
+      8.881784197001252e-16,
+      1.0,
+      -2.220446049250313e-16
+     ],
+     "max_abs_surface_implicit": 5.551115123125783e-16,
+     "min_surface_implicit": -4.653395724307785e-16,
+     "gap_to_front_ball": 0.26348022191573306,
+     "gap_to_back_ball": 0.26348022191573306,
+     "self_pairs_within_0p02_far_in_theta": 0,
+     "self_min_dist_close_pairs": 9.0,
+     "meridian_injective": true,
+     "tangent_closure": 7.30437932361383e-12,
+     "tangent_z": 3.0842661757901624e-11,
+     "K_S_min_dist_outside_cusp_ball": 0.0012633219394345347,
+     "length_outside_standard_balls": 0.0
+    },
+    "unique_longitudinal": [
+     "B",
+     "C",
+     "D"
+    ]
+   }
+  },
+  {
+   "frame": "F2",
+   "tori": {
+    "T_H": "D",
+    "T_S": "C",
+    "T_P": "B"
+   },
+   "rings": {
+    "K_H": {
+     "kind": "circle",
+     "centre": [
+      7.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "D",
+      "E"
+     ]
+    },
+    "K_S": {
+     "kind": "circle",
+     "centre": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "C",
+      "D"
+     ]
+    },
+    "K_P": {
+     "kind": "circle",
+     "centre": [
+      3.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "B",
+      "C"
+     ]
+    }
+   },
+   "named_cusps": {
+    "K_H": [
+     "T_H"
+    ],
+    "K_S": [
+     "T_S",
+     "T_H"
+    ],
+    "K_P": [
+     "T_P",
+     "T_S"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_H": 6.28318530711499,
+     "K_S": 6.28318530711499,
+     "K_P": 6.28318530711499
+    },
+    "cusp_pass": {
+     "K_H": {
+      "T_H": 5.66553889764798e-16
+     },
+     "K_S": {
+      "T_S": 5.66553889764798e-16,
+      "T_H": 0.0
+     },
+     "K_P": {
+      "T_P": 5.66553889764798e-16,
+      "T_S": 0.0
+     }
+    },
+    "tangent_at_cusp": {
+     "K_H": {
+      "T_H": 0.0
+     },
+     "K_S": {
+      "T_S": 0.0,
+      "T_H": 0.0
+     },
+     "K_P": {
+      "T_P": 0.0,
+      "T_S": 0.0
+     }
+    },
+    "ring_torus": [
+     {
+      "ring": "K_H",
+      "torus": "T_H",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.001250447162488425,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     },
+     {
+      "ring": "K_H",
+      "torus": "T_S",
+      "named_cusp": false,
+      "min_implicit_all": 2.0,
+      "min_implicit_outside_cusp_ball": 2.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 1.0
+     },
+     {
+      "ring": "K_H",
+      "torus": "T_P",
+      "named_cusp": false,
+      "min_implicit_all": 12.0,
+      "min_implicit_outside_cusp_ball": 12.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 3.0
+     },
+     {
+      "ring": "K_S",
+      "torus": "T_H",
+      "named_cusp": true,
+      "min_implicit_all": 0.0,
+      "min_implicit_outside_cusp_ball": 0.001250447162488471,
+      "excluded_radius": 0.05,
+      "ball_gap": -1.0
+     },
+     {
+      "ring": "K_S",
+      "torus": "T_S",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.001250447162488425,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     },
+     {
+      "ring": "K_S",
+      "torus": "T_P",
+      "named_cusp": false,
+      "min_implicit_all": 2.0,
+      "min_implicit_outside_cusp_ball": 2.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 1.0
+     },
+     {
+      "ring": "K_P",
+      "torus": "T_H",
+      "named_cusp": false,
+      "min_implicit_all": 2.0,
+      "min_implicit_outside_cusp_ball": 2.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 1.0
+     },
+     {
+      "ring": "K_P",
+      "torus": "T_S",
+      "named_cusp": true,
+      "min_implicit_all": 0.0,
+      "min_implicit_outside_cusp_ball": 0.001250447162488471,
+      "excluded_radius": 0.05,
+      "ball_gap": -1.0
+     },
+     {
+      "ring": "K_P",
+      "torus": "T_P",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.001250447162488494,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     }
+    ],
+    "ring_ring": [
+     {
+      "a": "K_H",
+      "b": "K_S",
+      "shared_cusps": [
+       "T_H"
+      ],
+      "min_dist_outside": 0.002526086787964843,
+      "excluded_radius": 0.05
+     },
+     {
+      "a": "K_H",
+      "b": "K_P",
+      "shared_cusps": [],
+      "min_dist_outside": 2.0,
+      "excluded_radius": 0.05
+     },
+     {
+      "a": "K_S",
+      "b": "K_P",
+      "shared_cusps": [
+       "T_S"
+      ],
+      "min_dist_outside": 0.002526086787964843,
+      "excluded_radius": 0.05
+     }
+    ],
+    "torus_torus": [
+     {
+      "a": "T_H",
+      "b": "T_S",
+      "centre_distance": 2.0,
+      "relation": "boundary point contact at equator"
+     },
+     {
+      "a": "T_H",
+      "b": "T_P",
+      "centre_distance": 4.0,
+      "relation": "gap 2.000000"
+     },
+     {
+      "a": "T_S",
+      "b": "T_P",
+      "centre_distance": 2.0,
+      "relation": "boundary point contact at equator"
+     }
+    ],
+    "address_reading": {
+     "K_H": {
+      "balls_met": [
+       "D",
+       "E"
+      ],
+      "length_outside_standard_balls": 2.0944055743471743
+     },
+     "K_S": {
+      "balls_met": [
+       "C",
+       "D"
+      ],
+      "length_outside_standard_balls": 2.0944055743471743
+     },
+     "K_P": {
+      "balls_met": [
+       "B",
+       "C"
+      ],
+      "length_outside_standard_balls": 2.094405574347174
+     }
+    },
+    "front_absence": null,
+    "unique_longitudinal": [
+     "B",
+     "C",
+     "D",
+     "E"
+    ]
+   }
+  },
+  {
+   "frame": "F3",
+   "tori": {
+    "T_H": "E",
+    "T_S": "D",
+    "T_P": "C"
+   },
+   "rings": {
+    "K_H": {
+     "kind": "surface",
+     "O": [
+      8.0,
+      0.0,
+      0.0
+     ],
+     "k": 1.578247006584918,
+     "status": "Dot DS-B09-A1 geometric witness on the own torus surface; not a law of form"
+    },
+    "K_S": {
+     "kind": "circle",
+     "centre": [
+      7.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "D",
+      "E"
+     ]
+    },
+    "K_P": {
+     "kind": "circle",
+     "centre": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "C",
+      "D"
+     ]
+    }
+   },
+   "named_cusps": {
+    "K_H": [
+     "T_H"
+    ],
+    "K_S": [
+     "T_S",
+     "T_H"
+    ],
+    "K_P": [
+     "T_P",
+     "T_S"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_H": 6.283185306945708,
+     "K_S": 6.28318530711499,
+     "K_P": 6.28318530711499
+    },
+    "cusp_pass": {
+     "K_H": {
+      "T_H": 6.123233995736766e-17
+     },
+     "K_S": {
+      "T_S": 5.66553889764798e-16,
+      "T_H": 0.0
+     },
+     "K_P": {
+      "T_P": 5.66553889764798e-16,
+      "T_S": 0.0
+     }
+    },
+    "tangent_at_cusp": {
+     "K_H": {
+      "T_H": 2.9016566926998166e-11
+     },
+     "K_S": {
+      "T_S": 0.0,
+      "T_H": 0.0
+     },
+     "K_P": {
+      "T_P": 0.0,
+      "T_S": 0.0
+     }
+    },
+    "ring_torus": [
+     {
+      "ring": "K_H",
+      "torus": "T_H",
+      "named_cusp": true,
+      "min_implicit_all": -9.059593353288875e-16,
+      "min_implicit_outside_cusp_ball": -9.059593353288875e-16,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999999
+     },
+     {
+      "ring": "K_H",
+      "torus": "T_S",
+      "named_cusp": false,
+      "min_implicit_all": 0.39019345062687427,
+      "min_implicit_outside_cusp_ball": 0.39019345062687427,
+      "excluded_radius": 0.0,
+      "ball_gap": 0.26348022191573306
+     },
+     {
+      "ring": "K_H",
+      "torus": "T_P",
+      "named_cusp": false,
+      "min_implicit_all": 7.165584657165157,
+      "min_implicit_outside_cusp_ball": 7.165584657165157,
+      "excluded_radius": 0.0,
+      "ball_gap": 2.2191828734033736
+     },
+     {
+      "ring": "K_S",
+      "torus": "T_H",
+      "named_cusp": true,
+      "min_implicit_all": 0.0,
+      "min_implicit_outside_cusp_ball": 0.001250447162488471,
+      "excluded_radius": 0.05,
+      "ball_gap": -1.0
+     },
+     {
+      "ring": "K_S",
+      "torus": "T_S",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.001250447162488425,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     },
+     {
+      "ring": "K_S",
+      "torus": "T_P",
+      "named_cusp": false,
+      "min_implicit_all": 2.0,
+      "min_implicit_outside_cusp_ball": 2.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 1.0
+     },
+     {
+      "ring": "K_P",
+      "torus": "T_H",
+      "named_cusp": false,
+      "min_implicit_all": 2.0,
+      "min_implicit_outside_cusp_ball": 2.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 1.0
+     },
+     {
+      "ring": "K_P",
+      "torus": "T_S",
+      "named_cusp": true,
+      "min_implicit_all": 0.0,
+      "min_implicit_outside_cusp_ball": 0.001250447162488471,
+      "excluded_radius": 0.05,
+      "ball_gap": -1.0
+     },
+     {
+      "ring": "K_P",
+      "torus": "T_P",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.001250447162488425,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     }
+    ],
+    "ring_ring": [
+     {
+      "a": "K_H",
+      "b": "K_S",
+      "shared_cusps": [
+       "T_H"
+      ],
+      "min_dist_outside": 0.0012725898155267056,
+      "excluded_radius": 0.05
+     },
+     {
+      "a": "K_H",
+      "b": "K_P",
+      "shared_cusps": [],
+      "min_dist_outside": 1.237241477825481,
+      "excluded_radius": 0.05
+     },
+     {
+      "a": "K_S",
+      "b": "K_P",
+      "shared_cusps": [
+       "T_S"
+      ],
+      "min_dist_outside": 0.002526086787964843,
+      "excluded_radius": 0.05
+     }
+    ],
+    "torus_torus": [
+     {
+      "a": "T_H",
+      "b": "T_S",
+      "centre_distance": 2.0,
+      "relation": "boundary point contact at equator"
+     },
+     {
+      "a": "T_H",
+      "b": "T_P",
+      "centre_distance": 4.0,
+      "relation": "gap 2.000000"
+     },
+     {
+      "a": "T_S",
+      "b": "T_P",
+      "centre_distance": 2.0,
+      "relation": "boundary point contact at equator"
+     }
+    ],
+    "address_reading": {
+     "K_H": {
+      "balls_met": [
+       "E"
+      ],
+      "length_outside_standard_balls": 0.0
+     },
+     "K_S": {
+      "balls_met": [
+       "D",
+       "E"
+      ],
+      "length_outside_standard_balls": 2.0944055743471743
+     },
+     "K_P": {
+      "balls_met": [
+       "C",
+       "D"
+      ],
+      "length_outside_standard_balls": 2.0944055743471743
+     }
+    },
+    "front_absence": {
+     "ring": "K_H",
+     "kind": "surface witness",
+     "max_R": 1.0,
+     "argmax_theta": -4.440892098500626e-16,
+     "argmax_point": [
+      0.0,
+      1.0,
+      -2.220446049250313e-16
+     ],
+     "max_abs_surface_implicit": 9.059593353288875e-16,
+     "min_surface_implicit": -9.059593353288875e-16,
+     "gap_to_front_ball": 0.26348022191573217,
+     "gap_to_back_ball": 0.26348022191573306,
+     "self_pairs_within_0p02_far_in_theta": 0,
+     "self_min_dist_close_pairs": 9.0,
+     "meridian_injective": true,
+     "tangent_closure": 7.30437932361383e-12,
+     "tangent_z": 3.0842661757901624e-11,
+     "K_S_min_dist_outside_cusp_ball": 0.0012633219394345347,
+     "length_outside_standard_balls": 0.0
+    },
+    "unique_longitudinal": [
+     "C",
+     "D",
+     "E"
+    ]
+   }
+  },
+  {
+   "frame": "F4",
+   "tori": {
+    "T_H": "E",
+    "T_S": "D",
+    "T_P": "C"
+   },
+   "rings": {
+    "K_H": {
+     "kind": "circle",
+     "centre": [
+      9.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "E",
+      "F"
+     ]
+    },
+    "K_S": {
+     "kind": "circle",
+     "centre": [
+      7.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "D",
+      "E"
+     ]
+    },
+    "K_P": {
+     "kind": "circle",
+     "centre": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "C",
+      "D"
+     ]
+    }
+   },
+   "named_cusps": {
+    "K_H": [
+     "T_H"
+    ],
+    "K_S": [
+     "T_S",
+     "T_H"
+    ],
+    "K_P": [
+     "T_P",
+     "T_S"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_H": 6.28318530711499,
+     "K_S": 6.28318530711499,
+     "K_P": 6.28318530711499
+    },
+    "cusp_pass": {
+     "K_H": {
+      "T_H": 5.66553889764798e-16
+     },
+     "K_S": {
+      "T_S": 5.66553889764798e-16,
+      "T_H": 0.0
+     },
+     "K_P": {
+      "T_P": 5.66553889764798e-16,
+      "T_S": 0.0
+     }
+    },
+    "tangent_at_cusp": {
+     "K_H": {
+      "T_H": 0.0
+     },
+     "K_S": {
+      "T_S": 0.0,
+      "T_H": 0.0
+     },
+     "K_P": {
+      "T_P": 0.0,
+      "T_S": 0.0
+     }
+    },
+    "ring_torus": [
+     {
+      "ring": "K_H",
+      "torus": "T_H",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.001250447162488425,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     },
+     {
+      "ring": "K_H",
+      "torus": "T_S",
+      "named_cusp": false,
+      "min_implicit_all": 2.0,
+      "min_implicit_outside_cusp_ball": 2.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 1.0
+     },
+     {
+      "ring": "K_H",
+      "torus": "T_P",
+      "named_cusp": false,
+      "min_implicit_all": 12.0,
+      "min_implicit_outside_cusp_ball": 12.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 3.0
+     },
+     {
+      "ring": "K_S",
+      "torus": "T_H",
+      "named_cusp": true,
+      "min_implicit_all": 0.0,
+      "min_implicit_outside_cusp_ball": 0.001250447162488471,
+      "excluded_radius": 0.05,
+      "ball_gap": -1.0
+     },
+     {
+      "ring": "K_S",
+      "torus": "T_S",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.001250447162488425,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     },
+     {
+      "ring": "K_S",
+      "torus": "T_P",
+      "named_cusp": false,
+      "min_implicit_all": 2.0,
+      "min_implicit_outside_cusp_ball": 2.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 1.0
+     },
+     {
+      "ring": "K_P",
+      "torus": "T_H",
+      "named_cusp": false,
+      "min_implicit_all": 2.0,
+      "min_implicit_outside_cusp_ball": 2.0,
+      "excluded_radius": 0.0,
+      "ball_gap": 1.0
+     },
+     {
+      "ring": "K_P",
+      "torus": "T_S",
+      "named_cusp": true,
+      "min_implicit_all": 0.0,
+      "min_implicit_outside_cusp_ball": 0.001250447162488471,
+      "excluded_radius": 0.05,
+      "ball_gap": -1.0
+     },
+     {
+      "ring": "K_P",
+      "torus": "T_P",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.001250447162488425,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     }
+    ],
+    "ring_ring": [
+     {
+      "a": "K_H",
+      "b": "K_S",
+      "shared_cusps": [
+       "T_H"
+      ],
+      "min_dist_outside": 0.002526086787965731,
+      "excluded_radius": 0.05
+     },
+     {
+      "a": "K_H",
+      "b": "K_P",
+      "shared_cusps": [],
+      "min_dist_outside": 2.0,
+      "excluded_radius": 0.05
+     },
+     {
+      "a": "K_S",
+      "b": "K_P",
+      "shared_cusps": [
+       "T_S"
+      ],
+      "min_dist_outside": 0.002526086787964843,
+      "excluded_radius": 0.05
+     }
+    ],
+    "torus_torus": [
+     {
+      "a": "T_H",
+      "b": "T_S",
+      "centre_distance": 2.0,
+      "relation": "boundary point contact at equator"
+     },
+     {
+      "a": "T_H",
+      "b": "T_P",
+      "centre_distance": 4.0,
+      "relation": "gap 2.000000"
+     },
+     {
+      "a": "T_S",
+      "b": "T_P",
+      "centre_distance": 2.0,
+      "relation": "boundary point contact at equator"
+     }
+    ],
+    "address_reading": {
+     "K_H": {
+      "balls_met": [
+       "E",
+       "F"
+      ],
+      "length_outside_standard_balls": 2.0944055743471752
+     },
+     "K_S": {
+      "balls_met": [
+       "D",
+       "E"
+      ],
+      "length_outside_standard_balls": 2.0944055743471743
+     },
+     "K_P": {
+      "balls_met": [
+       "C",
+       "D"
+      ],
+      "length_outside_standard_balls": 2.0944055743471743
+     }
+    },
+    "front_absence": null,
+    "unique_longitudinal": [
+     "C",
+     "D",
+     "E",
+     "F"
+    ]
+   }
+  }
+ ],
+ "single": [
+  {
+   "frame": "F0",
+   "tori": {
+    "T_Q": "C"
+   },
+   "rings": {
+    "K_Q": {
+     "kind": "circle",
+     "centre": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "C",
+      "D"
+     ]
+    }
+   },
+   "named_cusps": {
+    "K_Q": [
+     "T_Q"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_Q": 6.28318530711499
+    },
+    "cusp_pass": {
+     "K_Q": {
+      "T_Q": 5.66553889764798e-16
+     }
+    },
+    "tangent_at_cusp": {
+     "K_Q": {
+      "T_Q": 0.0
+     }
+    },
+    "ring_torus": [
+     {
+      "ring": "K_Q",
+      "torus": "T_Q",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.001250447162488425,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     }
+    ],
+    "ring_ring": [],
+    "torus_torus": [],
+    "address_reading": {
+     "K_Q": {
+      "balls_met": [
+       "C",
+       "D"
+      ],
+      "length_outside_standard_balls": 2.0944055743471743
+     }
+    },
+    "front_absence": null,
+    "unique_longitudinal": [
+     "C",
+     "D"
+    ]
+   }
+  },
+  {
+   "frame": "F1",
+   "tori": {
+    "T_Q": "D"
+   },
+   "rings": {
+    "K_Q": {
+     "kind": "circle",
+     "centre": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "C",
+      "D"
+     ]
+    }
+   },
+   "named_cusps": {
+    "K_Q": [
+     "T_Q"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_Q": 6.28318530711499
+    },
+    "cusp_pass": {
+     "K_Q": {
+      "T_Q": 0.0
+     }
+    },
+    "tangent_at_cusp": {
+     "K_Q": {
+      "T_Q": 0.0
+     }
+    },
+    "ring_torus": [
+     {
+      "ring": "K_Q",
+      "torus": "T_Q",
+      "named_cusp": true,
+      "min_implicit_all": 0.0,
+      "min_implicit_outside_cusp_ball": 0.001250447162488471,
+      "excluded_radius": 0.05,
+      "ball_gap": -1.0
+     }
+    ],
+    "ring_ring": [],
+    "torus_torus": [],
+    "address_reading": {
+     "K_Q": {
+      "balls_met": [
+       "C",
+       "D"
+      ],
+      "length_outside_standard_balls": 2.0944055743471743
+     }
+    },
+    "front_absence": null,
+    "unique_longitudinal": [
+     "C",
+     "D"
+    ]
+   }
+  },
+  {
+   "frame": "F2",
+   "tori": {
+    "T_Q": "D"
+   },
+   "rings": {
+    "K_Q": {
+     "kind": "circle",
+     "centre": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "C",
+      "D"
+     ]
+    }
+   },
+   "named_cusps": {
+    "K_Q": [
+     "T_Q"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_Q": 6.28318530711499
+    },
+    "cusp_pass": {
+     "K_Q": {
+      "T_Q": 0.0
+     }
+    },
+    "tangent_at_cusp": {
+     "K_Q": {
+      "T_Q": 0.0
+     }
+    },
+    "ring_torus": [
+     {
+      "ring": "K_Q",
+      "torus": "T_Q",
+      "named_cusp": true,
+      "min_implicit_all": 0.0,
+      "min_implicit_outside_cusp_ball": 0.001250447162488471,
+      "excluded_radius": 0.05,
+      "ball_gap": -1.0
+     }
+    ],
+    "ring_ring": [],
+    "torus_torus": [],
+    "address_reading": {
+     "K_Q": {
+      "balls_met": [
+       "C",
+       "D"
+      ],
+      "length_outside_standard_balls": 2.0944055743471743
+     }
+    },
+    "front_absence": null,
+    "unique_longitudinal": [
+     "C",
+     "D"
+    ]
+   }
+  },
+  {
+   "frame": "F3",
+   "tori": {
+    "T_Q": "C"
+   },
+   "rings": {
+    "K_Q": {
+     "kind": "circle",
+     "centre": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "C",
+      "D"
+     ]
+    }
+   },
+   "named_cusps": {
+    "K_Q": [
+     "T_Q"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_Q": 6.28318530711499
+    },
+    "cusp_pass": {
+     "K_Q": {
+      "T_Q": 5.66553889764798e-16
+     }
+    },
+    "tangent_at_cusp": {
+     "K_Q": {
+      "T_Q": 0.0
+     }
+    },
+    "ring_torus": [
+     {
+      "ring": "K_Q",
+      "torus": "T_Q",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.001250447162488425,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     }
+    ],
+    "ring_ring": [],
+    "torus_torus": [],
+    "address_reading": {
+     "K_Q": {
+      "balls_met": [
+       "C",
+       "D"
+      ],
+      "length_outside_standard_balls": 2.0944055743471743
+     }
+    },
+    "front_absence": null,
+    "unique_longitudinal": [
+     "C",
+     "D"
+    ]
+   }
+  },
+  {
+   "frame": "F4",
+   "tori": {
+    "T_Q": "C"
+   },
+   "rings": {
+    "K_Q": {
+     "kind": "circle",
+     "centre": [
+      5.0,
+      0.0,
+      0.0
+     ],
+     "radius": 1.0,
+     "span": [
+      "C",
+      "D"
+     ]
+    }
+   },
+   "named_cusps": {
+    "K_Q": [
+     "T_Q"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_Q": 6.28318530711499
+    },
+    "cusp_pass": {
+     "K_Q": {
+      "T_Q": 5.66553889764798e-16
+     }
+    },
+    "tangent_at_cusp": {
+     "K_Q": {
+      "T_Q": 0.0
+     }
+    },
+    "ring_torus": [
+     {
+      "ring": "K_Q",
+      "torus": "T_Q",
+      "named_cusp": true,
+      "min_implicit_all": 3.2098331000762286e-31,
+      "min_implicit_outside_cusp_ball": 0.001250447162488425,
+      "excluded_radius": 0.05,
+      "ball_gap": -0.9999999999999994
+     }
+    ],
+    "ring_ring": [],
+    "torus_torus": [],
+    "address_reading": {
+     "K_Q": {
+      "balls_met": [
+       "C",
+       "D"
+      ],
+      "length_outside_standard_balls": 2.0944055743471743
+     }
+    },
+    "front_absence": null,
+    "unique_longitudinal": [
+     "C",
+     "D"
+    ]
+   }
+  }
+ ],
+ "address_model": [
+  {
+   "frame": "F0",
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "P_nepr": null,
+   "own": {
+    "T_H": [
+     "C",
+     "D"
+    ],
+    "T_S": [
+     "B",
+     "C"
+    ],
+    "T_P": [
+     "A",
+     "B"
+    ]
+   },
+   "unique": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "count": 4
+  },
+  {
+   "frame": "F1",
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "P_nepr": true,
+   "own": {
+    "T_H": [
+     "D"
+    ],
+    "T_S": [
+     "C",
+     "D"
+    ],
+    "T_P": [
+     "B",
+     "C"
+    ]
+   },
+   "unique": [
+    "B",
+    "C",
+    "D"
+   ],
+   "count": 3,
+   "torus_event": true,
+   "ring_event_H": false,
+   "released": [
+    "A"
+   ],
+   "attached": []
+  },
+  {
+   "frame": "F2",
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "P_nepr": true,
+   "own": {
+    "T_H": [
+     "D",
+     "E"
+    ],
+    "T_S": [
+     "C",
+     "D"
+    ],
+    "T_P": [
+     "B",
+     "C"
+    ]
+   },
+   "unique": [
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "count": 4,
+   "torus_event": false,
+   "ring_event_H": true,
+   "released": [],
+   "attached": [
+    "E"
+   ]
+  },
+  {
+   "frame": "F3",
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "P_nepr": true,
+   "own": {
+    "T_H": [
+     "E"
+    ],
+    "T_S": [
+     "D",
+     "E"
+    ],
+    "T_P": [
+     "C",
+     "D"
+    ]
+   },
+   "unique": [
+    "C",
+    "D",
+    "E"
+   ],
+   "count": 3,
+   "torus_event": true,
+   "ring_event_H": false,
+   "released": [
+    "B"
+   ],
+   "attached": []
+  },
+  {
+   "frame": "F4",
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "P_nepr": true,
+   "own": {
+    "T_H": [
+     "E",
+     "F"
+    ],
+    "T_S": [
+     "D",
+     "E"
+    ],
+    "T_P": [
+     "C",
+     "D"
+    ]
+   },
+   "unique": [
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "count": 4,
+   "torus_event": false,
+   "ring_event_H": true,
+   "released": [],
+   "attached": [
+    "F"
+   ]
+  }
+ ],
+ "rejected_v01_locus": {
+  "max_R": 1.605565551125436,
+  "length_outside_own_ball": 4.239614933761507,
+  "verdict": "leaves the own closed ball |X-O|<=R; rejected (DS-B09-A1)"
+ },
+ "surface_witness": {
+  "k": 1.578247006584918,
+  "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta",
+  "length_exact_integral": 6.283185307179585
+ }
+}
