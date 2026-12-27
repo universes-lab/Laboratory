@@ -1,0 +1,4810 @@
+{
+ "source": "DS-B10 stand Photon_Bundle_Vibrohod_Study_v0_1 (Claude_B, 27.12.2026); thread frames = DS-B09-A1 v0.2",
+ "R": 1,
+ "axes_yz": {
+  "A": [
+   0,
+   0
+  ],
+  "B": [
+   2.5,
+   0
+  ],
+  "C": [
+   1.25,
+   2.1650635094610964
+  ]
+ },
+ "axis_distance": 2.5,
+ "address_step": 2,
+ "addresses": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "torus": "horn torus, axis z, R/2 + R/2, cusp at the address centre",
+ "inter_thread_links": "none (no cusp links, no edges, membranes, common volume or springs)",
+ "status": "conditional sparse bundle for demonstration; distance 2.5R is a test triangle, not a physical packing or photon thickness; phase is a given condition, not derived; counts are unique longitudinal addresses, not whole own cells; no speed/frequency/spin/energy",
+ "modes": {
+  "common": {
+   "name": "Совпавшая фаза",
+   "local_ticks": "t_A=t_B=t_C=n",
+   "frames": [
+    {
+     "n": 0,
+     "threads": {
+      "A": {
+       "t": 0,
+       "s": 0,
+       "phase": "исходный кадр",
+       "tori": {
+        "A:T_P": {
+         "address": 0,
+         "cusp": [
+          0,
+          0,
+          0
+         ]
+        },
+        "A:T_S": {
+         "address": 1,
+         "cusp": [
+          2,
+          0,
+          0
+         ]
+        },
+        "A:T_H": {
+         "address": 2,
+         "cusp": [
+          4,
+          0,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "A:K_P": {
+         "kind": "circle",
+         "centre": [
+          1,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          0,
+          1
+         ]
+        },
+        "A:K_S": {
+         "kind": "circle",
+         "centre": [
+          3,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "A:K_H": {
+         "kind": "circle",
+         "centre": [
+          5,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        }
+       },
+       "named_cusps": {
+        "A:T_P": [
+         "A:K_P"
+        ],
+        "A:T_S": [
+         "A:K_P",
+         "A:K_S"
+        ],
+        "A:T_H": [
+         "A:K_S",
+         "A:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "B": {
+       "t": 0,
+       "s": 0,
+       "phase": "исходный кадр",
+       "tori": {
+        "B:T_P": {
+         "address": 0,
+         "cusp": [
+          0,
+          2.5,
+          0
+         ]
+        },
+        "B:T_S": {
+         "address": 1,
+         "cusp": [
+          2,
+          2.5,
+          0
+         ]
+        },
+        "B:T_H": {
+         "address": 2,
+         "cusp": [
+          4,
+          2.5,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "B:K_P": {
+         "kind": "circle",
+         "centre": [
+          1,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          0,
+          1
+         ]
+        },
+        "B:K_S": {
+         "kind": "circle",
+         "centre": [
+          3,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "B:K_H": {
+         "kind": "circle",
+         "centre": [
+          5,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        }
+       },
+       "named_cusps": {
+        "B:T_P": [
+         "B:K_P"
+        ],
+        "B:T_S": [
+         "B:K_P",
+         "B:K_S"
+        ],
+        "B:T_H": [
+         "B:K_S",
+         "B:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "C": {
+       "t": 0,
+       "s": 0,
+       "phase": "исходный кадр",
+       "tori": {
+        "C:T_P": {
+         "address": 0,
+         "cusp": [
+          0,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_S": {
+         "address": 1,
+         "cusp": [
+          2,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_H": {
+         "address": 2,
+         "cusp": [
+          4,
+          1.25,
+          2.1650635094610964
+         ]
+        }
+       },
+       "rings": {
+        "C:K_P": {
+         "kind": "circle",
+         "centre": [
+          1,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          0,
+          1
+         ]
+        },
+        "C:K_S": {
+         "kind": "circle",
+         "centre": [
+          3,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "C:K_H": {
+         "kind": "circle",
+         "centre": [
+          5,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        }
+       },
+       "named_cusps": {
+        "C:T_P": [
+         "C:K_P"
+        ],
+        "C:T_S": [
+         "C:K_P",
+         "C:K_S"
+        ],
+        "C:T_H": [
+         "C:K_S",
+         "C:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "count": 4,
+       "witness": null
+      }
+     },
+     "total_unique": 12,
+     "inter_thread": [
+      {
+       "pair": "AB",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 2.5,
+       "ringTorus": 1.5,
+       "torusTorus": 0.5,
+       "ballBall": 0.5,
+       "ringForeignCusp": 2.5
+      },
+      {
+       "pair": "AC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      },
+      {
+       "pair": "BC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      }
+     ]
+    },
+    {
+     "n": 1,
+     "threads": {
+      "A": {
+       "t": 1,
+       "s": 1,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "A:T_P": {
+         "address": 1,
+         "cusp": [
+          2,
+          0,
+          0
+         ]
+        },
+        "A:T_S": {
+         "address": 2,
+         "cusp": [
+          4,
+          0,
+          0
+         ]
+        },
+        "A:T_H": {
+         "address": 3,
+         "cusp": [
+          6,
+          0,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "A:K_P": {
+         "kind": "circle",
+         "centre": [
+          3,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "A:K_S": {
+         "kind": "circle",
+         "centre": [
+          5,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "A:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          6,
+          0,
+          0
+         ],
+         "address": 3,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "A:T_P": [
+         "A:K_P"
+        ],
+        "A:T_S": [
+         "A:K_P",
+         "A:K_S"
+        ],
+        "A:T_H": [
+         "A:K_S",
+         "A:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        1,
+        2,
+        3
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 5.551115123125783e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.05025067447448817,
+        "tangentClose": 2.942091015256665e-14,
+        "tangentZ": 1.249000902703301e-13
+       }
+      },
+      "B": {
+       "t": 1,
+       "s": 1,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "B:T_P": {
+         "address": 1,
+         "cusp": [
+          2,
+          2.5,
+          0
+         ]
+        },
+        "B:T_S": {
+         "address": 2,
+         "cusp": [
+          4,
+          2.5,
+          0
+         ]
+        },
+        "B:T_H": {
+         "address": 3,
+         "cusp": [
+          6,
+          2.5,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "B:K_P": {
+         "kind": "circle",
+         "centre": [
+          3,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "B:K_S": {
+         "kind": "circle",
+         "centre": [
+          5,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "B:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          6,
+          2.5,
+          0
+         ],
+         "address": 3,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "B:T_P": [
+         "B:K_P"
+        ],
+        "B:T_S": [
+         "B:K_P",
+         "B:K_S"
+        ],
+        "B:T_H": [
+         "B:K_S",
+         "B:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        1,
+        2,
+        3
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 5.551115123125783e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.05025067447448817,
+        "tangentClose": 2.942091015256665e-14,
+        "tangentZ": 1.249000902703301e-13
+       }
+      },
+      "C": {
+       "t": 1,
+       "s": 1,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "C:T_P": {
+         "address": 1,
+         "cusp": [
+          2,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_S": {
+         "address": 2,
+         "cusp": [
+          4,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_H": {
+         "address": 3,
+         "cusp": [
+          6,
+          1.25,
+          2.1650635094610964
+         ]
+        }
+       },
+       "rings": {
+        "C:K_P": {
+         "kind": "circle",
+         "centre": [
+          3,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "C:K_S": {
+         "kind": "circle",
+         "centre": [
+          5,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "C:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          6,
+          1.25,
+          2.1650635094610964
+         ],
+         "address": 3,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "C:T_P": [
+         "C:K_P"
+        ],
+        "C:T_S": [
+         "C:K_P",
+         "C:K_S"
+        ],
+        "C:T_H": [
+         "C:K_S",
+         "C:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        1,
+        2,
+        3
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 5.551115123125783e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.050250674474488076,
+        "tangentClose": 2.964295475749168e-14,
+        "tangentZ": 1.2501111257279263e-13
+       }
+      }
+     },
+     "total_unique": 9,
+     "inter_thread": [
+      {
+       "pair": "AB",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2084331704920168,
+       "ringTorus": 0.5,
+       "torusTorus": 0.5,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.5
+      },
+      {
+       "pair": "AC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.1177867630855114,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      },
+      {
+       "pair": "BC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.1661832940635477,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "threads": {
+      "A": {
+       "t": 2,
+       "s": 1,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "A:T_P": {
+         "address": 1,
+         "cusp": [
+          2,
+          0,
+          0
+         ]
+        },
+        "A:T_S": {
+         "address": 2,
+         "cusp": [
+          4,
+          0,
+          0
+         ]
+        },
+        "A:T_H": {
+         "address": 3,
+         "cusp": [
+          6,
+          0,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "A:K_P": {
+         "kind": "circle",
+         "centre": [
+          3,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "A:K_S": {
+         "kind": "circle",
+         "centre": [
+          5,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "A:K_H": {
+         "kind": "circle",
+         "centre": [
+          7,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        }
+       },
+       "named_cusps": {
+        "A:T_P": [
+         "A:K_P"
+        ],
+        "A:T_S": [
+         "A:K_P",
+         "A:K_S"
+        ],
+        "A:T_H": [
+         "A:K_S",
+         "A:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "B": {
+       "t": 2,
+       "s": 1,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "B:T_P": {
+         "address": 1,
+         "cusp": [
+          2,
+          2.5,
+          0
+         ]
+        },
+        "B:T_S": {
+         "address": 2,
+         "cusp": [
+          4,
+          2.5,
+          0
+         ]
+        },
+        "B:T_H": {
+         "address": 3,
+         "cusp": [
+          6,
+          2.5,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "B:K_P": {
+         "kind": "circle",
+         "centre": [
+          3,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "B:K_S": {
+         "kind": "circle",
+         "centre": [
+          5,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "B:K_H": {
+         "kind": "circle",
+         "centre": [
+          7,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        }
+       },
+       "named_cusps": {
+        "B:T_P": [
+         "B:K_P"
+        ],
+        "B:T_S": [
+         "B:K_P",
+         "B:K_S"
+        ],
+        "B:T_H": [
+         "B:K_S",
+         "B:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "C": {
+       "t": 2,
+       "s": 1,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "C:T_P": {
+         "address": 1,
+         "cusp": [
+          2,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_S": {
+         "address": 2,
+         "cusp": [
+          4,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_H": {
+         "address": 3,
+         "cusp": [
+          6,
+          1.25,
+          2.1650635094610964
+         ]
+        }
+       },
+       "rings": {
+        "C:K_P": {
+         "kind": "circle",
+         "centre": [
+          3,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "C:K_S": {
+         "kind": "circle",
+         "centre": [
+          5,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "C:K_H": {
+         "kind": "circle",
+         "centre": [
+          7,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        }
+       },
+       "named_cusps": {
+        "C:T_P": [
+         "C:K_P"
+        ],
+        "C:T_S": [
+         "C:K_P",
+         "C:K_S"
+        ],
+        "C:T_H": [
+         "C:K_S",
+         "C:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "count": 4,
+       "witness": null
+      }
+     },
+     "total_unique": 12,
+     "inter_thread": [
+      {
+       "pair": "AB",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 2.5,
+       "ringTorus": 1.5,
+       "torusTorus": 0.5,
+       "ballBall": 0.5,
+       "ringForeignCusp": 2.5
+      },
+      {
+       "pair": "AC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      },
+      {
+       "pair": "BC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "threads": {
+      "A": {
+       "t": 3,
+       "s": 2,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "A:T_P": {
+         "address": 2,
+         "cusp": [
+          4,
+          0,
+          0
+         ]
+        },
+        "A:T_S": {
+         "address": 3,
+         "cusp": [
+          6,
+          0,
+          0
+         ]
+        },
+        "A:T_H": {
+         "address": 4,
+         "cusp": [
+          8,
+          0,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "A:K_P": {
+         "kind": "circle",
+         "centre": [
+          5,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "A:K_S": {
+         "kind": "circle",
+         "centre": [
+          7,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "A:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          8,
+          0,
+          0
+         ],
+         "address": 4,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "A:T_P": [
+         "A:K_P"
+        ],
+        "A:T_S": [
+         "A:K_P",
+         "A:K_S"
+        ],
+        "A:T_H": [
+         "A:K_S",
+         "A:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        2,
+        3,
+        4
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 8.98586760555986e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.05025067447448804,
+        "tangentClose": 2.964295475749168e-14,
+        "tangentZ": 1.249000902703301e-13
+       }
+      },
+      "B": {
+       "t": 3,
+       "s": 2,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "B:T_P": {
+         "address": 2,
+         "cusp": [
+          4,
+          2.5,
+          0
+         ]
+        },
+        "B:T_S": {
+         "address": 3,
+         "cusp": [
+          6,
+          2.5,
+          0
+         ]
+        },
+        "B:T_H": {
+         "address": 4,
+         "cusp": [
+          8,
+          2.5,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "B:K_P": {
+         "kind": "circle",
+         "centre": [
+          5,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "B:K_S": {
+         "kind": "circle",
+         "centre": [
+          7,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "B:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          8,
+          2.5,
+          0
+         ],
+         "address": 4,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "B:T_P": [
+         "B:K_P"
+        ],
+        "B:T_S": [
+         "B:K_P",
+         "B:K_S"
+        ],
+        "B:T_H": [
+         "B:K_S",
+         "B:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        2,
+        3,
+        4
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 9.063523586164135e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.05025067447448804,
+        "tangentClose": 2.964295475749168e-14,
+        "tangentZ": 1.249000902703301e-13
+       }
+      },
+      "C": {
+       "t": 3,
+       "s": 2,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "C:T_P": {
+         "address": 2,
+         "cusp": [
+          4,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_S": {
+         "address": 3,
+         "cusp": [
+          6,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_H": {
+         "address": 4,
+         "cusp": [
+          8,
+          1.25,
+          2.1650635094610964
+         ]
+        }
+       },
+       "rings": {
+        "C:K_P": {
+         "kind": "circle",
+         "centre": [
+          5,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "C:K_S": {
+         "kind": "circle",
+         "centre": [
+          7,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "C:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          8,
+          1.25,
+          2.1650635094610964
+         ],
+         "address": 4,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "C:T_P": [
+         "C:K_P"
+        ],
+        "C:T_S": [
+         "C:K_P",
+         "C:K_S"
+        ],
+        "C:T_H": [
+         "C:K_S",
+         "C:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        2,
+        3,
+        4
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 8.977193988179977e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.050250674474487944,
+        "tangentClose": 2.9753977059954195e-14,
+        "tangentZ": 1.2501111257279263e-13
+       }
+      }
+     },
+     "total_unique": 9,
+     "inter_thread": [
+      {
+       "pair": "AB",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2084331704920168,
+       "ringTorus": 0.5,
+       "torusTorus": 0.5,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.5
+      },
+      {
+       "pair": "AC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.1177867630855114,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      },
+      {
+       "pair": "BC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.1661832940635477,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "threads": {
+      "A": {
+       "t": 4,
+       "s": 2,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "A:T_P": {
+         "address": 2,
+         "cusp": [
+          4,
+          0,
+          0
+         ]
+        },
+        "A:T_S": {
+         "address": 3,
+         "cusp": [
+          6,
+          0,
+          0
+         ]
+        },
+        "A:T_H": {
+         "address": 4,
+         "cusp": [
+          8,
+          0,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "A:K_P": {
+         "kind": "circle",
+         "centre": [
+          5,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "A:K_S": {
+         "kind": "circle",
+         "centre": [
+          7,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "A:K_H": {
+         "kind": "circle",
+         "centre": [
+          9,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        }
+       },
+       "named_cusps": {
+        "A:T_P": [
+         "A:K_P"
+        ],
+        "A:T_S": [
+         "A:K_P",
+         "A:K_S"
+        ],
+        "A:T_H": [
+         "A:K_S",
+         "A:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        2,
+        3,
+        4,
+        5
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "B": {
+       "t": 4,
+       "s": 2,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "B:T_P": {
+         "address": 2,
+         "cusp": [
+          4,
+          2.5,
+          0
+         ]
+        },
+        "B:T_S": {
+         "address": 3,
+         "cusp": [
+          6,
+          2.5,
+          0
+         ]
+        },
+        "B:T_H": {
+         "address": 4,
+         "cusp": [
+          8,
+          2.5,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "B:K_P": {
+         "kind": "circle",
+         "centre": [
+          5,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "B:K_S": {
+         "kind": "circle",
+         "centre": [
+          7,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "B:K_H": {
+         "kind": "circle",
+         "centre": [
+          9,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        }
+       },
+       "named_cusps": {
+        "B:T_P": [
+         "B:K_P"
+        ],
+        "B:T_S": [
+         "B:K_P",
+         "B:K_S"
+        ],
+        "B:T_H": [
+         "B:K_S",
+         "B:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        2,
+        3,
+        4,
+        5
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "C": {
+       "t": 4,
+       "s": 2,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "C:T_P": {
+         "address": 2,
+         "cusp": [
+          4,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_S": {
+         "address": 3,
+         "cusp": [
+          6,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_H": {
+         "address": 4,
+         "cusp": [
+          8,
+          1.25,
+          2.1650635094610964
+         ]
+        }
+       },
+       "rings": {
+        "C:K_P": {
+         "kind": "circle",
+         "centre": [
+          5,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "C:K_S": {
+         "kind": "circle",
+         "centre": [
+          7,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "C:K_H": {
+         "kind": "circle",
+         "centre": [
+          9,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        }
+       },
+       "named_cusps": {
+        "C:T_P": [
+         "C:K_P"
+        ],
+        "C:T_S": [
+         "C:K_P",
+         "C:K_S"
+        ],
+        "C:T_H": [
+         "C:K_S",
+         "C:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        2,
+        3,
+        4,
+        5
+       ],
+       "count": 4,
+       "witness": null
+      }
+     },
+     "total_unique": 12,
+     "inter_thread": [
+      {
+       "pair": "AB",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 2.5,
+       "ringTorus": 1.5,
+       "torusTorus": 0.5,
+       "ballBall": 0.5,
+       "ringForeignCusp": 2.5
+      },
+      {
+       "pair": "AC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674974,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      },
+      {
+       "pair": "BC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674974,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "threads": {
+      "A": {
+       "t": 5,
+       "s": 3,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "A:T_P": {
+         "address": 3,
+         "cusp": [
+          6,
+          0,
+          0
+         ]
+        },
+        "A:T_S": {
+         "address": 4,
+         "cusp": [
+          8,
+          0,
+          0
+         ]
+        },
+        "A:T_H": {
+         "address": 5,
+         "cusp": [
+          10,
+          0,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "A:K_P": {
+         "kind": "circle",
+         "centre": [
+          7,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "A:K_S": {
+         "kind": "circle",
+         "centre": [
+          9,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        },
+        "A:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          10,
+          0,
+          0
+         ],
+         "address": 5,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "A:T_P": [
+         "A:K_P"
+        ],
+        "A:T_S": [
+         "A:K_P",
+         "A:K_S"
+        ],
+        "A:T_H": [
+         "A:K_S",
+         "A:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        3,
+        4,
+        5
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 8.98586760555986e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.05025067447448804,
+        "tangentClose": 2.9976021664879227e-14,
+        "tangentZ": 1.2601031329495527e-13
+       }
+      },
+      "B": {
+       "t": 5,
+       "s": 3,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "B:T_P": {
+         "address": 3,
+         "cusp": [
+          6,
+          2.5,
+          0
+         ]
+        },
+        "B:T_S": {
+         "address": 4,
+         "cusp": [
+          8,
+          2.5,
+          0
+         ]
+        },
+        "B:T_H": {
+         "address": 5,
+         "cusp": [
+          10,
+          2.5,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "B:K_P": {
+         "kind": "circle",
+         "centre": [
+          7,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "B:K_S": {
+         "kind": "circle",
+         "centre": [
+          9,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        },
+        "B:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          10,
+          2.5,
+          0
+         ],
+         "address": 5,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "B:T_P": [
+         "B:K_P"
+        ],
+        "B:T_S": [
+         "B:K_P",
+         "B:K_S"
+        ],
+        "B:T_H": [
+         "B:K_S",
+         "B:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        3,
+        4,
+        5
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 9.063523586164135e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.05025067447448804,
+        "tangentClose": 2.9976021664879227e-14,
+        "tangentZ": 1.2601031329495527e-13
+       }
+      },
+      "C": {
+       "t": 5,
+       "s": 3,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "C:T_P": {
+         "address": 3,
+         "cusp": [
+          6,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_S": {
+         "address": 4,
+         "cusp": [
+          8,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_H": {
+         "address": 5,
+         "cusp": [
+          10,
+          1.25,
+          2.1650635094610964
+         ]
+        }
+       },
+       "rings": {
+        "C:K_P": {
+         "kind": "circle",
+         "centre": [
+          7,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "C:K_S": {
+         "kind": "circle",
+         "centre": [
+          9,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        },
+        "C:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          10,
+          1.25,
+          2.1650635094610964
+         ],
+         "address": 5,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "C:T_P": [
+         "C:K_P"
+        ],
+        "C:T_S": [
+         "C:K_P",
+         "C:K_S"
+        ],
+        "C:T_H": [
+         "C:K_S",
+         "C:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        3,
+        4,
+        5
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 9.124645483638005e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.050250674474487944,
+        "tangentClose": 2.9976021664879227e-14,
+        "tangentZ": 1.2601031329495527e-13
+       }
+      }
+     },
+     "total_unique": 9,
+     "inter_thread": [
+      {
+       "pair": "AB",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2084331704920168,
+       "ringTorus": 0.5,
+       "torusTorus": 0.5,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.5
+      },
+      {
+       "pair": "AC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.1177867630855112,
+       "ringTorus": 1.0278035183674974,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      },
+      {
+       "pair": "BC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.1661832940635477,
+       "ringTorus": 1.0278035183674974,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "threads": {
+      "A": {
+       "t": 6,
+       "s": 3,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "A:T_P": {
+         "address": 3,
+         "cusp": [
+          6,
+          0,
+          0
+         ]
+        },
+        "A:T_S": {
+         "address": 4,
+         "cusp": [
+          8,
+          0,
+          0
+         ]
+        },
+        "A:T_H": {
+         "address": 5,
+         "cusp": [
+          10,
+          0,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "A:K_P": {
+         "kind": "circle",
+         "centre": [
+          7,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "A:K_S": {
+         "kind": "circle",
+         "centre": [
+          9,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        },
+        "A:K_H": {
+         "kind": "circle",
+         "centre": [
+          11,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          5,
+          6
+         ]
+        }
+       },
+       "named_cusps": {
+        "A:T_P": [
+         "A:K_P"
+        ],
+        "A:T_S": [
+         "A:K_P",
+         "A:K_S"
+        ],
+        "A:T_H": [
+         "A:K_S",
+         "A:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        3,
+        4,
+        5,
+        6
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "B": {
+       "t": 6,
+       "s": 3,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "B:T_P": {
+         "address": 3,
+         "cusp": [
+          6,
+          2.5,
+          0
+         ]
+        },
+        "B:T_S": {
+         "address": 4,
+         "cusp": [
+          8,
+          2.5,
+          0
+         ]
+        },
+        "B:T_H": {
+         "address": 5,
+         "cusp": [
+          10,
+          2.5,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "B:K_P": {
+         "kind": "circle",
+         "centre": [
+          7,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "B:K_S": {
+         "kind": "circle",
+         "centre": [
+          9,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        },
+        "B:K_H": {
+         "kind": "circle",
+         "centre": [
+          11,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          5,
+          6
+         ]
+        }
+       },
+       "named_cusps": {
+        "B:T_P": [
+         "B:K_P"
+        ],
+        "B:T_S": [
+         "B:K_P",
+         "B:K_S"
+        ],
+        "B:T_H": [
+         "B:K_S",
+         "B:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        3,
+        4,
+        5,
+        6
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "C": {
+       "t": 6,
+       "s": 3,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "C:T_P": {
+         "address": 3,
+         "cusp": [
+          6,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_S": {
+         "address": 4,
+         "cusp": [
+          8,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_H": {
+         "address": 5,
+         "cusp": [
+          10,
+          1.25,
+          2.1650635094610964
+         ]
+        }
+       },
+       "rings": {
+        "C:K_P": {
+         "kind": "circle",
+         "centre": [
+          7,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "C:K_S": {
+         "kind": "circle",
+         "centre": [
+          9,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        },
+        "C:K_H": {
+         "kind": "circle",
+         "centre": [
+          11,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          5,
+          6
+         ]
+        }
+       },
+       "named_cusps": {
+        "C:T_P": [
+         "C:K_P"
+        ],
+        "C:T_S": [
+         "C:K_P",
+         "C:K_S"
+        ],
+        "C:T_H": [
+         "C:K_S",
+         "C:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        3,
+        4,
+        5,
+        6
+       ],
+       "count": 4,
+       "witness": null
+      }
+     },
+     "total_unique": 12,
+     "inter_thread": [
+      {
+       "pair": "AB",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 2.5,
+       "ringTorus": 1.5,
+       "torusTorus": 0.5,
+       "ballBall": 0.5,
+       "ringForeignCusp": 2.5
+      },
+      {
+       "pair": "AC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674974,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      },
+      {
+       "pair": "BC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674974,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      }
+     ]
+    }
+   ],
+   "shift_x_first_to_last": {
+    "A": 6,
+    "B": 6,
+    "C": 6
+   }
+  },
+  "shift": {
+   "name": "Сдвиг на один такт (C: t = n + 1)",
+   "local_ticks": "t_A=t_B=n, t_C=n+1",
+   "frames": [
+    {
+     "n": 0,
+     "threads": {
+      "A": {
+       "t": 0,
+       "s": 0,
+       "phase": "исходный кадр",
+       "tori": {
+        "A:T_P": {
+         "address": 0,
+         "cusp": [
+          0,
+          0,
+          0
+         ]
+        },
+        "A:T_S": {
+         "address": 1,
+         "cusp": [
+          2,
+          0,
+          0
+         ]
+        },
+        "A:T_H": {
+         "address": 2,
+         "cusp": [
+          4,
+          0,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "A:K_P": {
+         "kind": "circle",
+         "centre": [
+          1,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          0,
+          1
+         ]
+        },
+        "A:K_S": {
+         "kind": "circle",
+         "centre": [
+          3,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "A:K_H": {
+         "kind": "circle",
+         "centre": [
+          5,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        }
+       },
+       "named_cusps": {
+        "A:T_P": [
+         "A:K_P"
+        ],
+        "A:T_S": [
+         "A:K_P",
+         "A:K_S"
+        ],
+        "A:T_H": [
+         "A:K_S",
+         "A:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "B": {
+       "t": 0,
+       "s": 0,
+       "phase": "исходный кадр",
+       "tori": {
+        "B:T_P": {
+         "address": 0,
+         "cusp": [
+          0,
+          2.5,
+          0
+         ]
+        },
+        "B:T_S": {
+         "address": 1,
+         "cusp": [
+          2,
+          2.5,
+          0
+         ]
+        },
+        "B:T_H": {
+         "address": 2,
+         "cusp": [
+          4,
+          2.5,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "B:K_P": {
+         "kind": "circle",
+         "centre": [
+          1,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          0,
+          1
+         ]
+        },
+        "B:K_S": {
+         "kind": "circle",
+         "centre": [
+          3,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "B:K_H": {
+         "kind": "circle",
+         "centre": [
+          5,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        }
+       },
+       "named_cusps": {
+        "B:T_P": [
+         "B:K_P"
+        ],
+        "B:T_S": [
+         "B:K_P",
+         "B:K_S"
+        ],
+        "B:T_H": [
+         "B:K_S",
+         "B:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "C": {
+       "t": 1,
+       "s": 1,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "C:T_P": {
+         "address": 1,
+         "cusp": [
+          2,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_S": {
+         "address": 2,
+         "cusp": [
+          4,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_H": {
+         "address": 3,
+         "cusp": [
+          6,
+          1.25,
+          2.1650635094610964
+         ]
+        }
+       },
+       "rings": {
+        "C:K_P": {
+         "kind": "circle",
+         "centre": [
+          3,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "C:K_S": {
+         "kind": "circle",
+         "centre": [
+          5,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "C:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          6,
+          1.25,
+          2.1650635094610964
+         ],
+         "address": 3,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "C:T_P": [
+         "C:K_P"
+        ],
+        "C:T_S": [
+         "C:K_P",
+         "C:K_S"
+        ],
+        "C:T_H": [
+         "C:K_S",
+         "C:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        1,
+        2,
+        3
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 5.551115123125783e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.050250674474488076,
+        "tangentClose": 2.964295475749168e-14,
+        "tangentZ": 1.2501111257279263e-13
+       }
+      }
+     },
+     "total_unique": 11,
+     "inter_thread": [
+      {
+       "pair": "AB",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 2.5,
+       "ringTorus": 1.5,
+       "torusTorus": 0.5,
+       "ballBall": 0.5,
+       "ringForeignCusp": 2.5
+      },
+      {
+       "pair": "AC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      },
+      {
+       "pair": "BC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      }
+     ]
+    },
+    {
+     "n": 1,
+     "threads": {
+      "A": {
+       "t": 1,
+       "s": 1,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "A:T_P": {
+         "address": 1,
+         "cusp": [
+          2,
+          0,
+          0
+         ]
+        },
+        "A:T_S": {
+         "address": 2,
+         "cusp": [
+          4,
+          0,
+          0
+         ]
+        },
+        "A:T_H": {
+         "address": 3,
+         "cusp": [
+          6,
+          0,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "A:K_P": {
+         "kind": "circle",
+         "centre": [
+          3,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "A:K_S": {
+         "kind": "circle",
+         "centre": [
+          5,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "A:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          6,
+          0,
+          0
+         ],
+         "address": 3,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "A:T_P": [
+         "A:K_P"
+        ],
+        "A:T_S": [
+         "A:K_P",
+         "A:K_S"
+        ],
+        "A:T_H": [
+         "A:K_S",
+         "A:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        1,
+        2,
+        3
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 5.551115123125783e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.05025067447448817,
+        "tangentClose": 2.942091015256665e-14,
+        "tangentZ": 1.249000902703301e-13
+       }
+      },
+      "B": {
+       "t": 1,
+       "s": 1,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "B:T_P": {
+         "address": 1,
+         "cusp": [
+          2,
+          2.5,
+          0
+         ]
+        },
+        "B:T_S": {
+         "address": 2,
+         "cusp": [
+          4,
+          2.5,
+          0
+         ]
+        },
+        "B:T_H": {
+         "address": 3,
+         "cusp": [
+          6,
+          2.5,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "B:K_P": {
+         "kind": "circle",
+         "centre": [
+          3,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "B:K_S": {
+         "kind": "circle",
+         "centre": [
+          5,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "B:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          6,
+          2.5,
+          0
+         ],
+         "address": 3,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "B:T_P": [
+         "B:K_P"
+        ],
+        "B:T_S": [
+         "B:K_P",
+         "B:K_S"
+        ],
+        "B:T_H": [
+         "B:K_S",
+         "B:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        1,
+        2,
+        3
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 5.551115123125783e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.05025067447448817,
+        "tangentClose": 2.942091015256665e-14,
+        "tangentZ": 1.249000902703301e-13
+       }
+      },
+      "C": {
+       "t": 2,
+       "s": 1,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "C:T_P": {
+         "address": 1,
+         "cusp": [
+          2,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_S": {
+         "address": 2,
+         "cusp": [
+          4,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_H": {
+         "address": 3,
+         "cusp": [
+          6,
+          1.25,
+          2.1650635094610964
+         ]
+        }
+       },
+       "rings": {
+        "C:K_P": {
+         "kind": "circle",
+         "centre": [
+          3,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "C:K_S": {
+         "kind": "circle",
+         "centre": [
+          5,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "C:K_H": {
+         "kind": "circle",
+         "centre": [
+          7,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        }
+       },
+       "named_cusps": {
+        "C:T_P": [
+         "C:K_P"
+        ],
+        "C:T_S": [
+         "C:K_P",
+         "C:K_S"
+        ],
+        "C:T_H": [
+         "C:K_S",
+         "C:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "count": 4,
+       "witness": null
+      }
+     },
+     "total_unique": 10,
+     "inter_thread": [
+      {
+       "pair": "AB",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2084331704920168,
+       "ringTorus": 0.5,
+       "torusTorus": 0.5,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.5
+      },
+      {
+       "pair": "AC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.1177867630855114,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      },
+      {
+       "pair": "BC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.1661832940635477,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "threads": {
+      "A": {
+       "t": 2,
+       "s": 1,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "A:T_P": {
+         "address": 1,
+         "cusp": [
+          2,
+          0,
+          0
+         ]
+        },
+        "A:T_S": {
+         "address": 2,
+         "cusp": [
+          4,
+          0,
+          0
+         ]
+        },
+        "A:T_H": {
+         "address": 3,
+         "cusp": [
+          6,
+          0,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "A:K_P": {
+         "kind": "circle",
+         "centre": [
+          3,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "A:K_S": {
+         "kind": "circle",
+         "centre": [
+          5,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "A:K_H": {
+         "kind": "circle",
+         "centre": [
+          7,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        }
+       },
+       "named_cusps": {
+        "A:T_P": [
+         "A:K_P"
+        ],
+        "A:T_S": [
+         "A:K_P",
+         "A:K_S"
+        ],
+        "A:T_H": [
+         "A:K_S",
+         "A:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "B": {
+       "t": 2,
+       "s": 1,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "B:T_P": {
+         "address": 1,
+         "cusp": [
+          2,
+          2.5,
+          0
+         ]
+        },
+        "B:T_S": {
+         "address": 2,
+         "cusp": [
+          4,
+          2.5,
+          0
+         ]
+        },
+        "B:T_H": {
+         "address": 3,
+         "cusp": [
+          6,
+          2.5,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "B:K_P": {
+         "kind": "circle",
+         "centre": [
+          3,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          1,
+          2
+         ]
+        },
+        "B:K_S": {
+         "kind": "circle",
+         "centre": [
+          5,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "B:K_H": {
+         "kind": "circle",
+         "centre": [
+          7,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        }
+       },
+       "named_cusps": {
+        "B:T_P": [
+         "B:K_P"
+        ],
+        "B:T_S": [
+         "B:K_P",
+         "B:K_S"
+        ],
+        "B:T_H": [
+         "B:K_S",
+         "B:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "C": {
+       "t": 3,
+       "s": 2,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "C:T_P": {
+         "address": 2,
+         "cusp": [
+          4,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_S": {
+         "address": 3,
+         "cusp": [
+          6,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_H": {
+         "address": 4,
+         "cusp": [
+          8,
+          1.25,
+          2.1650635094610964
+         ]
+        }
+       },
+       "rings": {
+        "C:K_P": {
+         "kind": "circle",
+         "centre": [
+          5,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "C:K_S": {
+         "kind": "circle",
+         "centre": [
+          7,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "C:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          8,
+          1.25,
+          2.1650635094610964
+         ],
+         "address": 4,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "C:T_P": [
+         "C:K_P"
+        ],
+        "C:T_S": [
+         "C:K_P",
+         "C:K_S"
+        ],
+        "C:T_H": [
+         "C:K_S",
+         "C:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        2,
+        3,
+        4
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 8.977193988179977e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.050250674474487944,
+        "tangentClose": 2.9753977059954195e-14,
+        "tangentZ": 1.2501111257279263e-13
+       }
+      }
+     },
+     "total_unique": 11,
+     "inter_thread": [
+      {
+       "pair": "AB",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 2.5,
+       "ringTorus": 1.5,
+       "torusTorus": 0.5,
+       "ballBall": 0.5,
+       "ringForeignCusp": 2.5
+      },
+      {
+       "pair": "AC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      },
+      {
+       "pair": "BC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "threads": {
+      "A": {
+       "t": 3,
+       "s": 2,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "A:T_P": {
+         "address": 2,
+         "cusp": [
+          4,
+          0,
+          0
+         ]
+        },
+        "A:T_S": {
+         "address": 3,
+         "cusp": [
+          6,
+          0,
+          0
+         ]
+        },
+        "A:T_H": {
+         "address": 4,
+         "cusp": [
+          8,
+          0,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "A:K_P": {
+         "kind": "circle",
+         "centre": [
+          5,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "A:K_S": {
+         "kind": "circle",
+         "centre": [
+          7,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "A:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          8,
+          0,
+          0
+         ],
+         "address": 4,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "A:T_P": [
+         "A:K_P"
+        ],
+        "A:T_S": [
+         "A:K_P",
+         "A:K_S"
+        ],
+        "A:T_H": [
+         "A:K_S",
+         "A:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        2,
+        3,
+        4
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 8.98586760555986e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.05025067447448804,
+        "tangentClose": 2.964295475749168e-14,
+        "tangentZ": 1.249000902703301e-13
+       }
+      },
+      "B": {
+       "t": 3,
+       "s": 2,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "B:T_P": {
+         "address": 2,
+         "cusp": [
+          4,
+          2.5,
+          0
+         ]
+        },
+        "B:T_S": {
+         "address": 3,
+         "cusp": [
+          6,
+          2.5,
+          0
+         ]
+        },
+        "B:T_H": {
+         "address": 4,
+         "cusp": [
+          8,
+          2.5,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "B:K_P": {
+         "kind": "circle",
+         "centre": [
+          5,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "B:K_S": {
+         "kind": "circle",
+         "centre": [
+          7,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "B:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          8,
+          2.5,
+          0
+         ],
+         "address": 4,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "B:T_P": [
+         "B:K_P"
+        ],
+        "B:T_S": [
+         "B:K_P",
+         "B:K_S"
+        ],
+        "B:T_H": [
+         "B:K_S",
+         "B:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        2,
+        3,
+        4
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 9.063523586164135e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.05025067447448804,
+        "tangentClose": 2.964295475749168e-14,
+        "tangentZ": 1.249000902703301e-13
+       }
+      },
+      "C": {
+       "t": 4,
+       "s": 2,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "C:T_P": {
+         "address": 2,
+         "cusp": [
+          4,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_S": {
+         "address": 3,
+         "cusp": [
+          6,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_H": {
+         "address": 4,
+         "cusp": [
+          8,
+          1.25,
+          2.1650635094610964
+         ]
+        }
+       },
+       "rings": {
+        "C:K_P": {
+         "kind": "circle",
+         "centre": [
+          5,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "C:K_S": {
+         "kind": "circle",
+         "centre": [
+          7,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "C:K_H": {
+         "kind": "circle",
+         "centre": [
+          9,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        }
+       },
+       "named_cusps": {
+        "C:T_P": [
+         "C:K_P"
+        ],
+        "C:T_S": [
+         "C:K_P",
+         "C:K_S"
+        ],
+        "C:T_H": [
+         "C:K_S",
+         "C:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        2,
+        3,
+        4,
+        5
+       ],
+       "count": 4,
+       "witness": null
+      }
+     },
+     "total_unique": 10,
+     "inter_thread": [
+      {
+       "pair": "AB",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2084331704920168,
+       "ringTorus": 0.5,
+       "torusTorus": 0.5,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.5
+      },
+      {
+       "pair": "AC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.1177867630855114,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      },
+      {
+       "pair": "BC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.1661832940635477,
+       "ringTorus": 1.0278035183674976,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "threads": {
+      "A": {
+       "t": 4,
+       "s": 2,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "A:T_P": {
+         "address": 2,
+         "cusp": [
+          4,
+          0,
+          0
+         ]
+        },
+        "A:T_S": {
+         "address": 3,
+         "cusp": [
+          6,
+          0,
+          0
+         ]
+        },
+        "A:T_H": {
+         "address": 4,
+         "cusp": [
+          8,
+          0,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "A:K_P": {
+         "kind": "circle",
+         "centre": [
+          5,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "A:K_S": {
+         "kind": "circle",
+         "centre": [
+          7,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "A:K_H": {
+         "kind": "circle",
+         "centre": [
+          9,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        }
+       },
+       "named_cusps": {
+        "A:T_P": [
+         "A:K_P"
+        ],
+        "A:T_S": [
+         "A:K_P",
+         "A:K_S"
+        ],
+        "A:T_H": [
+         "A:K_S",
+         "A:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        2,
+        3,
+        4,
+        5
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "B": {
+       "t": 4,
+       "s": 2,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "B:T_P": {
+         "address": 2,
+         "cusp": [
+          4,
+          2.5,
+          0
+         ]
+        },
+        "B:T_S": {
+         "address": 3,
+         "cusp": [
+          6,
+          2.5,
+          0
+         ]
+        },
+        "B:T_H": {
+         "address": 4,
+         "cusp": [
+          8,
+          2.5,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "B:K_P": {
+         "kind": "circle",
+         "centre": [
+          5,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          2,
+          3
+         ]
+        },
+        "B:K_S": {
+         "kind": "circle",
+         "centre": [
+          7,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "B:K_H": {
+         "kind": "circle",
+         "centre": [
+          9,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        }
+       },
+       "named_cusps": {
+        "B:T_P": [
+         "B:K_P"
+        ],
+        "B:T_S": [
+         "B:K_P",
+         "B:K_S"
+        ],
+        "B:T_H": [
+         "B:K_S",
+         "B:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        2,
+        3,
+        4,
+        5
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "C": {
+       "t": 5,
+       "s": 3,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "C:T_P": {
+         "address": 3,
+         "cusp": [
+          6,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_S": {
+         "address": 4,
+         "cusp": [
+          8,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_H": {
+         "address": 5,
+         "cusp": [
+          10,
+          1.25,
+          2.1650635094610964
+         ]
+        }
+       },
+       "rings": {
+        "C:K_P": {
+         "kind": "circle",
+         "centre": [
+          7,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "C:K_S": {
+         "kind": "circle",
+         "centre": [
+          9,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        },
+        "C:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          10,
+          1.25,
+          2.1650635094610964
+         ],
+         "address": 5,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "C:T_P": [
+         "C:K_P"
+        ],
+        "C:T_S": [
+         "C:K_P",
+         "C:K_S"
+        ],
+        "C:T_H": [
+         "C:K_S",
+         "C:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        3,
+        4,
+        5
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 9.124645483638005e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.050250674474487944,
+        "tangentClose": 2.9976021664879227e-14,
+        "tangentZ": 1.2601031329495527e-13
+       }
+      }
+     },
+     "total_unique": 11,
+     "inter_thread": [
+      {
+       "pair": "AB",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 2.5,
+       "ringTorus": 1.5,
+       "torusTorus": 0.5,
+       "ballBall": 0.5,
+       "ringForeignCusp": 2.5
+      },
+      {
+       "pair": "AC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674974,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      },
+      {
+       "pair": "BC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674974,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "threads": {
+      "A": {
+       "t": 5,
+       "s": 3,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "A:T_P": {
+         "address": 3,
+         "cusp": [
+          6,
+          0,
+          0
+         ]
+        },
+        "A:T_S": {
+         "address": 4,
+         "cusp": [
+          8,
+          0,
+          0
+         ]
+        },
+        "A:T_H": {
+         "address": 5,
+         "cusp": [
+          10,
+          0,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "A:K_P": {
+         "kind": "circle",
+         "centre": [
+          7,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "A:K_S": {
+         "kind": "circle",
+         "centre": [
+          9,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        },
+        "A:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          10,
+          0,
+          0
+         ],
+         "address": 5,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "A:T_P": [
+         "A:K_P"
+        ],
+        "A:T_S": [
+         "A:K_P",
+         "A:K_S"
+        ],
+        "A:T_H": [
+         "A:K_S",
+         "A:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        3,
+        4,
+        5
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 8.98586760555986e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.05025067447448804,
+        "tangentClose": 2.9976021664879227e-14,
+        "tangentZ": 1.2601031329495527e-13
+       }
+      },
+      "B": {
+       "t": 5,
+       "s": 3,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "B:T_P": {
+         "address": 3,
+         "cusp": [
+          6,
+          2.5,
+          0
+         ]
+        },
+        "B:T_S": {
+         "address": 4,
+         "cusp": [
+          8,
+          2.5,
+          0
+         ]
+        },
+        "B:T_H": {
+         "address": 5,
+         "cusp": [
+          10,
+          2.5,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "B:K_P": {
+         "kind": "circle",
+         "centre": [
+          7,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "B:K_S": {
+         "kind": "circle",
+         "centre": [
+          9,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        },
+        "B:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          10,
+          2.5,
+          0
+         ],
+         "address": 5,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "B:T_P": [
+         "B:K_P"
+        ],
+        "B:T_S": [
+         "B:K_P",
+         "B:K_S"
+        ],
+        "B:T_H": [
+         "B:K_S",
+         "B:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        3,
+        4,
+        5
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 9.063523586164135e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.05025067447448804,
+        "tangentClose": 2.9976021664879227e-14,
+        "tangentZ": 1.2601031329495527e-13
+       }
+      },
+      "C": {
+       "t": 6,
+       "s": 3,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "C:T_P": {
+         "address": 3,
+         "cusp": [
+          6,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_S": {
+         "address": 4,
+         "cusp": [
+          8,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_H": {
+         "address": 5,
+         "cusp": [
+          10,
+          1.25,
+          2.1650635094610964
+         ]
+        }
+       },
+       "rings": {
+        "C:K_P": {
+         "kind": "circle",
+         "centre": [
+          7,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "C:K_S": {
+         "kind": "circle",
+         "centre": [
+          9,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        },
+        "C:K_H": {
+         "kind": "circle",
+         "centre": [
+          11,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          5,
+          6
+         ]
+        }
+       },
+       "named_cusps": {
+        "C:T_P": [
+         "C:K_P"
+        ],
+        "C:T_S": [
+         "C:K_P",
+         "C:K_S"
+        ],
+        "C:T_H": [
+         "C:K_S",
+         "C:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        3,
+        4,
+        5,
+        6
+       ],
+       "count": 4,
+       "witness": null
+      }
+     },
+     "total_unique": 10,
+     "inter_thread": [
+      {
+       "pair": "AB",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2084331704920168,
+       "ringTorus": 0.5,
+       "torusTorus": 0.5,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.5
+      },
+      {
+       "pair": "AC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.1177867630855112,
+       "ringTorus": 1.0278035183674974,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      },
+      {
+       "pair": "BC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.1661832940635477,
+       "ringTorus": 1.0278035183674974,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "threads": {
+      "A": {
+       "t": 6,
+       "s": 3,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "A:T_P": {
+         "address": 3,
+         "cusp": [
+          6,
+          0,
+          0
+         ]
+        },
+        "A:T_S": {
+         "address": 4,
+         "cusp": [
+          8,
+          0,
+          0
+         ]
+        },
+        "A:T_H": {
+         "address": 5,
+         "cusp": [
+          10,
+          0,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "A:K_P": {
+         "kind": "circle",
+         "centre": [
+          7,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "A:K_S": {
+         "kind": "circle",
+         "centre": [
+          9,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        },
+        "A:K_H": {
+         "kind": "circle",
+         "centre": [
+          11,
+          0,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          5,
+          6
+         ]
+        }
+       },
+       "named_cusps": {
+        "A:T_P": [
+         "A:K_P"
+        ],
+        "A:T_S": [
+         "A:K_P",
+         "A:K_S"
+        ],
+        "A:T_H": [
+         "A:K_S",
+         "A:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        3,
+        4,
+        5,
+        6
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "B": {
+       "t": 6,
+       "s": 3,
+       "phase": "событие кольца: K_H расправлено вперёд",
+       "tori": {
+        "B:T_P": {
+         "address": 3,
+         "cusp": [
+          6,
+          2.5,
+          0
+         ]
+        },
+        "B:T_S": {
+         "address": 4,
+         "cusp": [
+          8,
+          2.5,
+          0
+         ]
+        },
+        "B:T_H": {
+         "address": 5,
+         "cusp": [
+          10,
+          2.5,
+          0
+         ]
+        }
+       },
+       "rings": {
+        "B:K_P": {
+         "kind": "circle",
+         "centre": [
+          7,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          3,
+          4
+         ]
+        },
+        "B:K_S": {
+         "kind": "circle",
+         "centre": [
+          9,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        },
+        "B:K_H": {
+         "kind": "circle",
+         "centre": [
+          11,
+          2.5,
+          0
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          5,
+          6
+         ]
+        }
+       },
+       "named_cusps": {
+        "B:T_P": [
+         "B:K_P"
+        ],
+        "B:T_S": [
+         "B:K_P",
+         "B:K_S"
+        ],
+        "B:T_H": [
+         "B:K_S",
+         "B:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        3,
+        4,
+        5,
+        6
+       ],
+       "count": 4,
+       "witness": null
+      },
+      "C": {
+       "t": 7,
+       "s": 4,
+       "phase": "событие тора: торы перепредъявлены вперёд, K_H смято (свидетель)",
+       "tori": {
+        "C:T_P": {
+         "address": 4,
+         "cusp": [
+          8,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_S": {
+         "address": 5,
+         "cusp": [
+          10,
+          1.25,
+          2.1650635094610964
+         ]
+        },
+        "C:T_H": {
+         "address": 6,
+         "cusp": [
+          12,
+          1.25,
+          2.1650635094610964
+         ]
+        }
+       },
+       "rings": {
+        "C:K_P": {
+         "kind": "circle",
+         "centre": [
+          9,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          4,
+          5
+         ]
+        },
+        "C:K_S": {
+         "kind": "circle",
+         "centre": [
+          11,
+          1.25,
+          2.1650635094610964
+         ],
+         "radius": 1,
+         "plane": "xz of own axis",
+         "span": [
+          5,
+          6
+         ]
+        },
+        "C:K_H": {
+         "kind": "surface witness on own torus (Dot DS-B09-A1)",
+         "cusp_O": [
+          12,
+          1.25,
+          2.1650635094610964
+         ],
+         "address": 6,
+         "k": 1.578247006584918,
+         "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+         "status": "geometric witness: whole K_H inside the closed ball |X-O|<=R, on the own torus surface (boundary contact); not a law of form"
+        }
+       },
+       "named_cusps": {
+        "C:T_P": [
+         "C:K_P"
+        ],
+        "C:T_S": [
+         "C:K_P",
+         "C:K_S"
+        ],
+        "C:T_H": [
+         "C:K_S",
+         "C:K_H"
+        ]
+       },
+       "unique_longitudinal_addresses": [
+        4,
+        5,
+        6
+       ],
+       "count": 3,
+       "witness": {
+        "maxR": 1,
+        "argDir": [
+         0,
+         1,
+         0
+        ],
+        "maxAbsF": 9.124645483638005e-16,
+        "gapFront": 0.26348022206144717,
+        "gapBack": 0.26348022206144717,
+        "selfMin": 0.050250674474487944,
+        "tangentClose": 2.9976021664879227e-14,
+        "tangentZ": 1.2601031329495527e-13
+       }
+      }
+     },
+     "total_unique": 11,
+     "inter_thread": [
+      {
+       "pair": "AB",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 2.5,
+       "ringTorus": 1.5,
+       "torusTorus": 0.5,
+       "ballBall": 0.5,
+       "ringForeignCusp": 2.5
+      },
+      {
+       "pair": "AC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674974,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      },
+      {
+       "pair": "BC",
+       "axisDistance": 2.5,
+       "bound": 0.5,
+       "ringRing": 1.2608512847103,
+       "ringTorus": 1.0278035183674974,
+       "torusTorus": 1.1795318874441871,
+       "ballBall": 0.5,
+       "ringForeignCusp": 1.8655577496340974
+      }
+     ]
+    }
+   ],
+   "shift_x_first_to_last": {
+    "A": 6,
+    "B": 6,
+    "C": 6
+   }
+  }
+ }
+}
