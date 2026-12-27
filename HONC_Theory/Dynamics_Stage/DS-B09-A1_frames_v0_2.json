@@ -1,0 +1,1918 @@
+{
+ "source": "DS-B09-A1 stand Latcher_Vibrohod_Frame_Study_v0_2 (Claude_B, 27.12.2026)",
+ "R": 1,
+ "addresses": {
+  "A": [
+   0,
+   0,
+   0
+  ],
+  "B": [
+   2,
+   0,
+   0
+  ],
+  "C": [
+   4,
+   0,
+   0
+  ],
+  "D": [
+   6,
+   0,
+   0
+  ],
+  "E": [
+   8,
+   0,
+   0
+  ],
+  "F": [
+   10,
+   0,
+   0
+  ]
+ },
+ "torus": "horn torus, axis z, R/2 + R/2, cusp at the address centre",
+ "status": "conditional frame model; П-непр and Г-ЧЕР accepted only conditionally; not a physical law; 4→3→4 counts unique longitudinal addresses only",
+ "thread": [
+  {
+   "frame": "F0",
+   "tick": 0,
+   "tori": {
+    "T_H": {
+     "address": "C",
+     "cusp": [
+      4,
+      0,
+      0
+     ]
+    },
+    "T_S": {
+     "address": "B",
+     "cusp": [
+      2,
+      0,
+      0
+     ]
+    },
+    "T_P": {
+     "address": "A",
+     "cusp": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "rings": {
+    "K_H": {
+     "kind": "circle",
+     "centre": [
+      5,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "C",
+      "D"
+     ]
+    },
+    "K_S": {
+     "kind": "circle",
+     "centre": [
+      3,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "B",
+      "C"
+     ]
+    },
+    "K_P": {
+     "kind": "circle",
+     "centre": [
+      1,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "A",
+      "B"
+     ]
+    }
+   },
+   "named_cusps": {
+    "T_H": [
+     "K_H",
+     "K_S"
+    ],
+    "T_S": [
+     "K_S",
+     "K_P"
+    ],
+    "T_P": [
+     "K_P"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_H": 6.283185289235514,
+     "K_S": 6.283185289234544,
+     "K_P": 6.2831852892336455
+    },
+    "cusp": {
+     "K_H": [
+      1.2246467991473532e-16
+     ],
+     "K_S": [
+      1.2246467991473532e-16,
+      0
+     ],
+     "K_P": [
+      1.2246467991473532e-16,
+      0
+     ]
+    },
+    "ringTorus": [
+     {
+      "ring": "K_H",
+      "kind": "circle",
+      "torus": "T_H",
+      "named": true,
+      "min": 0.0012630433939825685,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     },
+     {
+      "ring": "K_H",
+      "kind": "circle",
+      "torus": "T_S",
+      "named": false,
+      "min": 2,
+      "minAll": 2,
+      "ballGap": 1
+     },
+     {
+      "ring": "K_H",
+      "kind": "circle",
+      "torus": "T_P",
+      "named": false,
+      "min": 12,
+      "minAll": 12,
+      "ballGap": 3
+     },
+     {
+      "ring": "K_S",
+      "kind": "circle",
+      "torus": "T_H",
+      "named": true,
+      "min": 0.0012630433939825824,
+      "minAll": 0,
+      "ballGap": -1
+     },
+     {
+      "ring": "K_S",
+      "kind": "circle",
+      "torus": "T_S",
+      "named": true,
+      "min": 0.0012630433939825685,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     },
+     {
+      "ring": "K_S",
+      "kind": "circle",
+      "torus": "T_P",
+      "named": false,
+      "min": 2,
+      "minAll": 2,
+      "ballGap": 1
+     },
+     {
+      "ring": "K_P",
+      "kind": "circle",
+      "torus": "T_H",
+      "named": false,
+      "min": 2,
+      "minAll": 2,
+      "ballGap": 1
+     },
+     {
+      "ring": "K_P",
+      "kind": "circle",
+      "torus": "T_S",
+      "named": true,
+      "min": 0.0012630433939825824,
+      "minAll": 0,
+      "ballGap": -1
+     },
+     {
+      "ring": "K_P",
+      "kind": "circle",
+      "torus": "T_P",
+      "named": true,
+      "min": 0.001263043393982458,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     }
+    ],
+    "ringRing": [
+     {
+      "a": "K_H",
+      "b": "K_S",
+      "shared": [
+       "T_H"
+      ],
+      "min": 0.0030218050989243572
+     },
+     {
+      "a": "K_H",
+      "b": "K_P",
+      "shared": [],
+      "min": 2
+     },
+     {
+      "a": "K_S",
+      "b": "K_P",
+      "shared": [
+       "T_S"
+      ],
+      "min": 0.003021805098923913
+     }
+    ],
+    "torusTorus": [
+     {
+      "a": "T_H",
+      "b": "T_S",
+      "d": 2
+     },
+     {
+      "a": "T_H",
+      "b": "T_P",
+      "d": 4
+     },
+     {
+      "a": "T_S",
+      "b": "T_P",
+      "d": 2
+     }
+    ],
+    "reading": {
+     "K_H": {
+      "met": [
+       "C",
+       "D"
+      ],
+      "outside": 2.093871497637948
+     },
+     "K_S": {
+      "met": [
+       "B",
+       "C"
+      ],
+      "outside": 2.093871497637948
+     },
+     "K_P": {
+      "met": [
+       "A",
+       "B"
+      ],
+      "outside": 2.0941332970250155
+     }
+    },
+    "front": null,
+    "unique": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   }
+  },
+  {
+   "frame": "F1",
+   "tick": 1,
+   "tori": {
+    "T_H": {
+     "address": "D",
+     "cusp": [
+      6,
+      0,
+      0
+     ]
+    },
+    "T_S": {
+     "address": "C",
+     "cusp": [
+      4,
+      0,
+      0
+     ]
+    },
+    "T_P": {
+     "address": "B",
+     "cusp": [
+      2,
+      0,
+      0
+     ]
+    }
+   },
+   "rings": {
+    "K_H": {
+     "kind": "surface witness on own torus (Dot DS-B09-A1)",
+     "cusp_O": [
+      6,
+      0,
+      0
+     ],
+     "k": 1.578247006584918,
+     "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+     "status": "geometric witness: whole K_H inside closed ball |X-O|<=R on the torus surface (boundary contact); not a law of form"
+    },
+    "K_S": {
+     "kind": "circle",
+     "centre": [
+      5,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "C",
+      "D"
+     ]
+    },
+    "K_P": {
+     "kind": "circle",
+     "centre": [
+      3,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "B",
+      "C"
+     ]
+    }
+   },
+   "named_cusps": {
+    "T_H": [
+     "K_H",
+     "K_S"
+    ],
+    "T_S": [
+     "K_S",
+     "K_P"
+    ],
+    "T_P": [
+     "K_P"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_H": 6.283185242213242,
+     "K_S": 6.283185289235514,
+     "K_P": 6.283185289234544
+    },
+    "cusp": {
+     "K_H": [
+      6.123233995736766e-17
+     ],
+     "K_S": [
+      1.2246467991473532e-16,
+      0
+     ],
+     "K_P": [
+      1.2246467991473532e-16,
+      0
+     ]
+    },
+    "ringTorus": [
+     {
+      "ring": "K_H",
+      "kind": "surface",
+      "torus": "T_H",
+      "named": true,
+      "min": -5.551115123125783e-16,
+      "minAll": -5.551115123125783e-16,
+      "ballGap": -0.9999999999999999
+     },
+     {
+      "ring": "K_H",
+      "kind": "surface",
+      "torus": "T_S",
+      "named": false,
+      "min": 0.3901934998564338,
+      "minAll": 0.3901934998564338,
+      "ballGap": 0.26348022206144717
+     },
+     {
+      "ring": "K_H",
+      "kind": "surface",
+      "torus": "T_P",
+      "named": false,
+      "min": 7.165584671530496,
+      "minAll": 7.165584671530496,
+      "ballGap": 2.2191828880577127
+     },
+     {
+      "ring": "K_S",
+      "kind": "circle",
+      "torus": "T_H",
+      "named": true,
+      "min": 0.0012630433939825824,
+      "minAll": 0,
+      "ballGap": -1
+     },
+     {
+      "ring": "K_S",
+      "kind": "circle",
+      "torus": "T_S",
+      "named": true,
+      "min": 0.0012630433939825685,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     },
+     {
+      "ring": "K_S",
+      "kind": "circle",
+      "torus": "T_P",
+      "named": false,
+      "min": 2,
+      "minAll": 2,
+      "ballGap": 1
+     },
+     {
+      "ring": "K_P",
+      "kind": "circle",
+      "torus": "T_H",
+      "named": false,
+      "min": 2,
+      "minAll": 2,
+      "ballGap": 1
+     },
+     {
+      "ring": "K_P",
+      "kind": "circle",
+      "torus": "T_S",
+      "named": true,
+      "min": 0.0012630433939825824,
+      "minAll": 0,
+      "ballGap": -1
+     },
+     {
+      "ring": "K_P",
+      "kind": "circle",
+      "torus": "T_P",
+      "named": true,
+      "min": 0.0012630433939825685,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     }
+    ],
+    "ringRing": [
+     {
+      "a": "K_H",
+      "b": "K_S",
+      "shared": [
+       "T_H"
+      ],
+      "min": 0.0015187668747935785
+     },
+     {
+      "a": "K_H",
+      "b": "K_P",
+      "shared": [],
+      "min": 1.237242587891603
+     },
+     {
+      "a": "K_S",
+      "b": "K_P",
+      "shared": [
+       "T_S"
+      ],
+      "min": 0.0030218050989243572
+     }
+    ],
+    "torusTorus": [
+     {
+      "a": "T_H",
+      "b": "T_S",
+      "d": 2
+     },
+     {
+      "a": "T_H",
+      "b": "T_P",
+      "d": 4
+     },
+     {
+      "a": "T_S",
+      "b": "T_P",
+      "d": 2
+     }
+    ],
+    "reading": {
+     "K_H": {
+      "met": [
+       "D"
+      ],
+      "outside": 0
+     },
+     "K_S": {
+      "met": [
+       "C",
+       "D"
+      ],
+      "outside": 2.093871497637948
+     },
+     "K_P": {
+      "met": [
+       "B",
+       "C"
+      ],
+      "outside": 2.093871497637948
+     }
+    },
+    "front": {
+     "ring": "K_H",
+     "maxR": 1,
+     "argDir": [
+      0,
+      1,
+      0
+     ],
+     "maxAbsF": 5.551115123125783e-16,
+     "gapE": 0.26348022206144717,
+     "gapBehind": 0.26348022206144717,
+     "selfMin": 0.05025067447448817,
+     "tangentClose": 2.942091015256665e-14,
+     "tangentZ": 1.249000902703301e-13
+    },
+    "unique": [
+     "B",
+     "C",
+     "D"
+    ]
+   }
+  },
+  {
+   "frame": "F2",
+   "tick": 2,
+   "tori": {
+    "T_H": {
+     "address": "D",
+     "cusp": [
+      6,
+      0,
+      0
+     ]
+    },
+    "T_S": {
+     "address": "C",
+     "cusp": [
+      4,
+      0,
+      0
+     ]
+    },
+    "T_P": {
+     "address": "B",
+     "cusp": [
+      2,
+      0,
+      0
+     ]
+    }
+   },
+   "rings": {
+    "K_H": {
+     "kind": "circle",
+     "centre": [
+      7,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "D",
+      "E"
+     ]
+    },
+    "K_S": {
+     "kind": "circle",
+     "centre": [
+      5,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "C",
+      "D"
+     ]
+    },
+    "K_P": {
+     "kind": "circle",
+     "centre": [
+      3,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "B",
+      "C"
+     ]
+    }
+   },
+   "named_cusps": {
+    "T_H": [
+     "K_H",
+     "K_S"
+    ],
+    "T_S": [
+     "K_S",
+     "K_P"
+    ],
+    "T_P": [
+     "K_P"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_H": 6.283185289235514,
+     "K_S": 6.283185289235514,
+     "K_P": 6.283185289234544
+    },
+    "cusp": {
+     "K_H": [
+      1.2246467991473532e-16
+     ],
+     "K_S": [
+      1.2246467991473532e-16,
+      0
+     ],
+     "K_P": [
+      1.2246467991473532e-16,
+      0
+     ]
+    },
+    "ringTorus": [
+     {
+      "ring": "K_H",
+      "kind": "circle",
+      "torus": "T_H",
+      "named": true,
+      "min": 0.0012630433939825685,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     },
+     {
+      "ring": "K_H",
+      "kind": "circle",
+      "torus": "T_S",
+      "named": false,
+      "min": 2,
+      "minAll": 2,
+      "ballGap": 1
+     },
+     {
+      "ring": "K_H",
+      "kind": "circle",
+      "torus": "T_P",
+      "named": false,
+      "min": 12,
+      "minAll": 12,
+      "ballGap": 3
+     },
+     {
+      "ring": "K_S",
+      "kind": "circle",
+      "torus": "T_H",
+      "named": true,
+      "min": 0.0012630433939825824,
+      "minAll": 0,
+      "ballGap": -1
+     },
+     {
+      "ring": "K_S",
+      "kind": "circle",
+      "torus": "T_S",
+      "named": true,
+      "min": 0.0012630433939825685,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     },
+     {
+      "ring": "K_S",
+      "kind": "circle",
+      "torus": "T_P",
+      "named": false,
+      "min": 2,
+      "minAll": 2,
+      "ballGap": 1
+     },
+     {
+      "ring": "K_P",
+      "kind": "circle",
+      "torus": "T_H",
+      "named": false,
+      "min": 2,
+      "minAll": 2,
+      "ballGap": 1
+     },
+     {
+      "ring": "K_P",
+      "kind": "circle",
+      "torus": "T_S",
+      "named": true,
+      "min": 0.0012630433939825824,
+      "minAll": 0,
+      "ballGap": -1
+     },
+     {
+      "ring": "K_P",
+      "kind": "circle",
+      "torus": "T_P",
+      "named": true,
+      "min": 0.0012630433939825685,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     }
+    ],
+    "ringRing": [
+     {
+      "a": "K_H",
+      "b": "K_S",
+      "shared": [
+       "T_H"
+      ],
+      "min": 0.0030218050989248013
+     },
+     {
+      "a": "K_H",
+      "b": "K_P",
+      "shared": [],
+      "min": 2
+     },
+     {
+      "a": "K_S",
+      "b": "K_P",
+      "shared": [
+       "T_S"
+      ],
+      "min": 0.0030218050989243572
+     }
+    ],
+    "torusTorus": [
+     {
+      "a": "T_H",
+      "b": "T_S",
+      "d": 2
+     },
+     {
+      "a": "T_H",
+      "b": "T_P",
+      "d": 4
+     },
+     {
+      "a": "T_S",
+      "b": "T_P",
+      "d": 2
+     }
+    ],
+    "reading": {
+     "K_H": {
+      "met": [
+       "D",
+       "E"
+      ],
+      "outside": 2.093871497637948
+     },
+     "K_S": {
+      "met": [
+       "C",
+       "D"
+      ],
+      "outside": 2.093871497637948
+     },
+     "K_P": {
+      "met": [
+       "B",
+       "C"
+      ],
+      "outside": 2.093871497637948
+     }
+    },
+    "front": null,
+    "unique": [
+     "B",
+     "C",
+     "D",
+     "E"
+    ]
+   }
+  },
+  {
+   "frame": "F3",
+   "tick": 3,
+   "tori": {
+    "T_H": {
+     "address": "E",
+     "cusp": [
+      8,
+      0,
+      0
+     ]
+    },
+    "T_S": {
+     "address": "D",
+     "cusp": [
+      6,
+      0,
+      0
+     ]
+    },
+    "T_P": {
+     "address": "C",
+     "cusp": [
+      4,
+      0,
+      0
+     ]
+    }
+   },
+   "rings": {
+    "K_H": {
+     "kind": "surface witness on own torus (Dot DS-B09-A1)",
+     "cusp_O": [
+      8,
+      0,
+      0
+     ],
+     "k": 1.578247006584918,
+     "formula": "theta in [-pi,pi]: rho=R(1+cos theta)/2, z=R sin theta/2, phi=pi/2+k theta, X=O+(rho cos phi, rho sin phi, z)",
+     "status": "geometric witness: whole K_H inside closed ball |X-O|<=R on the torus surface (boundary contact); not a law of form"
+    },
+    "K_S": {
+     "kind": "circle",
+     "centre": [
+      7,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "D",
+      "E"
+     ]
+    },
+    "K_P": {
+     "kind": "circle",
+     "centre": [
+      5,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "C",
+      "D"
+     ]
+    }
+   },
+   "named_cusps": {
+    "T_H": [
+     "K_H",
+     "K_S"
+    ],
+    "T_S": [
+     "K_S",
+     "K_P"
+    ],
+    "T_P": [
+     "K_P"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_H": 6.2831852422132375,
+     "K_S": 6.283185289235514,
+     "K_P": 6.283185289235514
+    },
+    "cusp": {
+     "K_H": [
+      6.123233995736766e-17
+     ],
+     "K_S": [
+      1.2246467991473532e-16,
+      0
+     ],
+     "K_P": [
+      1.2246467991473532e-16,
+      0
+     ]
+    },
+    "ringTorus": [
+     {
+      "ring": "K_H",
+      "kind": "surface",
+      "torus": "T_H",
+      "named": true,
+      "min": -8.838416110101832e-16,
+      "minAll": -8.890457814381136e-16,
+      "ballGap": -0.9999999999999999
+     },
+     {
+      "ring": "K_H",
+      "kind": "surface",
+      "torus": "T_S",
+      "named": false,
+      "min": 0.3901934998564338,
+      "minAll": 0.3901934998564338,
+      "ballGap": 0.26348022206144717
+     },
+     {
+      "ring": "K_H",
+      "kind": "surface",
+      "torus": "T_P",
+      "named": false,
+      "min": 7.165584671530496,
+      "minAll": 7.165584671530496,
+      "ballGap": 2.2191828880577127
+     },
+     {
+      "ring": "K_S",
+      "kind": "circle",
+      "torus": "T_H",
+      "named": true,
+      "min": 0.0012630433939825824,
+      "minAll": 0,
+      "ballGap": -1
+     },
+     {
+      "ring": "K_S",
+      "kind": "circle",
+      "torus": "T_S",
+      "named": true,
+      "min": 0.0012630433939825685,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     },
+     {
+      "ring": "K_S",
+      "kind": "circle",
+      "torus": "T_P",
+      "named": false,
+      "min": 2,
+      "minAll": 2,
+      "ballGap": 1
+     },
+     {
+      "ring": "K_P",
+      "kind": "circle",
+      "torus": "T_H",
+      "named": false,
+      "min": 2,
+      "minAll": 2,
+      "ballGap": 1
+     },
+     {
+      "ring": "K_P",
+      "kind": "circle",
+      "torus": "T_S",
+      "named": true,
+      "min": 0.0012630433939825824,
+      "minAll": 0,
+      "ballGap": -1
+     },
+     {
+      "ring": "K_P",
+      "kind": "circle",
+      "torus": "T_P",
+      "named": true,
+      "min": 0.0012630433939825685,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     }
+    ],
+    "ringRing": [
+     {
+      "a": "K_H",
+      "b": "K_S",
+      "shared": [
+       "T_H"
+      ],
+      "min": 0.0015187668747935785
+     },
+     {
+      "a": "K_H",
+      "b": "K_P",
+      "shared": [],
+      "min": 1.237242587891603
+     },
+     {
+      "a": "K_S",
+      "b": "K_P",
+      "shared": [
+       "T_S"
+      ],
+      "min": 0.0030218050989248013
+     }
+    ],
+    "torusTorus": [
+     {
+      "a": "T_H",
+      "b": "T_S",
+      "d": 2
+     },
+     {
+      "a": "T_H",
+      "b": "T_P",
+      "d": 4
+     },
+     {
+      "a": "T_S",
+      "b": "T_P",
+      "d": 2
+     }
+    ],
+    "reading": {
+     "K_H": {
+      "met": [
+       "E"
+      ],
+      "outside": 0
+     },
+     "K_S": {
+      "met": [
+       "D",
+       "E"
+      ],
+      "outside": 2.093871497637948
+     },
+     "K_P": {
+      "met": [
+       "C",
+       "D"
+      ],
+      "outside": 2.093871497637948
+     }
+    },
+    "front": {
+     "ring": "K_H",
+     "maxR": 1,
+     "argDir": [
+      0,
+      1,
+      0
+     ],
+     "maxAbsF": 8.98586760555986e-16,
+     "gapE": 0.26348022206144717,
+     "gapBehind": 0.26348022206144717,
+     "selfMin": 0.05025067447448804,
+     "tangentClose": 2.964295475749168e-14,
+     "tangentZ": 1.249000902703301e-13
+    },
+    "unique": [
+     "C",
+     "D",
+     "E"
+    ]
+   }
+  },
+  {
+   "frame": "F4",
+   "tick": 4,
+   "tori": {
+    "T_H": {
+     "address": "E",
+     "cusp": [
+      8,
+      0,
+      0
+     ]
+    },
+    "T_S": {
+     "address": "D",
+     "cusp": [
+      6,
+      0,
+      0
+     ]
+    },
+    "T_P": {
+     "address": "C",
+     "cusp": [
+      4,
+      0,
+      0
+     ]
+    }
+   },
+   "rings": {
+    "K_H": {
+     "kind": "circle",
+     "centre": [
+      9,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "E",
+      "F"
+     ]
+    },
+    "K_S": {
+     "kind": "circle",
+     "centre": [
+      7,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "D",
+      "E"
+     ]
+    },
+    "K_P": {
+     "kind": "circle",
+     "centre": [
+      5,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "C",
+      "D"
+     ]
+    }
+   },
+   "named_cusps": {
+    "T_H": [
+     "K_H",
+     "K_S"
+    ],
+    "T_S": [
+     "K_S",
+     "K_P"
+    ],
+    "T_P": [
+     "K_P"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_H": 6.283185289235826,
+     "K_S": 6.283185289235514,
+     "K_P": 6.283185289235514
+    },
+    "cusp": {
+     "K_H": [
+      1.2246467991473532e-16
+     ],
+     "K_S": [
+      1.2246467991473532e-16,
+      0
+     ],
+     "K_P": [
+      1.2246467991473532e-16,
+      0
+     ]
+    },
+    "ringTorus": [
+     {
+      "ring": "K_H",
+      "kind": "circle",
+      "torus": "T_H",
+      "named": true,
+      "min": 0.001263043393981683,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     },
+     {
+      "ring": "K_H",
+      "kind": "circle",
+      "torus": "T_S",
+      "named": false,
+      "min": 2,
+      "minAll": 2,
+      "ballGap": 1
+     },
+     {
+      "ring": "K_H",
+      "kind": "circle",
+      "torus": "T_P",
+      "named": false,
+      "min": 12,
+      "minAll": 12,
+      "ballGap": 3
+     },
+     {
+      "ring": "K_S",
+      "kind": "circle",
+      "torus": "T_H",
+      "named": true,
+      "min": 0.0012630433939825824,
+      "minAll": 0,
+      "ballGap": -1
+     },
+     {
+      "ring": "K_S",
+      "kind": "circle",
+      "torus": "T_S",
+      "named": true,
+      "min": 0.0012630433939825685,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     },
+     {
+      "ring": "K_S",
+      "kind": "circle",
+      "torus": "T_P",
+      "named": false,
+      "min": 2,
+      "minAll": 2,
+      "ballGap": 1
+     },
+     {
+      "ring": "K_P",
+      "kind": "circle",
+      "torus": "T_H",
+      "named": false,
+      "min": 2,
+      "minAll": 2,
+      "ballGap": 1
+     },
+     {
+      "ring": "K_P",
+      "kind": "circle",
+      "torus": "T_S",
+      "named": true,
+      "min": 0.0012630433939825824,
+      "minAll": 0,
+      "ballGap": -1
+     },
+     {
+      "ring": "K_P",
+      "kind": "circle",
+      "torus": "T_P",
+      "named": true,
+      "min": 0.0012630433939825685,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     }
+    ],
+    "ringRing": [
+     {
+      "a": "K_H",
+      "b": "K_S",
+      "shared": [
+       "T_H"
+      ],
+      "min": 0.0030218050989248013
+     },
+     {
+      "a": "K_H",
+      "b": "K_P",
+      "shared": [],
+      "min": 2
+     },
+     {
+      "a": "K_S",
+      "b": "K_P",
+      "shared": [
+       "T_S"
+      ],
+      "min": 0.0030218050989248013
+     }
+    ],
+    "torusTorus": [
+     {
+      "a": "T_H",
+      "b": "T_S",
+      "d": 2
+     },
+     {
+      "a": "T_H",
+      "b": "T_P",
+      "d": 4
+     },
+     {
+      "a": "T_S",
+      "b": "T_P",
+      "d": 2
+     }
+    ],
+    "reading": {
+     "K_H": {
+      "met": [
+       "E",
+       "F"
+      ],
+      "outside": 2.09387149763794
+     },
+     "K_S": {
+      "met": [
+       "D",
+       "E"
+      ],
+      "outside": 2.093871497637948
+     },
+     "K_P": {
+      "met": [
+       "C",
+       "D"
+      ],
+      "outside": 2.093871497637948
+     }
+    },
+    "front": null,
+    "unique": [
+     "C",
+     "D",
+     "E",
+     "F"
+    ]
+   }
+  }
+ ],
+ "single": [
+  {
+   "frame": "F0",
+   "tick": 0,
+   "tori": {
+    "T_Q": {
+     "address": "C",
+     "cusp": [
+      4,
+      0,
+      0
+     ]
+    }
+   },
+   "rings": {
+    "K_Q": {
+     "kind": "circle",
+     "centre": [
+      5,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "C",
+      "D"
+     ]
+    }
+   },
+   "named_cusps": {
+    "T_Q": [
+     "K_Q"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_Q": 6.283185289235514
+    },
+    "cusp": {
+     "K_Q": [
+      1.2246467991473532e-16
+     ]
+    },
+    "ringTorus": [
+     {
+      "ring": "K_Q",
+      "kind": "circle",
+      "torus": "T_Q",
+      "named": true,
+      "min": 0.0012630433939825685,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     }
+    ],
+    "ringRing": [],
+    "torusTorus": [],
+    "reading": {
+     "K_Q": {
+      "met": [
+       "C",
+       "D"
+      ],
+      "outside": 2.093871497637948
+     }
+    },
+    "front": null,
+    "unique": [
+     "C",
+     "D"
+    ]
+   }
+  },
+  {
+   "frame": "F1",
+   "tick": 1,
+   "tori": {
+    "T_Q": {
+     "address": "D",
+     "cusp": [
+      6,
+      0,
+      0
+     ]
+    }
+   },
+   "rings": {
+    "K_Q": {
+     "kind": "circle",
+     "centre": [
+      5,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "C",
+      "D"
+     ]
+    }
+   },
+   "named_cusps": {
+    "T_Q": [
+     "K_Q"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_Q": 6.283185289235514
+    },
+    "cusp": {
+     "K_Q": [
+      0
+     ]
+    },
+    "ringTorus": [
+     {
+      "ring": "K_Q",
+      "kind": "circle",
+      "torus": "T_Q",
+      "named": true,
+      "min": 0.0012630433939825824,
+      "minAll": 0,
+      "ballGap": -1
+     }
+    ],
+    "ringRing": [],
+    "torusTorus": [],
+    "reading": {
+     "K_Q": {
+      "met": [
+       "C",
+       "D"
+      ],
+      "outside": 2.093871497637948
+     }
+    },
+    "front": null,
+    "unique": [
+     "C",
+     "D"
+    ]
+   }
+  },
+  {
+   "frame": "F2",
+   "tick": 2,
+   "tori": {
+    "T_Q": {
+     "address": "D",
+     "cusp": [
+      6,
+      0,
+      0
+     ]
+    }
+   },
+   "rings": {
+    "K_Q": {
+     "kind": "circle",
+     "centre": [
+      5,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "C",
+      "D"
+     ]
+    }
+   },
+   "named_cusps": {
+    "T_Q": [
+     "K_Q"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_Q": 6.283185289235514
+    },
+    "cusp": {
+     "K_Q": [
+      0
+     ]
+    },
+    "ringTorus": [
+     {
+      "ring": "K_Q",
+      "kind": "circle",
+      "torus": "T_Q",
+      "named": true,
+      "min": 0.0012630433939825824,
+      "minAll": 0,
+      "ballGap": -1
+     }
+    ],
+    "ringRing": [],
+    "torusTorus": [],
+    "reading": {
+     "K_Q": {
+      "met": [
+       "C",
+       "D"
+      ],
+      "outside": 2.093871497637948
+     }
+    },
+    "front": null,
+    "unique": [
+     "C",
+     "D"
+    ]
+   }
+  },
+  {
+   "frame": "F3",
+   "tick": 3,
+   "tori": {
+    "T_Q": {
+     "address": "C",
+     "cusp": [
+      4,
+      0,
+      0
+     ]
+    }
+   },
+   "rings": {
+    "K_Q": {
+     "kind": "circle",
+     "centre": [
+      5,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "C",
+      "D"
+     ]
+    }
+   },
+   "named_cusps": {
+    "T_Q": [
+     "K_Q"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_Q": 6.283185289235514
+    },
+    "cusp": {
+     "K_Q": [
+      1.2246467991473532e-16
+     ]
+    },
+    "ringTorus": [
+     {
+      "ring": "K_Q",
+      "kind": "circle",
+      "torus": "T_Q",
+      "named": true,
+      "min": 0.0012630433939825685,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     }
+    ],
+    "ringRing": [],
+    "torusTorus": [],
+    "reading": {
+     "K_Q": {
+      "met": [
+       "C",
+       "D"
+      ],
+      "outside": 2.093871497637948
+     }
+    },
+    "front": null,
+    "unique": [
+     "C",
+     "D"
+    ]
+   }
+  },
+  {
+   "frame": "F4",
+   "tick": 4,
+   "tori": {
+    "T_Q": {
+     "address": "C",
+     "cusp": [
+      4,
+      0,
+      0
+     ]
+    }
+   },
+   "rings": {
+    "K_Q": {
+     "kind": "circle",
+     "centre": [
+      5,
+      0,
+      0
+     ],
+     "radius": 1,
+     "plane": "xz",
+     "span": [
+      "C",
+      "D"
+     ]
+    }
+   },
+   "named_cusps": {
+    "T_Q": [
+     "K_Q"
+    ]
+   },
+   "checks": {
+    "lengths": {
+     "K_Q": 6.283185289235514
+    },
+    "cusp": {
+     "K_Q": [
+      1.2246467991473532e-16
+     ]
+    },
+    "ringTorus": [
+     {
+      "ring": "K_Q",
+      "kind": "circle",
+      "torus": "T_Q",
+      "named": true,
+      "min": 0.0012630433939825685,
+      "minAll": 1.4997597826618576e-32,
+      "ballGap": -0.9999999999999999
+     }
+    ],
+    "ringRing": [],
+    "torusTorus": [],
+    "reading": {
+     "K_Q": {
+      "met": [
+       "C",
+       "D"
+      ],
+      "outside": 2.093871497637948
+     }
+    },
+    "front": null,
+    "unique": [
+     "C",
+     "D"
+    ]
+   }
+  }
+ ],
+ "address_model": [
+  {
+   "frame": "F0",
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "own": {
+    "T_H": [
+     "C",
+     "D"
+    ],
+    "T_S": [
+     "B",
+     "C"
+    ],
+    "T_P": [
+     "A",
+     "B"
+    ]
+   },
+   "unique": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  },
+  {
+   "frame": "F1",
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "own": {
+    "T_H": [
+     "D"
+    ],
+    "T_S": [
+     "C",
+     "D"
+    ],
+    "T_P": [
+     "B",
+     "C"
+    ]
+   },
+   "unique": [
+    "B",
+    "C",
+    "D"
+   ],
+   "Pnepr": true,
+   "torusEvent": true,
+   "ringEvent": false,
+   "released": [
+    "A"
+   ],
+   "attached": []
+  },
+  {
+   "frame": "F2",
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "own": {
+    "T_H": [
+     "D",
+     "E"
+    ],
+    "T_S": [
+     "C",
+     "D"
+    ],
+    "T_P": [
+     "B",
+     "C"
+    ]
+   },
+   "unique": [
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "Pnepr": true,
+   "torusEvent": false,
+   "ringEvent": true,
+   "released": [],
+   "attached": [
+    "E"
+   ]
+  },
+  {
+   "frame": "F3",
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "own": {
+    "T_H": [
+     "E"
+    ],
+    "T_S": [
+     "D",
+     "E"
+    ],
+    "T_P": [
+     "C",
+     "D"
+    ]
+   },
+   "unique": [
+    "C",
+    "D",
+    "E"
+   ],
+   "Pnepr": true,
+   "torusEvent": true,
+   "ringEvent": false,
+   "released": [
+    "B"
+   ],
+   "attached": []
+  },
+  {
+   "frame": "F4",
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "own": {
+    "T_H": [
+     "E",
+     "F"
+    ],
+    "T_S": [
+     "D",
+     "E"
+    ],
+    "T_P": [
+     "C",
+     "D"
+    ]
+   },
+   "unique": [
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "Pnepr": true,
+   "torusEvent": false,
+   "ringEvent": true,
+   "released": [],
+   "attached": [
+    "F"
+   ]
+  }
+ ],
+ "table": [
+  [
+   "C/B/A",
+   "C–D",
+   "B–C",
+   "A–B",
+   "A B C D (4)"
+  ],
+  [
+   "D/C/B",
+   "смято: только продольный D; не C/E",
+   "C–D",
+   "B–C",
+   "B C D (3)"
+  ],
+  [
+   "D/C/B",
+   "D–E",
+   "C–D",
+   "B–C",
+   "B C D E (4)"
+  ],
+  [
+   "E/D/C",
+   "смято: только продольный E; не D/F",
+   "D–E",
+   "C–D",
+   "C D E (3)"
+  ],
+  [
+   "E/D/C",
+   "E–F",
+   "D–E",
+   "C–D",
+   "C D E F (4)"
+  ]
+ ]
+}
