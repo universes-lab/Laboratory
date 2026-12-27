@@ -3,11 +3,11 @@
 **Dot / Independent Control → Chief Integrator · 26.12.2026**  
 **Копия:** Автору. **Статус:** рабочая отрицательная проверка двух частных моделей; канон и паспорта не изменены. Визуализация физического движения — HOLD.
 
-Основания: [результат Claude_A](DS-C12_CLAUDE_A_RESULT_2026-12-26.md), [его код](DS-C12_CLAUDE_A_CHECK.py), [данные профилей](DS-C12_CLAUDE_A_DATA.npz), [вывод](DS-C12_CLAUDE_A_CHECK_OUTPUT.txt), [циклы](DS-C12_CLAUDE_A_THREAD_CYCLES_OUTPUT.txt), [DS-I04](DS-I04_DOT_DISJOINT_CELLS_AND_THREAD_CONTROL_2026-12-26.md), [стратегическое заключение Интегратора](DS-I05_INTEGRATOR_STRATEGIC_RESPONSE_AND_DOT_CONTROL_2026-12-26.md). Авторское уточнение 18:11: нельзя разрывать собственную 2D/1D связь и ловушку для чужого кольца; нет мгновенной команды реверса всему составу.
+Основания: [результат Claude_A](Archive/DS-I01_DS-B08_Rigid_Body_Geometric_Controls_2026-12-26/DS-C12_CLAUDE_A_RESULT_2026-12-26.md), [его код](Archive/DS-I01_DS-B08_Rigid_Body_Geometric_Controls_2026-12-26/DS-C12_CLAUDE_A_CHECK.py), [данные профилей](Archive/DS-I01_DS-B08_Rigid_Body_Geometric_Controls_2026-12-26/DS-C12_CLAUDE_A_DATA.npz), [вывод](Archive/DS-I01_DS-B08_Rigid_Body_Geometric_Controls_2026-12-26/DS-C12_CLAUDE_A_CHECK_OUTPUT.txt), [циклы](Archive/DS-I01_DS-B08_Rigid_Body_Geometric_Controls_2026-12-26/DS-C12_CLAUDE_A_THREAD_CYCLES_OUTPUT.txt), [DS-I04](DS-I04_DOT_DISJOINT_CELLS_AND_THREAD_CONTROL_2026-12-26.md), [стратегическое заключение Интегратора](DS-I05_INTEGRATOR_STRATEGIC_RESPONSE_AND_DOT_CONTROL_2026-12-26.md). Авторское уточнение 18:11: нельзя разрывать собственную 2D/1D связь и ловушку для чужого кольца; нет мгновенной команды реверса всему составу.
 
 ## 1. Оболочка: проверенный результат
 
-Независимый скрипт [проверки](DS-C12_DOT_INDEPENDENT_CHECK.py) не импортирует реализацию Claude_A: интегрирует исходный полином, измеряет сохранённые кусочно-линейные поверхности (усечённые конусы) и треугольные сетки C1/C2, вычисляет конечные сцепки из целочисленных координат. [Вывод проверки](DS-C12_DOT_INDEPENDENT_CHECK_OUTPUT.txt).
+Независимый скрипт [проверки](Archive/DS-I01_DS-B08_Rigid_Body_Geometric_Controls_2026-12-26/DS-C12_DOT_INDEPENDENT_CHECK.py) не импортирует реализацию Claude_A: интегрирует исходный полином, измеряет сохранённые кусочно-линейные поверхности (усечённые конусы) и треугольные сетки C1/C2, вычисляет конечные сцепки из целочисленных координат. [Вывод проверки](Archive/DS-I01_DS-B08_Rigid_Body_Geometric_Controls_2026-12-26/DS-C12_DOT_INDEPENDENT_CHECK_OUTPUT.txt).
 
 | Контроль | Dot, R² | Объёмы слоёв, R³ |
 |---|---:|---|

@@ -48,7 +48,7 @@
 
 - [Единый документ с дословным текстом Автора, уточнениями Интегратора и Dot, контрольными примерами и заданиями](../Dynamics_Stage/DS-I02_CORRECTED_PHOTON_LATCHER_AND_VACUUM_OSCILLATIONS_WORKING_PACKET_r0.1_2026-12-26.md).
 - [Авторское обсуждение и первый стратегический ответ](../Dynamics_Stage/DS-I02_AUTHOR_AND_INTEGRATOR_ENVELOPE_DISCUSSION_2026-12-26.md).
-- [Тактическая очередь DS-I02 и независимый контрпример](../Dynamics_Stage/DS-I02_DOT_TACTICAL_ENVELOPE_CONTROL_2026-12-26.md).
+- [Тактическая очередь DS-I02 и независимый контрпример](../Dynamics_Stage/Archive/DS-I01_DS-B08_Rigid_Body_Geometric_Controls_2026-12-26/DS-I02_DOT_TACTICAL_ENVELOPE_CONTROL_2026-12-26.md).
 - [Проверка Интегратора DS-I01](../Dynamics_Stage/DS-I01_Integrator_2026-12-26.md), [взаимный контроль Dot](../Dynamics_Stage/DS-I01_DOT_MUTUAL_REVIEW_2026-12-26.md).
 - [Прежний дайджест второго этажа](../Dynamics_Stage/DS-E02_SECOND_FLOOR_DISCUSSION_DIGEST_r0.2_2026-12-25.md) остаётся основной предметной опорой следующего черновика. Новый раздел не заменяет его, а объясняет поворот от коллективных структур к происхождению элементарного хода.
 
