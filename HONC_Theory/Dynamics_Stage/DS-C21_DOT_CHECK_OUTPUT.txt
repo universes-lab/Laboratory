@@ -1,0 +1,16 @@
+baseline cycle 90 A at BC [5]
+d  first_BC  same_BC_cycle  same_ABC_cycle  fixed_frame  A_at_BC  cyclic_shift
+1 35 True True True [5] [0]
+2 85 True False False [1] []
+3 45 True False False [3] []
+4 5 True True False [5] [30]
+5 5 True True False [5] [30]
+6 55 True False False [1] []
+7 15 True False False [3] []
+8 15 True False False [3] []
+9 65 True True False [5] [60]
+10 25 True False False [1] []
+11 75 True False False [3] []
+totals [11, 4, 1]
+coverage formula: PB,PC=2..30; w=0..30 passed
+w=1 is not universal: PB,PC,w= 6 5 1 covered 2 of 6
