@@ -1,0 +1,7 @@
+60.1413 w 3 base mean 8.0 same mean 15/15; time-labelled journal 15 /15; complete relative state cycle 15 /15
+65 w 3 base mean 9.513368017066666 same mean 15/15; time-labelled journal 1 /15; complete relative state cycle 1 /15
+  counterexample delay 1.0 baseline event groups 8 new 24 baseline simultaneous sizes [1] new [1]
+65 w 4 base mean 8.8649739872 same mean 15/15; time-labelled journal 0 /15; complete relative state cycle 0 /15
+  counterexample delay 0.5 baseline event groups 2 new 16 baseline simultaneous sizes [4] new [1, 3]
+Identical guest-event journal in [0,24): [3, 11, 19]
+At t=3 the same long-arc mark came from own-cusp t=-32, not t=0; actual next own-cusp of mark leaving t=0 is t=48, not t=8.
