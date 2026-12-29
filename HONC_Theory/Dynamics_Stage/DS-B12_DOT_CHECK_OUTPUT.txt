@@ -1,0 +1,9 @@
+candidate sites 1584 cover radius bound 3.394670007421574 full index bounds [-6 -5 -4] [9 5 4]
+cells 168 max nearest-site violation 1.0334999522854105e-10 volume 793.6000000037043 volume error each 1.2994316733738742e-10 directed matching faces 1658 window faces 192 face geometry error 0.0 face area error 1.8821655345391264e-10 det 9.162548772039358
+normalized replay geometry 0.0 0.0
+K_H y=0 non-cusp -1 theta -2.9858374264124663 circle residual -0.006052671513205321
+K_H y=0 non-cusp 0 theta -0.9952791421374887 circle residual 2.316403102972899
+K_H y=0 non-cusp 1 theta 0.9952791421374887 circle residual -0.7721343676576329
+K_H y=0 non-cusp 2 theta 2.9858374264124663 circle residual 0.018158014539616296
+all-sites analytic tor boundary minimum 0.0
+HTML subset cells 36 max rounded vertex delta 4.919700000050042e-06
