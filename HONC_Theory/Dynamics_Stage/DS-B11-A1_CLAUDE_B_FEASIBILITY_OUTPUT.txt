@@ -1,0 +1,8 @@
+beta=60.14129759: w0 >= -0.1845 (ball R inside), w0 <= 0.1845 (tori), w0 <= -0.0458 (rings) -> WINDOW; ring share in guest cell at w0=0: 0.0077; S8 (det -1) residual 2.4e-15
+beta=65.0: w0 >= -0.0422 (ball R inside), w0 <= 0.0422 (tori), w0 <= -0.5519 (rings) -> no window; ring share in guest cell at w0=0: 0.0867; S8 (det -1) residual 2.5e-15
+beta=67.0: w0 >= 0.0121 (ball R inside), w0 <= -0.0121 (tori), w0 <= -0.7554 (rings) -> no window; ring share in guest cell at w0=0: 0.1148; S8 (det -1) residual 2.6e-15
+cubic margin/R^2 by neighbour distance (periods): {1.0: 1.1706, 1.4142: -0.8285}
+FCC 12 margin/R^2 by neighbour distance (periods): {0.7071: -0.0001, 1.0: -1.4147}
+BCC 14 margin/R^2 by neighbour distance (periods): {0.866: -0.5994, 1.0: -1.0007}
+A15 12/14 margin/R^2 by neighbour distance (periods): {0.559: -0.9256, 0.866: -1.7344, 0.5: -0.0007, 0.6124: -1.3622}
+simultaneous presentation of one ring in both cusps (6 labels, 48 units): long arc 35 units / 4 gaps = 8.75 ; short arc 13 / 2 = 6.5 ; rigid equal gap = 8
