@@ -1,0 +1,5 @@
+Fixed equally spaced marks: 0/96 simultaneous phases.
+Spatial bound on half-unit grid: 13/2
+Exact continuous witness: 35/4, 35/4, 35/4, 35/4, 13/2, 13/2
+Full exclusive nearest-neighbor ring: two admissible updates, N=2..14.
+Full occupancy and fixed ordering coexist with a local change of value; not an address move.
