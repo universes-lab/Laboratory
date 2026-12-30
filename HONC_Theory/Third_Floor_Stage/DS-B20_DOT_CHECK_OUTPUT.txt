@@ -1,0 +1,14 @@
+HTML embedded data equals DATA; all 80 tor/ring/cusp records, guests, parts, way and four source exits exact
+ring lengths verified: 80
+without 256 cells, all 6912 site halfspaces: max violation 4.46500492534696e-06 volume extrema 9.162547599576232 9.162554282598101
+with 256 cells, all 6912 site halfspaces: max violation 4.331888034059261e-06 volume extrema 9.162547175098283 9.162554630486852
+side 28 77 area 2.882168742302465 center-to-center lower bound 1.2095276983708885 point [2.9535285271254472, -1.3695635920037934, 5.152444346780037]
+side 26 166 area 2.91601634006382 center-to-center lower bound 1.0662252897464501 point [0.022910355606556673, -1.0293753850666696, 2.7501681296889786]
+all four displayed paths with extended rays
+пора 1, окно +y 1.1059503260280126
+между порой 1 и аркой 1.1074266597911855
+между аркой и порой 2 1.2095276983708885
+пора 2, окно −x 1.109340434213141
+DONE
+site offplane 77 0.5315988052804986
+site offplane 166 2.2764955620743157
