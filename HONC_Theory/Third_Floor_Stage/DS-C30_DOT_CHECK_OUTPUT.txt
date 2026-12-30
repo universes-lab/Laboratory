@@ -1,0 +1,8 @@
+All close tor pairs (sampled, including intended junctions): 74 minimum (np.float64(8.307354804060196e-12), "U1a'", "U2a'")
+Negative below 1e-6: []
+All guest sphere clearances (tor then ring):
+G (np.float64(0.020879630036023666), 'G1') (np.float64(0.46785902721261685), 'G6')
+G' (np.float64(0.020879630036023666), "G1'") (np.float64(0.46785902721261685), "G6'")
+address length shares B1 {'Qs': 0.49999999999999994, 'B1': 0.5000000000000001}
+address length shares N {'B1': 0.33333333333333326, 'N': 0.3333333333333334, "Qs'": 0.33333333333333337}
+address length shares N' {'Qs': 0.3333958333344241, "B1'": 0.33333333333333326, "N'": 0.33327083333224267}
