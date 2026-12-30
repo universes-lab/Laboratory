@@ -1,0 +1,9 @@
+ring lengths verified: 75
+all cells: 256 volume min/max 9.162548771799297 9.162548772171144 total error 0.0 max vertex violation vs every periodic site 6.661338147750939e-16
+pore 1 faces 15 tor/ring/guest separation 0.05866884636862163 0.3606190663170637 9.973196561403196
+  window 1 path lower bound 1.1059503260280128 exit face empty site 139 straight extension to beyond all projections 0.8273679564821435
+  window 2 path lower bound 1.1076454631302604 exit face empty site 117 straight extension to beyond all projections 0.9447267917081734
+pore 2 faces 15 tor/ring/guest separation 0.05625336957898025 0.3583210710902723 12.50192082758624
+  window 1 path lower bound 1.1076125792143803 exit face empty site 175 straight extension to beyond all projections 1.9736512039036882
+  window 2 path lower bound 1.1095175567503541 exit face empty site 93 straight extension to beyond all projections 1.0356569898467225
+DONE

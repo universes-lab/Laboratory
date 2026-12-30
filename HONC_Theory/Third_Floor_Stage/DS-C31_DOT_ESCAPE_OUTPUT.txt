@@ -1,0 +1,5 @@
+ring lengths verified: 75
+1 1 ray direction [-1. -0. -0.] endpoint [-14.40073765   0.25         0.15      ] clearance lower bound 1.1059503260280126
+1 2 ray direction [-0.51989603 -0.71985604 -0.45990803] endpoint [ -7.57407165 -10.23717613  -3.75014031] clearance lower bound 1.218787761997523
+2 1 ray direction [-0.48481238 -0.62931142 -0.60739122] endpoint [ -5.46369247 -10.60796684  -4.90462925] clearance lower bound 1.9736512039036882
+2 2 ray direction [-0.55963892 -0.60149825 -0.57009134] endpoint [ -9.50819419 -10.61010886  -1.81951126] clearance lower bound 1.0356569898467225
