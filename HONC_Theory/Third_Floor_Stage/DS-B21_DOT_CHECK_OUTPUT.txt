@@ -1,0 +1,10 @@
+All embedded dataset and all 9 source fields equal original DS-C33, source SHA verified
+ring lengths verified: 86
+к поре 1 и наружу continuous clearance >= 1.0928649 reported 1.0928649 end behind all centers min 4.0
+к поре 2 и наружу continuous clearance >= 1.0932718 reported 1.0932718 end behind all centers min 4.0
+в третье плечо и наружу continuous clearance >= 1.1078089 reported 1.1078089 end behind all centers min 4.0
+между порой 1 и контуром V continuous clearance >= 1.1074267 reported 1.1074267 end behind all centers min 4.00123
+между новой аркой и порой 2 continuous clearance >= 1.0585536 reported 1.0585536 end behind all centers min 4.93416
+A window counts [2, 2, 2, 1]
+B window counts [2, 2, 2, 1]
+C window counts [2, 3, 2, 2]
