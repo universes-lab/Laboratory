@@ -1,0 +1,19 @@
+ring lengths verified: 86
+all 80 old tori/rings and both guests unchanged
+cusp occupancy 1/2/3/4: [9, 59, 18, 0]
+foam_control all cells: 256 volume min/max 9.162548772039344 9.162548772039365 total error 0.0
+cell 26 min sep 0.07283366 window groups [[28, 161, 181], [34, 67, 226]]
+cell 27 min sep 0.06684047 window groups [[28, 102, 177], [50, 144, 202]]
+cell 28 min sep 0.05324728 window groups [[26, 161, 178], [27, 29, 78, 102, 177, 207, 255]]
+cell 29 min sep 0.04951388 window groups [[28, 32, 56, 78, 112, 171, 189, 255]]
+foam all cells: 256 volume min/max 9.162548772039345 9.162548772039365 total error 0.0
+cell 32 min sep 0.08163107 window groups [[34, 223, 243], [143, 254]]
+cell 33 min sep 0.08336828 window groups [[34, 117, 241], [62, 100, 167]]
+cell 34 min sep 0.12749607 window groups [[32, 223, 243], [33, 117], [35]]
+cell 35 min sep 0.05856221 window groups [[34], [129, 146, 152, 176, 212, 231, 237]]
+old passage clearance >= 1.092863613131757
+third arm clearance >= 1.107808924247977
+departure from prior plane degrees 23.91597365246735
+direction matrix determinant -0.4022850003714085
+direction singular values [1.34150333 1.05834019 0.28334581]
+graph control: local ranks 2,2; global rank 3 (not a physical packing)

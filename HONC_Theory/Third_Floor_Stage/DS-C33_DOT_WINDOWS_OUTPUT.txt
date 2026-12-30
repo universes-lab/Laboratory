@@ -1,0 +1,17 @@
+ring lengths verified: 86
+window neighbour 62 conservative separation 0.015821905271973098
+window neighbour 100 conservative separation 0.02383015366753945
+window neighbour 117 conservative separation 0.028152117575357922
+window neighbour 129 conservative separation 0.07226064249555096
+window neighbour 143 conservative separation 0.024856063131431256
+window neighbour 146 conservative separation 0.07297283294729671
+window neighbour 152 conservative separation 0.21394718970911963
+window neighbour 167 conservative separation 0.0294159540287325
+window neighbour 176 conservative separation 0.3296956337541466
+window neighbour 212 conservative separation 0.09058711386433005
+window neighbour 223 conservative separation 0.021503345567621086
+window neighbour 231 conservative separation 0.34775147591849737
+window neighbour 237 conservative separation 0.023887513242718834
+window neighbour 241 conservative separation 0.020461261353016253
+window neighbour 243 conservative separation 0.02211633548354282
+window neighbour 254 conservative separation 0.022501698548995048
