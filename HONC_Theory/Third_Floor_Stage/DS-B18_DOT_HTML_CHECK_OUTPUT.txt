@@ -1,0 +1,2 @@
+PASS: HTML scripts parse, embedded data identical to DATA.json
+PASS: actual HTML ring function, length error 1.0965481944680278e-7 cusps [ 8, 42, 12, 0 ]

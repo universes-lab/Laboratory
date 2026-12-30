@@ -1,0 +1,6 @@
+Exact source fields: 62 tori, 62 rings, 2 guests, casps, contour
+128 convex hulls: volume min/max 9.162548594713822 9.162549220345715 sum vs cube 2.8859707981609972e-05
+All vertices tested against all 3456 periodic sites; worst excess R^2 4.873049692655229e-07
+Face areas 1852 max error R^2 5.09271505499953e-06
+Rejected arc length / fraction 0.9223643638391543 0.1467988478609603 nearest allowed difference -0.6517705246844101 tor gap 0.272833671323807
+PASS: rejected address entry is not tor penetration in this pose.

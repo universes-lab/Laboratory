@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DS-B18 · Первый межмодульный контур</title>
+<style>
+:root{--bg:#f6f7f8;--ink:#1d252c;--mut:#5a6670;--line:#d3d9de;--panel:#fff;--A:#2f6fa3;--B:#a8640a;--X:#b3264a;--C:#0f7f72}
+@media(prefers-color-scheme:dark){:root{--bg:#14181c;--ink:#e9edf0;--mut:#a3aeb7;--line:#38424b;--panel:#1c2228;--A:#77b3e2;--B:#e6a64c;--X:#ff7d9b;--C:#4fcbb9}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 344px;height:100vh}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+#v{position:relative;flex:1;min-height:0;overflow:hidden}canvas{display:block;touch-action:none}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:16px;overflow:auto}
+h1{font-size:18px;line-height:1.25;margin:0 0 6px}h2{font-size:14px;margin:18px 0 6px}p{margin:0 0 8px}.m{color:var(--mut)}
+label{display:flex;gap:8px;align-items:center;min-height:32px;cursor:pointer}label.off{opacity:.45;cursor:default}input{width:18px;height:18px;accent-color:var(--A);flex:none}
+button{font:inherit;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}:focus-visible{outline:2px solid var(--A);outline-offset:2px}.r{display:flex;gap:6px;margin:8px 0}[hidden]{display:none!important}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}td{padding:5px 0;border-top:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;padding-left:8px;font-variant-numeric:tabular-nums}
+.s{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}.s.e{background:none!important;border:2px dashed var(--mut)}
+.t{position:absolute;left:0;top:0;pointer-events:none;font-size:13px;font-weight:600;white-space:nowrap;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 4px var(--bg)}
+@media(max-width:820px){body{display:block;height:auto}#v{height:58vh;flex:none}aside{border-left:0;border-top:1px solid var(--line)}}
+</style></head><body>
+<main><nav id="nav" aria-label="Вид"></nav><div id="v" role="img" aria-label="Объёмная модель контура между двумя модулями"></div></main>
+<aside><h1 id="h"></h1><div id="txt"></div>
+<div class="r" id="side" hidden><button data-p="">Первый модуль</button><button data-p="'">Второй модуль</button></div>
+<h2>Показать</h2><div id="tg"></div>
+<h2>Границы показа</h2><p class="m">Одна неподвижная поза DS-C30, R = 1. Толщина колец условна. Соседние торы в нитях и циклах касаются, оба кольца Z2 совпадают. Движение, силы и устойчивость не показаны.</p></aside>
+<script>/*THREE*/</script><script>/*ORBIT*/</script><script>const D=/*DATA*/;</script>
+<script>
+const $=s=>document.querySelector(s),box=$('#v'),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),V=a=>new THREE.Vector3(...a),nice=s=>s.replace("'",'′');
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.05,300),R=new THREE.WebGLRenderer({antialias:true});box.appendChild(R.domElement);R.setPixelRatio(Math.min(devicePixelRatio,2));
+const ctl=new THREE.OrbitControls(cam,R.domElement);sc.add(new THREE.AmbientLight(0xffffff,.64));const li=new THREE.DirectionalLight(0xffffff,.55);cam.add(li);li.position.set(2,3,4);sc.add(cam);
+const T=D.source.tori,K=D.source.rings,F=D.foam,occ=F.names,pr=n=>n.endsWith("'"),flip=(n,p)=>p?(pr(n)?n.slice(0,-1):n+"'"):n;
+const cn=n=>n.replace("'",'')=='N'?'--X':pr(n)?'--B':'--A';
+// точка кольца по доле параметра t; те же формулы, что ring() в DS-C30
+const S0=.55,G0=2*Math.PI*(1-S0)/(3*Math.sqrt(3));
+function at(r,t){t=((t%1)+1)%1;const o=[0,1,2];if(r.kind=='ellipse'){const a=2*Math.PI*t,c=r.p*Math.cos(a),s=r.q*Math.sin(a);return o.map(i=>r.C[i]+c*r.u[i]+s*r.W[i])}
+ const q=t*6,j=Math.floor(q),k=j>>1,w=q-j,f=2*Math.PI*k/3,g=f+Math.PI/3;let x,y;if(j%2==0){const a=f-Math.PI/3+w*2*Math.PI/3;x=G0*Math.cos(f)+S0*Math.cos(a);y=G0*Math.sin(f)+S0*Math.sin(a)}else{const l=w*Math.sqrt(3)*G0;x=G0*Math.cos(f)+S0*Math.cos(g)-l*Math.sin(g);y=G0*Math.sin(f)+S0*Math.sin(g)+l*Math.cos(g)}
+ return o.map(i=>r.O[i]+x*r.ex[i]+y*r.ey[i])}
+const mats=[];function mat(v,o=1,line){const M=line?THREE.LineBasicMaterial:THREE.MeshStandardMaterial,m=new M({transparent:o<1,opacity:o,depthWrite:o>=1,side:THREE.DoubleSide,...(line?{}:{roughness:.75})});m.userData=v;m.color.set(css(v));mats.push(m);return m}
+const tg=new THREE.TorusGeometry(.5,.4995,36,64),z=new THREE.Vector3(0,0,1);
+let root,L=[],mode='loop',side='';const st={tor:1,ring:1,guest:1,lab:1,foam:1,rest:0,edge:1,solid:0};
+function torus(t,v,o){const m=new THREE.Mesh(tg,mat(v,st.solid?1:o));m.position.copy(V(t.A));m.quaternion.setFromUnitVectors(z,V(t.T));root.add(m)}
+function arc(r,a,b,v,w){const n=Math.max(24,Math.round(240*(b-a))),full=b-a>.9999,p=[];for(let i=0;i<(full?n:n+1);i++)p.push(V(at(r,a+(b-a)*i/n)));root.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p,full),n*2,w,8,full),mat(v)))}
+const ringAll=(r,v,w=.024)=>arc(r,0,1,v,w);
+function dot(p,v='--ink',r=.06){const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),mat(v));m.position.copy(V(p));root.add(m)}
+function lab(t,p,v='--ink',dx=10,dy=-22){const e=document.createElement('div');e.className='t';e.textContent=t;e.style.color=`var(${v})`;box.appendChild(e);L.push({e,p:V(p),dx,dy})}
+function poly(vs,fs,v,o,edge=.9){const P=[],E=[];for(const f of fs){for(let i=1;i<f.length-1;i++)P.push(...vs[f[0]],...vs[f[i]],...vs[f[i+1]]);f.forEach((a,i)=>E.push(...vs[a],...vs[f[(i+1)%f.length]]))}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.computeVertexNormals();if(o)root.add(new THREE.Mesh(g,mat(v,o)));const h=new THREE.BufferGeometry();h.setAttribute('position',new THREE.Float32BufferAttribute(E,3));root.add(new THREE.LineSegments(h,mat(v,edge,1)))}
+const cellOf=(n,o=.13)=>{const c=F.cells[occ.indexOf(n)];poly(c.v,c.f.map(f=>f[1]),cn(n),o)};
+const rest=()=>{for(let i=8;i<128;i++){const c=F.cells[i];poly(c.v,c.f.map(f=>f[1]),'--mut',0,.22)}};
+const edge4=()=>{const[a,b]=D.edge4.map(V);root.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(a,b),1,.035,8),mat('--ink')));if(st.lab)lab('четвёрное ребро',[0,0,D.edge4[1][2]],'--ink')};
+const row=(c,a,b)=>`<tr><td>${c?`<span class="s ${c=='e'?'e':''}" style="background:var(${c})"></span>`:''}${a}</td><td>${b}</td></tr>`,tab=r=>`<table>${r.join('')}</table>`,cen=ns=>ns.reduce((s,n)=>s.add(V(T[n].A)),new THREE.Vector3()).multiplyScalar(1/ns.length);
+const M={
+full:{b:'Вся сборка',h:'62 узла: два модуля и два моста',no:['foam','rest','edge'],fit:()=>[new THREE.Vector3(0,0,0),[.12,-.1,1],11.8],
+ t:()=>`<p>У каждого модуля свой Qs, целый рукав с G8, W4 и Z2 и короткая нить из одного L1. Второй рукав DS-B17 здесь укорочен до B1.</p>`+tab([row('--A','Первый модуль','30 узлов'),row('--B','Второй модуль','30 узлов'),row('--X','Мосты N и N′','2 узла'),row('--mut','Гости в G8','2')])+`<p class="m">Ячейки в этом виде не показаны: их разбивка построена только вокруг восьми узлов середины.</p>`,
+ d(){for(const n in T){if(st.tor)torus(T[n],cn(n),.3);if(st.ring)ringAll(K[n],cn(n),n.replace("'",'')=='N'?.05:.035)}
+  if(st.guest)for(const g in D.source.guests){const m=new THREE.Mesh(new THREE.SphereGeometry(1,40,28),mat('--mut'));m.position.copy(V(D.source.guests[g]));root.add(m)}
+  if(st.lab){for(const p of['',"'"]){const c=p?'--B':'--A',q=p?'′':'',mid=k=>{const a=Object.keys(T).filter(n=>T[n].grp==k&&/^[GWZ]\d/.test(n)&&pr(n)==!!p).map(n=>T[n].A);return[0,1,2].map(i=>a.reduce((s,x)=>s+x[i],0)/a.length)};lab('G8'+q+' с гостем',mid('G'),c,-40,-70);lab('W4'+q,mid('W'),c,26,-10);lab('Z2'+q,mid('Z'),c,26,-10);lab('Qs'+q,T['Qs'+p].A,'--ink')}lab('контур',[0,0,0],'--X',-24,34)}}},
+loop:{b:'Контур',h:'Контур: Qs → B1 → Qs′ → B1′',no:['guest'],fit:()=>[new THREE.Vector3(0,0,.1),[.05,-.42,1],4.1],
+ t:()=>`<p>Два Qs, два крайних L1 и два моста замыкают круг между модулями. A1 и A1′ — начала рукавов.</p>`+tab([row('','Самая близкая пара торов, B1–Qs′','0,029R'),row('','Кольцо и чужой тор, K_Qs′–B1','0,146R'),row('','Свободный шар в середине','0,49R')])+`<p>Пустой ячейки внутри контура нет: ячейки Qs, B1, Qs′ и B1′ сходятся на одном ребре.</p><p class="m">Четвёрное ребро — особенность этой условной разбивки, а не свойство физической пены: в мыльной пене на ребре обычно сходятся три ячейки.</p><p class="m">Разбивка состоит из 128 ячеек равного объёма, 9,1625R³. Цветные восемь содержат узлы контура. Остальные 120 не объявлены пустым пространством: в целой сборке там могут идти рукава.</p>`,
+ d(){if(st.foam)occ.forEach(n=>cellOf(n));if(st.rest)rest();if(st.edge)edge4();for(const n of occ){if(st.tor)torus(T[n],cn(n),.34);if(st.ring)ringAll(K[n],cn(n),/^(B1|N)/.test(n)?.045:.02);dot(T[n].A);if(st.lab)lab(nice(n)+(n[0]=='A'?', к рукаву':n[0]=='N'?', мост':''),T[n].A,'--ink')}}},
+qs:{b:'Касп Qs',side:1,no:['guest','rest','edge'],fit(){const q=T['Qs'+side],a=V(q.T);return[V(q.A),a.multiplyScalar(-1).add(new THREE.Vector3(side?.55:-.55,side?.35:-.35,-.2)).toArray(),2.75]},get h(){return'Касп Qs'+(side?'′':'')+': три чужих кольца'},
+ t(){const s=side?'′':'',o=side?'':'′';return`<p>В каспе сходятся рукав, короткая нить и мост соседнего модуля.</p>`+tab([row('--A','K_A1'+s+', рукав','чужое'),row('--C','K_B1'+s+', короткая нить','чужое'),row('--X','K_N'+o+', мост','чужое'),row('','<b>Занято</b>','<b>3 из 3</b>')])+`<p>Своё кольцо Qs${s} лежит на экваторе и через касп не проходит. Четвёртого кольца здесь нет.</p>`},
+ d(){const q='Qs'+side,n=['A1'+side,'B1'+side,flip("N'",side)],c=['--A','--C','--X'];if(st.foam)[q,...n].forEach(x=>cellOf(x,.07));if(st.tor){torus(T[q],'--mut',.34);n.forEach((x,i)=>torus(T[x],c[i],.16))}if(st.ring){ringAll(K[q],'--mut',.02);n.forEach((x,i)=>ringAll(K[x],c[i],.035))}dot(T[q].A,'--ink',.07);if(st.lab){lab('касп '+nice(q),T[q].A,'--ink',12,8);n.forEach((x,i)=>{const r=K[x],k=r.C||r.O,a=T[q].A;lab('K_'+nice(x),k.map((v,j)=>2*v-a[j]),c[i])});lab('своё кольцо, на экваторе',at(K[q],side?.6:.6),'--mut',-60,14)}}},
+b1:{b:'Касп B1',side:1,no:['guest','rest','edge'],fit(){const q=T['B1'+side];return[V(q.A),[side?-.7:.7,side?.9:-.9,-.75],2.7]},get h(){return'Касп B1'+(side?'′':'')+': два кольца и свободное место'},
+ t(){const s=side?'′':'';return`<p>B1${s} — крайний L1 короткой нити.</p>`+tab([row('--C','K_B1'+s,'своё'),row('--X','K_N'+s+', мост','чужое'),row('e','третье место','свободно'),row('','<b>Занято</b>','<b>2 из 3</b>')])+`<p class="m">Свободно только место в каспе. Хватит ли пространства для новой детали, здесь не проверялось. В целом DS-B17 это место занято.</p>`},
+ d(){const q='B1'+side,x='N'+side,y='Qs'+side;if(st.foam)[q,x,y].forEach(k=>cellOf(k,.07));if(st.tor){torus(T[q],'--C',.34);torus(T[x],'--X',.16);torus(T[y],'--mut',.16)}if(st.ring){ringAll(K[q],'--C',.035);ringAll(K[x],'--X',.035)}dot(T[q].A,'--ink',.07);if(st.lab){lab('касп '+nice(q)+': 2 из 3',T[q].A,'--ink',12,8);lab('K_'+nice(q),at(K[q],.25),'--C');lab('K_'+nice(x),at(K[x],.02),'--X');lab(nice(y),T[y].A,'--mut')}}},
+nb:{b:'Мост N',side:1,no:['guest','rest','edge'],fit(){const r=K['N'+side],n=V(r.ex).cross(V(r.ey));if(n.x*(side?-1:1)<0)n.negate();return[V(r.O),n.add(new THREE.Vector3(0,0,.25)).toArray(),2.9]},get h(){return'Мост N'+(side?'′':'')+': одно кольцо в трёх ячейках'},
+ t(){const s=side?'′':'',o=side?'':'′';return`<p>Кольцо проходит свой касп и два чужих. Цвет кольца показывает, в чьей ячейке лежит дуга, точки на нём — переходы через грани.</p>`+tab([row('--X','ячейка N'+s+', свой касп','1/3 длины'),row('--A','ячейка B1'+s+', чужой касп','1/3 длины'),row('--B','ячейка Qs'+o+', чужой касп','1/3 длины')])+`<p>Автор разрешил кольцу моста предъявляться в трёх ячейках. Собственная ёмкость Q2 от этого не выросла: по-прежнему две.</p>`},
+ d(){const x='N'+side,b='B1'+side,q=flip("Qs'",side),c={[x]:'--X',[b]:'--A',[q]:'--B'};for(const k in c){if(st.foam){const w=F.cells[occ.indexOf(k)];poly(w.v,w.f.map(f=>f[1]),c[k],.1)}if(st.tor)torus(T[k],c[k],.24);dot(T[k].A,'--ink',.065);if(st.lab)lab((k==x?'свой касп ':'чужой касп ')+nice(k),T[k].A,c[k])}
+  if(st.ring)for(const[i,a,e]of D.arcs[x].arcs)arc(K[x],a,e,c[occ[i]],.045);if(st.foam)D.arcs[x].cross.forEach(p=>dot(p,'--ink',.05))}},
+rej:{b:'Контрольный отказ',h:'Отвергнутая поза: K_U1a в ячейке B1′',no:['guest','rest','edge'],fit(){const j=D.reject,a=V(j.deep),b=V(j.tori[j.cell].A);return[a.clone().add(b).multiplyScalar(.5),[.75,-.55,-.75],3.8]},
+ t:()=>`<p>Это <b>другое</b> положение второго модуля, взятое для контроля. Кольцо K_U1a заходит в занятую ячейку B1′, не проходя её касп.</p>`+tab([row('--X','Дуга кольца в чужой ячейке','14,7 % длины'),row('','Глубина захода','0,65R²'),row('','Зазор K_U1a до тора B1′','<b>0,27R</b>')])+`<p><b>Проникновения в тор нет.</b> Поза отклонена принятым пока рабочим фильтром: в занятую чужую ячейку — только через касп. Как закон он не установлен, его рассматривает штаб.</p><p class="m">Здесь показана ячейка деления 62 адресов по ближайшему каспу, а не ячейка равного объёма. Её дальняя часть обрезана для показа. Вторая такая же дуга есть у K_U1a′ в ячейке B1.</p>`,
+ d(){const j=D.reject,t=j.tori,r=j.rings,ns=['A1','U1a','Qs','B1',"Qs'","B1'"];if(st.foam)poly(j.faces.v,j.faces.f.map(f=>f[1]),'--B',.15);for(const n of ns){if(st.tor)torus(t[n],cn(n),n==j.cell?.42:n=='U1a'||n=='A1'?.24:.1);if(st.ring&&n!='U1a')ringAll(r[n],cn(n),.016);if(st.lab)lab(nice(n)+(n==j.cell?', занятая ячейка':''),t[n].A,cn(n))}
+  if(st.ring){arc(r.U1a,j.arc[1]-1,j.arc[0],'--A',.035);arc(r.U1a,...j.arc,'--X',.06);if(st.foam)j.cross.forEach(p=>dot(p,'--ink',.055))}if(st.lab)lab('дуга K_U1a в чужой ячейке',j.deep,'--X',14,10)}}};
+function draw(){const m=M[mode];if(root){sc.remove(root);root.traverse(o=>{if(o.geometry&&o.geometry!==tg)o.geometry.dispose();if(o.material)o.material.dispose()})}mats.length=0;L.forEach(l=>l.e.remove());L=[];root=new THREE.Group();sc.add(root);m.d();up()}
+function fit(){const[t,d,r]=M[mode].fit(),h=Math.tan(cam.fov*Math.PI/360),k=r/h/Math.min(1,cam.aspect);ctl.target.copy(t);cam.up.set(0,1,0);cam.position.copy(t).add(V(d).normalize().multiplyScalar(k));ctl.update()}
+function go(k,s=side){mode=k;const m=M[k];side=m.side?s:'';$('#h').textContent=m.h;$('#txt').innerHTML=m.t();$('#side').hidden=!m.side;for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-pressed',b.dataset.k==k);for(const b of document.querySelectorAll('#side button'))b.setAttribute('aria-pressed',b.dataset.p==side);
+ for(const l of document.querySelectorAll('#tg label')){const off=m.no.includes(l.dataset.k);l.classList.toggle('off',off);l.firstChild.disabled=off}draw();fit()}
+for(const k in M){const b=document.createElement('button');b.textContent=M[k].b;b.dataset.k=k;b.onclick=()=>go(k);$('#nav').appendChild(b)}
+for(const b of document.querySelectorAll('#side button'))b.onclick=()=>go(mode,b.dataset.p);
+for(const[k,t]of[['foam','Границы ячеек'],['rest','Рёбра остальных 120 ячеек примера'],['edge','Четвёрное общее ребро'],['tor','Торы'],['ring','Кольца'],['guest','Гости радиуса R'],['lab','Подписи'],['solid','Торы непрозрачные']]){const l=document.createElement('label');l.dataset.k=k;l.innerHTML=`<input type="checkbox" id="c_${k}" ${st[k]?'checked':''}>${t}`;l.firstChild.onchange=e=>{st[k]=+e.target.checked;draw()};$('#tg').appendChild(l)}
+let q=0;function up(){if(!q){q=1;requestAnimationFrame(paint)}}
+function paint(){q=0;R.render(sc,cam);const w=box.clientWidth,h=box.clientHeight,used=[];for(const l of L){const p=l.p.clone().project(cam),on=p.z<1&&Math.abs(p.x)<1.02&&Math.abs(p.y)<1.02;l.e.style.display=on?'':'none';if(!on)continue;const W=l.e.offsetWidth;let x=Math.max(4,Math.min(w-W-4,(p.x+1)*w/2+l.dx)),y=Math.max(2,Math.min(h-22,(1-p.y)*h/2+l.dy)),hit=()=>used.some(u=>Math.abs(u[1]-y)<18&&x<u[0]+u[2]+4&&u[0]<x+W+4);for(let n=0;n<14&&hit();n++)y+=18*(n%2?-(n+1):n+1);y=Math.max(2,Math.min(h-22,y));used.push([x,y,W]);l.e.style.transform=`translate(${x}px,${y}px)`}}
+function size(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();up()}
+function theme(){sc.background=new THREE.Color(css('--bg'));if(root)draw()}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);addEventListener('resize',()=>{size();fit()});ctl.addEventListener('change',up);theme();size();go('loop');
+window.__t={D,st,go,at,get mode(){return mode},get side(){return side},count:()=>{let t=0,m=0,l=0;root.traverse(o=>{if(o.isMesh){m++;if(o.geometry===tg)t++}if(o.isLineSegments)l++});return{tori:t,mesh:m,cells:l,labels:L.length}}};
+</script></body></html>

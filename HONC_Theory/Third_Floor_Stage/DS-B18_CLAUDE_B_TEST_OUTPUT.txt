@@ -1,0 +1,57 @@
+OK   координаты в странице = DS-C30 COORDS.json: 62 торов, 62 колец
+OK   62 кольца, построенные страницей: длина 2piR: 4e-07
+OK   кольца проходят только свои заявленные каспы
+OK   каспы с 1/2/3/4 кольцами: [8, 42, 12, 0]
+OK   Qs 3, B1 2, N 1
+OK   середина отказной дуги ближе всего к каспу B1'
+OK   wide · full: торов 62, цветных ячеек 0: {'tori': 62, 'mesh': 126, 'cells': 0, 'labels': 9}
+OK   wide · full: подписи внутри кадра: 9 из 9
+OK   wide · loop: торов 8, цветных ячеек 8: {'tori': 8, 'mesh': 33, 'cells': 8, 'labels': 9}
+OK   wide · loop: подписи внутри кадра: 9 из 9
+OK   wide · qs: торов 4, цветных ячеек 4: {'tori': 4, 'mesh': 13, 'cells': 4, 'labels': 5}
+OK   wide · qs: подписи внутри кадра: 5 из 5
+OK   wide · qs: второй модуль
+OK   wide · b1: торов 3, цветных ячеек 3: {'tori': 3, 'mesh': 9, 'cells': 3, 'labels': 4}
+OK   wide · b1: подписи внутри кадра: 4 из 4
+OK   wide · b1: второй модуль
+OK   wide · nb: торов 3, цветных ячеек 3: {'tori': 3, 'mesh': 15, 'cells': 3, 'labels': 3}
+OK   wide · nb: подписи внутри кадра: 3 из 3
+OK   wide · nb: второй модуль
+OK   wide · rej: торов 6, цветных ячеек 1: {'tori': 6, 'mesh': 16, 'cells': 1, 'labels': 7}
+OK   wide · rej: подписи внутри кадра: 7 из 7
+OK   wide · границы отключаются
+OK   wide · рёбра 120 ячеек включаются отдельно
+OK   wide · слой tor переключается
+OK   wide · слой ring переключается
+OK   wide · слой lab переключается
+OK   wide · слой solid переключается
+OK   wide · слой edge переключается
+OK   wide · на виде всей сборки ячейки недоступны
+OK   wide · горизонтальной прокрутки нет
+OK   narrow · full: торов 62, цветных ячеек 0: {'tori': 62, 'mesh': 126, 'cells': 0, 'labels': 9}
+OK   narrow · full: подписи внутри кадра: 9 из 9
+OK   narrow · loop: торов 8, цветных ячеек 8: {'tori': 8, 'mesh': 33, 'cells': 8, 'labels': 9}
+OK   narrow · loop: подписи внутри кадра: 9 из 9
+OK   narrow · qs: торов 4, цветных ячеек 4: {'tori': 4, 'mesh': 13, 'cells': 4, 'labels': 5}
+OK   narrow · qs: подписи внутри кадра: 5 из 5
+OK   narrow · qs: второй модуль
+OK   narrow · b1: торов 3, цветных ячеек 3: {'tori': 3, 'mesh': 9, 'cells': 3, 'labels': 4}
+OK   narrow · b1: подписи внутри кадра: 4 из 4
+OK   narrow · b1: второй модуль
+OK   narrow · nb: торов 3, цветных ячеек 3: {'tori': 3, 'mesh': 15, 'cells': 3, 'labels': 3}
+OK   narrow · nb: подписи внутри кадра: 3 из 3
+OK   narrow · nb: второй модуль
+OK   narrow · rej: торов 6, цветных ячеек 1: {'tori': 6, 'mesh': 16, 'cells': 1, 'labels': 7}
+OK   narrow · rej: подписи внутри кадра: 7 из 7
+OK   narrow · границы отключаются
+OK   narrow · рёбра 120 ячеек включаются отдельно
+OK   narrow · слой tor переключается
+OK   narrow · слой ring переключается
+OK   narrow · слой lab переключается
+OK   narrow · слой solid переключается
+OK   narrow · слой edge переключается
+OK   narrow · на виде всей сборки ячейки недоступны
+OK   narrow · горизонтальной прокрутки нет
+OK   ошибок страницы нет: []
+OK   сетевых запросов нет: []
+ИТОГО: 56 OK / 0 FAIL

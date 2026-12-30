@@ -7,6 +7,7 @@
 - [DS-B17 — первый целостный модуль](../Dynamics_Stage/DS-B17_CLAUDE_B_RESULT_2026-12-29.md) и [независимый контроль](../Dynamics_Stage/DS-B17_DOT_INDEPENDENT_CONTROL_2026-12-29.md).
 - [DS-C29 — наращивание модулей](../Dynamics_Stage/DS-C29_CLAUDE_A_RESULT_2026-12-29.md) и [контроль](../Dynamics_Stage/DS-C29_DOT_INDEPENDENT_CONTROL_2026-12-29.md).
 - [DS-C30 — первый межмодульный контур](DS-C30_CLAUDE_A_RESULT_2026-12-30.md); [уточнение Автора о третьем адресе](DS-C30-A1_CLAUDE_A_RESULT_2026-12-30.md); [независимый контроль Dot](DS-C30_DOT_INDEPENDENT_CONTROL_2026-12-30.md).
+- [DS-B18 — интерактивный стенд межмодульного контура](DS-B18_Intermodule_Contour_v0_1.html), [отчёт](DS-B18_CLAUDE_B_RESULT_2026-12-30.md), [контроль Dot](DS-B18_DOT_INDEPENDENT_CONTROL_2026-12-30.md).
 - [DS-B16 — трёхкасповый мост](../Dynamics_Stage/DS-B16_DOT_INDEPENDENT_CONTROL_2026-12-29.md), [DS-T03 — геометрия каспа](../Dynamics_Stage/DS-T03_DOT_INDEPENDENT_CONTROL_2026-12-23.md).
 - [DS-B12 — статические свидетели ячеек](../Dynamics_Stage/DS-B12_DOT_INDEPENDENT_CONTROL_2026-12-29.md), [DS-F01 — пенные эталоны](../Dynamics_Stage/DS-F01_DOT_QUANTUM_FOAMSOAP_TOOL_REVIEW_2026-12-24.md).
 
