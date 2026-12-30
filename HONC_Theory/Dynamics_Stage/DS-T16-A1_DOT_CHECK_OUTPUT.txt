@@ -1,0 +1,5 @@
+p=0.650000000 q=1.296007094 own min F=0.000e+00 foreign min F=0.000e+00
+p=1.150000000 q=0.837715414 own min F=0.000e+00 foreign min F=4.441e-16
+K2 in foreign cusp: K1 phase 0, fraction 24, distance to cusp 2.000000R
+K2 in foreign cusp: K1 phase 24, fraction 0, distance to cusp 0.000000R
+same two intact upper traces; lower co-presence in the cusp not determined

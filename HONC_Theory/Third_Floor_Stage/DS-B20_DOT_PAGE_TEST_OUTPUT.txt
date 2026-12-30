@@ -1,0 +1,7 @@
+80 page rings 0.0000017544701957916686 max reach 2.0687478703644757 cusp occupancy verified
+mode without page display min 1.095368741896867
+mode with page display min 1.095368741896867
+пора 1, окно +y display minimum 1.108456910197485
+между порой 1 и аркой display minimum 1.1094266597911862
+между аркой и порой 2 display minimum 1.2120325102330525
+пора 2, окно −x display minimum 1.1113404342131412
