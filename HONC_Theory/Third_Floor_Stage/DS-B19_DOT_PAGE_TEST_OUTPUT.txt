@@ -1,0 +1,5 @@
+75 rings: 0.0000017544701957916686 reach from own cusp <2.4R: 2.0687478703644757 cusp occupancy [ 7, 54, 14, 0 ]
+path 1 1 HTML minimum approx 1.1084569101975246 certified 1.105950325966212
+path 1 2 HTML minimum approx 1.1096454631302608 certified 1.1076454631302604
+path 2 1 HTML minimum approx 1.1096125792143803 certified 1.1076125792143803
+path 2 2 HTML minimum approx 1.0381642289638435 certified 1.035656987059714
