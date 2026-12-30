@@ -1,0 +1,25 @@
+ring lengths verified: 80
+all 75 old tori/rings and both guests unchanged; 5 new latchers
+cusp occupancy 1/2/3/4: [8, 56, 16, 0]
+foam_control all cells: 256 volume min/max 9.16254876849032 9.162548779165862 total error 0.0 max vertex violation vs all periodic sites 6.661338147750939e-16
+cell 21 faces 14 tor/ring/guest separation 0.08100377877872883 0.3823444361615849 9.987977589373827 window groups [[23, 162, 179], [28, 159]]
+cell 22 faces 16 tor/ring/guest separation 0.07657660814489314 0.3781907729290624 12.70518805407959 window groups [[23, 73, 99, 184], [57, 169, 245]]
+cell 23 faces 17 tor/ring/guest separation 0.44803937567698204 0.04423033621524981 9.752874377086574 window groups [[21, 22, 26, 73, 105, 110, 155, 162, 179, 184, 199, 201, 214]]
+exact piecewise-linear power comparison; path cells [21, 23, 22] min power gap 0.20202231836603213
+middle windows count 1 left,right 21 22
+middle common face 21 0.422211308883244
+middle common face 22 0.4062762109518916
+foam all cells: 256 volume min/max 9.162548768498487 9.162548779262327 total error 0.0 max vertex violation vs all periodic sites 8.881784197001252e-16
+cell 26 faces 14 tor/ring/guest separation 0.061742479695594155 0.363692699644036 9.975230660246355 window groups [[28, 166, 183], [33, 163]]
+cell 27 faces 16 tor/ring/guest separation 0.07061954599530212 0.37223371077947137 12.685866837226769 window groups [[28, 77, 103, 188], [61, 173, 246]]
+cell 28 faces 18 tor/ring/guest separation 0.46975046296764766 0.0652749519130474 10.623178805008052 window groups [[26, 166, 183], [27, 31, 77, 109, 188, 216]]
+exact piecewise-linear power comparison; path cells [26, 28, 27] min power gap 0.19597780885436533
+middle windows count 2 left,right 26 27
+middle common face 26 0.43960802837543334
+middle common face 27 0.3685767456814901
+whole assembly path lower bound: 1.092863613131757
+outlet конец, окно поры 1 в сторону +y min clearance 1.1059503260280126 ray clearance 6.133321634284535
+outlet сбоку, между порой 1 и новым контуром min clearance 1.1074266597911855 ray clearance 4.347827305387292
+outlet сбоку, между новым контуром и порой 2 min clearance 1.2095276983708885 ray clearance 8.488104821490618
+outlet конец, окно поры 2 в сторону −x min clearance 1.109340434213141 ray clearance 4.858587079753984
+DONE
