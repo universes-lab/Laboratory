@@ -1,0 +1,20 @@
+75 tori/rings and all source fields identical; inline HTML data byte-equivalent as parsed JSON
+window cell 111 rigorous separation 0.152898
+window cell 139 rigorous separation 0.019815
+window cell 117 rigorous separation 0.022378
+window cell 236 rigorous separation 0.025266
+window cell 138 rigorous separation 0.022951
+window cell 206 rigorous separation 0.135193
+window cell 54 rigorous separation 0.02205
+window cell 248 rigorous separation 0.024856
+window cell 93 rigorous separation 0.022019
+window cell 109 rigorous separation 0.244891
+window cell 175 rigorous separation 0.019335
+window cell 196 rigorous separation 0.198728
+strict interior of unaddressed cells: 34 minimum positive certificate margin 0.051550211661943734
+edge cell A1 actual locus T_A2 strict margin 1.8842579300912368
+edge cell A1 actual locus T_U1a strict margin 1.0275849264386825
+edge cell A1 actual locus K_U2a strict margin 0.43624050207353937
+edge cell A1' actual locus T_A2' strict margin 0.8498220162680055
+edge cell A1' actual locus T_U1a' strict margin 2.3194938037988404
+edge cell A1' actual locus K_U2a' strict margin 0.5387732847900053
