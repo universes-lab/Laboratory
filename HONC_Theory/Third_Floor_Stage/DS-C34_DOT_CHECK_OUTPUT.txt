@@ -1,0 +1,37 @@
+ring lengths verified: 92
+all 86 predecessors, both guests and old geometry exactly preserved
+cusp occupancy 1/2/3/4: [9, 64, 19, 0]
+cycle ranks 12 13
+continuous path way lower bound 1.092863613131757
+continuous path branch lower bound 1.107808924247977
+continuous path link lower bound 1.0894451545585608
+continuous path up lower bound 1.1360605014825806
+continuous path down lower bound 1.1858020782088312
+continuous path back lower bound 1.098937838519321
+exit конец, окно поры 1 в сторону +y 1.1059503260280126
+exit сбоку, между порой 1 и контуром V 1.1074266597911855
+exit конец, третье плечо 1.107808924247977
+exit сбоку, между аркой W и порой 2 1.058553633183829
+exit конец, верхнее плечо второго узла 1.1360605014825806
+exit конец, нижнее плечо второго узла 1.1858020782088312
+old exit only at polyline vertices (not passage test) 1.111681720474067
+foam_control cell volumes 9.162548772038788 9.16254877203981 total error 0.0
+cell 32 min sep 0.11005524867067923 windows [[34, 38, 41, 60, 260], [42, 43, 273]]
+cell 33 min sep 0.06893081520648187 windows [[34, 49, 67], [36]]
+cell 34 min sep 0.13317510338167302 windows [[32, 41, 260], [33, 49], [35]]
+cell 35 min sep 0.08005557422909122 windows [[34], [39, 40, 44, 46, 47, 308, 319]]
+cell 36 min sep 0.10580215020202238 windows [[33], [37, 38, 48, 68, 112, 132, 146, 188, 191]]
+cell 37 min sep 0.004509183370166554 windows [[36, 48, 68, 108, 112, 122, 132, 146, 179, 188, 254, 259]]
+cell 38 min sep 0.02942003630540409 windows [[32, 36, 41, 60, 63, 68, 117, 146, 186, 191, 271]]
+foam cell volumes 9.162548772039347 9.162548772039367 total error 4.547473508864641e-13
+cell 38 min sep 0.08059405260813973 windows [[40, 44, 47], [48, 49, 287]]
+cell 39 min sep 0.07326769120349647 windows [[40, 55, 73], [42]]
+cell 40 min sep 0.13132492252135805 windows [[38, 47], [39, 55], [41]]
+cell 41 min sep 0.06566487856303145 windows [[40], [45, 46, 50, 51, 52, 57]]
+cell 42 min sep 0.17350390170506308 windows [[39], [43, 232], [44, 56, 74]]
+cell 43 min sep 0.01880992665828825 windows [[42, 96, 107, 128, 232, 233, 270]]
+cell 44 min sep 0.048302799332091986 windows [[38, 42, 47, 56, 66, 69, 74, 78, 115, 202, 236]]
+window neighbors 26 lowest separation 0.014000649980949593
+power cells along shared link [39, 42]
+узел det -0.4022850003714085 singular values [1.34150333 1.05834019 0.28334581]
+второй узел det -0.19521906169305103 singular values [1.32827959 1.10360226 0.13317421]

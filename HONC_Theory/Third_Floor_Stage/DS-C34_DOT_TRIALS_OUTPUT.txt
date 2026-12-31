@@ -1,0 +1,9 @@
+ring lengths verified: 92
+obstruction old exit: upper at sampled point 0.16791506654803764 point [-2.23754916 -2.79563357  5.58717974]
+old exit before new arc lower 1.110339637426873
+104-latcher trial cusps: [10, 72, 22, 0]
+trial вверх continuous path lower 1.1202782515084082
+trial вниз continuous path lower 1.152132811663348
+old path retained in trials way 1.092863613131757
+old path retained in trials branch 1.107808924247977
+old path retained in trials link 1.0894451545585608
